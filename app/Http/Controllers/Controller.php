@@ -14,7 +14,7 @@ abstract class Controller
         //
     }
 
-    protected function response($message = "Success", $data, $statusCode = 200)
+    protected function response($data = [], $message = "Success", $statusCode = 200)
     {
         return response()->json([
             'success' => true,
