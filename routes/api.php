@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\BatchController;
 use App\Http\Controllers\Api\DepartmentController;
+use App\Http\Controllers\Api\MajorController;
 use Illuminate\Support\Facades\Route;
 
 // Route::middleware("auth:sanctum")->group(function () {
@@ -19,5 +20,13 @@ Route::prefix('departments')->group(function () {
     Route::get('/{department}', [DepartmentController::class, 'show'])->name('departments.show');
     Route::put('/{department}', [DepartmentController::class, 'update'])->name('departments.update');
     Route::delete('/{department}', [DepartmentController::class, 'destroy'])->name('departments.destroy');
+});
+
+Route::prefix('majors')->group(function () {
+    Route::get('/', [MajorController::class, 'index'])->name('majors.index');
+    Route::post('/', [MajorController::class, 'create'])->name('majors.create');
+    Route::get('/{major}', [MajorController::class, 'show'])->name('majors.show');
+    Route::put('/{major}', [MajorController::class, 'update'])->name('majors.update');
+    Route::delete('/{major}', [MajorController::class, 'destroy'])->name('majors.destroy');
 });
 //});
