@@ -8,6 +8,7 @@ use Illuminate\Validation\ValidationException;
 const DATA_NOT_FOUND_MESSAGE = 'Data not found.';
 const INTERNAL_SERVER_ERROR_MESSAGE = 'Internal server error.';
 const UNAUTHORIZED_MESSAGE = 'Unauthorized.';
+const INVALID_CREDENTIALS_MESSAGE = 'Invalid credentials.';
 
 function getStatusCode(Throwable $exception): int
 {
