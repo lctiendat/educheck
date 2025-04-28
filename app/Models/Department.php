@@ -12,4 +12,9 @@ class Department extends Model
     protected $fillable = [
         'name'
     ];
+
+    function majors()
+    {
+        return $this->hasMany(Major::class);
+    }
 }
