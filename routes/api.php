@@ -4,6 +4,7 @@ use App\Http\Controllers\API\AuthController;
 use App\Http\Controllers\Api\BatchController;
 use App\Http\Controllers\Api\DepartmentController;
 use App\Http\Controllers\Api\MajorController;
+use App\Http\Controllers\Api\SubjectController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->group(function () {
@@ -33,5 +34,13 @@ Route::middleware("auth:sanctum")->group(function () {
         Route::get('/{major}', [MajorController::class, 'show'])->name('majors.show');
         Route::put('/{major}', [MajorController::class, 'update'])->name('majors.update');
         Route::delete('/{major}', [MajorController::class, 'destroy'])->name('majors.destroy');
+    });
+
+    Route::prefix('subjects')->group(function () {
+        Route::get('/', [SubjectController::class, 'index'])->name('subjects.index');
+        Route::post('/', [SubjectController::class, 'create'])->name('subjects.create');
+        Route::get('/{subject}', [SubjectController::class, 'show'])->name('subjects.show');
+        Route::put('/{subject}', [SubjectController::class, 'update'])->name('subjects.update');
+        Route::delete('/{subject}', [SubjectController::class, 'destroy'])->name('subjects.destroy');
     });
 });
