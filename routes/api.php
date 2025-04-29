@@ -4,6 +4,7 @@ use App\Http\Controllers\API\AuthController;
 use App\Http\Controllers\Api\BatchController;
 use App\Http\Controllers\Api\DepartmentController;
 use App\Http\Controllers\Api\MajorController;
+use App\Http\Controllers\API\RoomController;
 use App\Http\Controllers\Api\SubjectController;
 use Illuminate\Support\Facades\Route;
 
@@ -43,4 +44,6 @@ Route::middleware("auth:sanctum")->group(function () {
         Route::put('/{subject}', [SubjectController::class, 'update'])->name('subjects.update');
         Route::delete('/{subject}', [SubjectController::class, 'destroy'])->name('subjects.destroy');
     });
+
+    Route::get('rooms', [RoomController::class, 'index'])->name('rooms.index');
 });
