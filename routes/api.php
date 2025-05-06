@@ -5,6 +5,7 @@ use App\Http\Controllers\API\BatchController;
 use App\Http\Controllers\API\DepartmentController;
 use App\Http\Controllers\API\MajorController;
 use App\Http\Controllers\API\RoomController;
+use App\Http\Controllers\Api\ScheduleController;
 use App\Http\Controllers\API\SubjectController;
 use App\Http\Controllers\API\TeacherController;
 use Illuminate\Support\Facades\Route;
@@ -54,5 +55,13 @@ Route::middleware("auth:sanctum")->group(function () {
         Route::get('/{teacher}', [TeacherController::class, 'show'])->name('teachers.show');
         Route::put('/{teacher}', [TeacherController::class, 'update'])->name('teachers.update');
         Route::delete('/{teacher}', [TeacherController::class, 'destroy'])->name('teachers.destroy');
+    });
+
+    Route::prefix('schedules')->group(function () {
+        Route::get('/', [ScheduleController::class, 'index'])->name('schedules.index');
+        Route::post('/', [ScheduleController::class, 'create'])->name('schedules.create');
+        Route::get('/{schedule}', [ScheduleController::class, 'show'])->name('schedules.show');
+        Route::put('/{schedule}', [ScheduleController::class, 'update'])->name('schedules.update');
+        Route::delete('/{schedule}', [ScheduleController::class, 'destroy'])->name('schedules.destroy');
     });
 });

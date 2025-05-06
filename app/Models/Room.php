@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 
 class Room extends Model
 {
@@ -11,4 +10,9 @@ class Room extends Model
     protected $fillable = [
         'name'
     ];
+
+    function schedules()
+    {
+        return $this->hasMany(Schedule::class);
+    }
 }

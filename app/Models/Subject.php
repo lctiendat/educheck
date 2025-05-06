@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Subject extends Model
@@ -16,6 +15,11 @@ class Subject extends Model
 
     function major()
     {
-        return $this->belongsTo(Major::class,'major_id');
+        return $this->belongsTo(Major::class, 'major_id');
+    }
+
+    function schedules()
+    {
+        return $this->hasMany(Schedule::class);
     }
 }
