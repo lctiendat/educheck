@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enums\RoleEnum;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Teacher extends Model
@@ -38,5 +37,10 @@ class Teacher extends Model
     function department()
     {
         return $this->belongsTo(Department::class, 'department_id');
+    }
+
+    function schedules()
+    {
+        return $this->hasMany(Schedule::class);
     }
 }
