@@ -1,11 +1,12 @@
 <?php
 
 use App\Http\Controllers\API\AuthController;
-use App\Http\Controllers\Api\BatchController;
-use App\Http\Controllers\Api\DepartmentController;
-use App\Http\Controllers\Api\MajorController;
+use App\Http\Controllers\API\BatchController;
+use App\Http\Controllers\API\DepartmentController;
+use App\Http\Controllers\API\MajorController;
 use App\Http\Controllers\API\RoomController;
-use App\Http\Controllers\Api\SubjectController;
+use App\Http\Controllers\API\SubjectController;
+use App\Http\Controllers\API\TeacherController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->group(function () {
@@ -46,4 +47,12 @@ Route::middleware("auth:sanctum")->group(function () {
     });
 
     Route::get('rooms', [RoomController::class, 'index'])->name('rooms.index');
+
+    Route::prefix('teachers')->group(function () {
+        Route::get('/', [TeacherController::class, 'index'])->name('teachers.index');
+        Route::post('/', [TeacherController::class, 'create'])->name('teachers.create');
+        Route::get('/{teacher}', [TeacherController::class, 'show'])->name('teachers.show');
+        Route::put('/{teacher}', [TeacherController::class, 'update'])->name('teachers.update');
+        Route::delete('/{teacher}', [TeacherController::class, 'destroy'])->name('teachers.destroy');
+    });
 });

@@ -3,15 +3,21 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+
+use App\Enums\GenderEnum;
+use App\Enums\RoleEnum;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable, SoftDeletes;
+    const DEFAULT_PASSWORD = 'enclaveit@educheck';
 
     /**
      * The attributes that are mass assignable.
@@ -19,9 +25,15 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'name',
+        'first_name',
+        'last_name',
         'email',
         'password',
+        'role',
+        'gender',
+        'date_of_birth',
+        'address',
+        'phone_number',
     ];
 
     /**
@@ -34,6 +46,17 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    public static function booted(): void
+    {
+        parent::booted();
+
+        static::creating(function ($model) {
+            if (empty($model->password)) {
+                $model->password = Hash::make(self::DEFAULT_PASSWORD);
+            }
+        });
+    }
+
     /**
      * Get the attributes that should be cast.
      *
@@ -44,6 +67,19 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'role' => RoleEnum::class,
+            'gender' => GenderEnum::class,
+            'date_of_birth' => 'date',
         ];
+    }
+
+    public function getFullNameAttribute(): string
+    {
+        return $this->first_name . ' ' . $this->last_name;
+    }
+
+    function teacher()
+    {
+        return $this->hasOne(Teacher::class, 'user_id');
     }
 }
