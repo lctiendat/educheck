@@ -19,6 +19,26 @@ class DepartmentController extends Controller
     /**
      * Summary of index
      * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Get(
+     *     path="/api/departments",
+     *     tags={"Departments"},
+     *     summary="Get all departments",
+     *     description="Get all departments",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(
+     *                 property="data",
+     *                 type="array",
+     *                 @OA\Items(),
+     *             )
+     *         )
+     *     )
+     * )
      */
     public function index()
     {
@@ -27,9 +47,33 @@ class DepartmentController extends Controller
     }
 
     /**
-     * Summary of store
+     * Summary of create
      * @param \App\Http\Requests\DepartmentRequest $request
      * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Post(
+     *     path="/api/departments",
+     *     tags={"Departments"},
+     *     summary="Create a new department",
+     *     description="Create a new department",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"name"},
+     *             @OA\Property(property="name", type="string", example="Computer Science"),
+     *             )
+     *         ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Created",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(property="data", type="object", example="...")
+     *             )
+     *             )
+     *         )
+     * )
      */
     public function create(DepartmentRequest $request)
     {
@@ -41,6 +85,29 @@ class DepartmentController extends Controller
      * Summary of show
      * @param \App\Models\Department $department
      * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Get(
+     *     path="/api/departments/{id}",
+     *     tags={"Departments"},
+     *     summary="Get a department by ID",
+     *     description="Get a department by ID",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="Department ID",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(property="data", type="object", example="...")
+     *         )
+     *     )
+     * )
      */
     public function show(Department $department)
     {
@@ -53,6 +120,36 @@ class DepartmentController extends Controller
      * @param \App\Http\Requests\DepartmentRequest $request
      * @param \App\Models\Department $department
      * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Put(
+     *     path="/api/departments/{id}",
+     *     tags={"Departments"},
+     *     summary="Update a department",
+     *     description="Update a department",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="Department ID",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\RequestBody(
+     *         required=false,
+     *         @OA\JsonContent(
+     *             required={"name"},
+     *             @OA\Property(property="name", type="string", example="Batch 1")
+     *             )
+     *         ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(property="data", type="object", example="...")
+     *         )
+     *)
+     *)
      */
     public function update(DepartmentRequest $request, Department $department)
     {
@@ -64,11 +161,34 @@ class DepartmentController extends Controller
      * Summary of destroy
      * @param \App\Models\Department $department
      * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Delete(
+     *     path="/api/departments/{id}",
+     *     tags={"Departments"},
+     *     summary="Delete a department",
+     *     description="Delete a department",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="Department ID",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(property="data", type="object", example="...")
+     *         )
+     *     )
+     * )
      */
     public function destroy(Department $department)
     {
         $this->service->delete($department->id);
         $data = [];
-        return $this->response($data, statusCode: 204);
+        return $this->response($data);
     }
 }
