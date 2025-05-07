@@ -3,8 +3,7 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\CreateMajorRequest;
-use App\Http\Requests\Major\CreateMajorRequest as MajorCreateMajorRequest;
+use App\Http\Requests\Major\CreateMajorRequest;
 use App\Http\Requests\Major\UpdateMajorRequest;
 use App\Http\Resources\Major\MajorResource;
 use App\Models\Major;
@@ -21,6 +20,26 @@ class MajorController extends Controller
     /**
      * Summary of index
      * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Get(
+     *     path="/api/majors",
+     *     tags={"Majors"},
+     *     summary="Get all majors",
+     *     description="Get all majors",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(
+     *                 property="data",
+     *                 type="array",
+     *                 @OA\Items()
+     *             )
+     *         )
+     *     )
+     * )
      */
     public function index()
     {
@@ -32,8 +51,31 @@ class MajorController extends Controller
      * Summary of create
      * @param \App\Http\Requests\Major\CreateMajorRequest $request
      * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Post(
+     *     path="/api/majors",
+     *     tags={"Majors"},
+     *     summary="Create a new major",
+     *     description="Create a new major",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"name"},
+     *             @OA\Property(property="name", type="string", example="Information Technology")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Created",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(property="data", type="object", example="...")
+     *         )
+     *     )
+     * )
      */
-    public function create(MajorCreateMajorRequest $request)
+    public function create(CreateMajorRequest $request)
     {
         $data = $this->service->create($request->all());
         return $this->response(new MajorResource($data), statusCode: 201);
@@ -43,6 +85,29 @@ class MajorController extends Controller
      * Summary of show
      * @param \App\Models\Major $major
      * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Get(
+     *     path="/api/majors/{id}",
+     *     tags={"Majors"},
+     *     summary="Get a major by ID",
+     *     description="Get a major by ID",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="Major ID",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(property="data", type="object", example="...")
+     *         )
+     *     )
+     * )
      */
     public function show(Major $major)
     {
@@ -55,6 +120,36 @@ class MajorController extends Controller
      * @param \App\Http\Requests\Major\UpdateMajorRequest $request
      * @param \App\Models\Major $major
      * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Put(
+     *     path="/api/majors/{id}",
+     *     tags={"Majors"},
+     *     summary="Update a major",
+     *     description="Update a major",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="Major ID",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"name"},
+     *             @OA\Property(property="name", type="string", example="Software Engineering")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(property="data", type="object", example="...")
+     *         )
+     *     )
+     * )
      */
     public function update(UpdateMajorRequest $request, Major $major)
     {
@@ -66,11 +161,34 @@ class MajorController extends Controller
      * Summary of destroy
      * @param \App\Models\Major $major
      * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Delete(
+     *     path="/api/majors/{id}",
+     *     tags={"Majors"},
+     *     summary="Delete a major",
+     *     description="Delete a major",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="Major ID",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Deleted successfully"),
+     *             @OA\Property(property="data", type="object", example="{}")
+     *         )
+     *     )
+     * )
      */
     public function destroy(Major $major)
     {
         $this->service->delete($major->id);
         $data = [];
-        return $this->response($data, statusCode: 204);
+        return $this->response($data);
     }
 }
