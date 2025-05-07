@@ -5,7 +5,7 @@ use App\Http\Controllers\API\BatchController;
 use App\Http\Controllers\API\DepartmentController;
 use App\Http\Controllers\API\MajorController;
 use App\Http\Controllers\API\RoomController;
-use App\Http\Controllers\Api\ScheduleController;
+use App\Http\Controllers\API\ScheduleController;
 use App\Http\Controllers\API\SubjectController;
 use App\Http\Controllers\API\TeacherController;
 use Illuminate\Support\Facades\Route;
