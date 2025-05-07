@@ -13,5 +13,12 @@ use OpenApi\Annotations as OA;
  *         email="admin@educheck.vn"
  *     )
  * )
+ * * @OA\SecurityScheme(
+ *     type="apiKey",
+ *     in="header",
+ *     securityScheme="bearerAuth",
+ *     name="Authorization",
+ *     description="Bearer token for authentication. Example: `Bearer {token}`"
+ * )
  */
 class SwaggerInfo {}
