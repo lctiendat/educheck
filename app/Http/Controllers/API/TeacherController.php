@@ -24,6 +24,26 @@ class TeacherController extends Controller
     /**
      * Summary of index
      * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Get(
+     *     path="/api/teachers",
+     *     tags={"Teachers"},
+     *     summary="Get all teachers",
+     *     description="Retrieve a list of all teachers",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(
+     *                 property="data",
+     *                 type="array",
+     *                 @OA\Items()
+     *             )
+     *         )
+     *     )
+     * )
      */
     public function index()
     {
@@ -35,6 +55,32 @@ class TeacherController extends Controller
      * Summary of show
      * @param \App\Models\Teacher $teacher
      * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Get(
+     *     path="/api/teachers/{id}",
+     *     tags={"Teachers"},
+     *     summary="Get a teacher by ID",
+     *     description="Retrieve a specific teacher by ID",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="Teacher ID",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(
+     *                 property="data",
+     *                 type="object",
+     *                 example="...",)
+     * )
+     * )
+     * )
      */
     public function show(Teacher $teacher)
     {
@@ -46,6 +92,40 @@ class TeacherController extends Controller
      * Summary of create
      * @param \App\Http\Requests\Teacher\CreateTeacherRequest $request
      * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Post(
+     *     path="/api/teachers",
+     *     tags={"Teachers"},
+     *     summary="Create a new teacher",
+     *     description="Create a new teacher with user account",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"first_name", "last_name", "email", "gender", "date_of_birth", "department_id", "start_working_date"},
+     *             @OA\Property(property="first_name", type="string", example="John"),
+     *             @OA\Property(property="last_name", type="string", example="Doe"),
+     *             @OA\Property(property="email", type="string", format="email", example="john.doe@example.com"),
+     *             @OA\Property(property="gender", type="integer", enum={0,1,2}, example=1),
+     *             @OA\Property(property="date_of_birth", type="string", format="date", example="1985-06-15"),
+     *             @OA\Property(property="address", type="string", example="123 Main St"),
+     *             @OA\Property(property="phone_number", type="string", example="0909123456"),
+     *             @OA\Property(property="department_id", type="integer", example=2),
+     *             @OA\Property(property="start_working_date", type="string", format="date", example="2023-09-01")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Teacher created successfully",
+     *        @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(
+     *                 property="data",
+     *                 type="object",
+     *                 example="...",)
+     * )
+     *     )
+     * )
      */
     public function create(CreateTeacherRequest $request)
     {
@@ -58,6 +138,46 @@ class TeacherController extends Controller
      * @param \App\Http\Requests\Teacher\UpdateTeacherRequest $request
      * @param \App\Models\Teacher $teacher
      * @return mixed|\Illuminate\Http\JsonResponse
+     * * @OA\Put(
+     *     path="/api/teachers/{id}",
+     *     tags={"Teachers"},
+     *     summary="Update a teacher",
+     *     description="Update existing teacher's information",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="Teacher ID",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             @OA\Property(property="first_name", type="string", example="Jane"),
+     *             @OA\Property(property="last_name", type="string", example="Smith"),
+     *             @OA\Property(property="email", type="string", example="jane.smith@example.com"),
+     *             @OA\Property(property="gender", type="integer", enum={0,1,2}, example=2),
+     *             @OA\Property(property="date_of_birth", type="string", format="date", example="1990-05-10"),
+     *             @OA\Property(property="address", type="string", example="456 Elm St"),
+     *             @OA\Property(property="phone_number", type="string", example="0911123456"),
+     *             @OA\Property(property="department_id", type="integer", example=1),
+     *             @OA\Property(property="start_working_date", type="string", format="date", example="2022-08-01")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Updated successfully",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *            @OA\Property(property="message", type="string", example="Success"),
+     *            @OA\Property(
+     *                 property="data",
+     *                 type="object",
+     *                 example="...")
+     * )
+     *     )
+     * )
      */
     public function update(UpdateTeacherRequest $request, Teacher $teacher)
     {
@@ -69,6 +189,24 @@ class TeacherController extends Controller
      * Summary of destroy
      * @param \App\Models\Teacher $teacher
      * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Delete(
+     *     path="/api/teachers/{id}",
+     *     tags={"Teachers"},
+     *     summary="Delete a teacher",
+     *     description="Delete a teacher and their user account",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="Teacher ID",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *     )
+     * )
      */
     public function destroy(Teacher $teacher)
     {
