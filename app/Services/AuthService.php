@@ -2,9 +2,13 @@
 
 namespace App\Services;
 
+use App\Http\Requests\Auth\RefreshTokenRequest;
 use App\Http\Resources\Auth\LoginResource;
 use App\Repositories\UserRepository;
+use Carbon\Carbon;
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 
@@ -17,6 +21,12 @@ class AuthService extends BaseService
         $this->repository = $repository;
     }
 
+    /**
+     * Summary of login
+     * @param mixed $request
+     * @throws \Symfony\Component\HttpKernel\Exception\BadRequestHttpException
+     * @return LoginResource
+     */
     public function login($request)
     {
         $credentials = $request->only('email', 'password');
@@ -24,11 +34,68 @@ class AuthService extends BaseService
         if (!$user || !password_verify($credentials['password'], $user->password)) {
             throw new BadRequestHttpException(INVALID_CREDENTIALS_MESSAGE);
         }
+        $user->tokens()->delete();
         $token = $user->createToken('auth_token')->plainTextToken;
+        $lastToken = $user->tokens()->first();
+        $lastToken->update([
+            'expires_at' => Carbon::now()->addSeconds(intval(config('app.token.access_token_expire'))),
+        ]);
+        $refreshToken = hash('sha256', Str::random(64));
+        $user->update([
+            'refresh_token' => $refreshToken,
+            'refresh_token_expires_at' => Carbon::now()->addSeconds(intval(config('app.token.refresh_token_expire'))),
+        ]);
         $data = new LoginResource([
             'user' => $user,
-            'token' => $token,
+            'access_token' => $token,
+            'refresh_token' => $refreshToken,
         ]);
+        return $data;
+    }
+
+    /**
+     * Summary of refreshToken
+     * @param mixed $request
+     * @throws \Illuminate\Auth\AuthenticationException
+     * @return LoginResource
+     */
+    public function refreshToken($request)
+    {
+        $user = $this->repository->findBy('refresh_token', $request->refresh_token);
+        if (!$user) {
+            throw new AuthenticationException(UNAUTHORIZED_MESSAGE);
+        }
+        if ($user->refresh_token_expires_at && $user->refresh_token_expires_at < Carbon::now()) {
+            throw new AuthenticationException(TOKEN_EXPIRED_MESSAGE);
+        }
+        $user->tokens()->delete();
+        $token = $user->createToken('auth_token')->plainTextToken;
+        $lastToken = $user->tokens()->first();
+        $lastToken->update([
+            'expires_at' => Carbon::now()->addSeconds(intval(config('app.token.access_token_expire'))),
+        ]);
+        $data = new LoginResource([
+            'user' => $user,
+            'access_token' => $token,
+            'refresh_token' => $user->refresh_token
+        ]);
+        return $data;
+    }
+
+    /**
+     * Summary of logout
+     * @param mixed $request
+     * @return array
+     */
+    public function logout($request)
+    {
+        $user = $request->user();
+        $user->update([
+            'refresh_token' => null,
+            'refresh_token_expires_at' => null,
+        ]);
+        $user->tokens()->delete();
+        $data = [];
         return $data;
     }
 }

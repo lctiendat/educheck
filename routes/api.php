@@ -8,11 +8,16 @@ use App\Http\Controllers\API\RoomController;
 use App\Http\Controllers\API\ScheduleController;
 use App\Http\Controllers\API\SubjectController;
 use App\Http\Controllers\API\TeacherController;
+use App\Http\Middleware\CheckTokenExpiry;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/login', [AuthController::class, 'login'])->name('login');
+Route::post('/refresh-token', [AuthController::class, 'refreshToken'])->name('refresh-token');
 
 Route::middleware("auth:sanctum")->group(function () {
+
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
     Route::prefix('batches')->group(function () {
         Route::get('/', [BatchController::class, 'index'])->name('batches.index');
         Route::post('/', [BatchController::class, 'create'])->name('batches.create');
@@ -62,4 +67,4 @@ Route::middleware("auth:sanctum")->group(function () {
         Route::put('/{schedule}', [ScheduleController::class, 'update'])->name('schedules.update');
         Route::delete('/{schedule}', [ScheduleController::class, 'destroy'])->name('schedules.destroy');
     });
-});
+})->middleware(CheckTokenExpiry::class);

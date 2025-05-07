@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Auth;
 
+use App\Http\Resources\User\UserResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -15,8 +16,9 @@ class LoginResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'user' => $this['user'],
-            'token' => $this['token'],
+            'user' =>  new UserResource($this['user']),
+            'access_token' => $this['access_token'],
+            'refresh_token' => $this['refresh_token'],
             'type' => 'Bearer',
         ];
     }

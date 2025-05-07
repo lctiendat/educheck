@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Http\Requests\Auth\RefreshTokenRequest;
 use App\Services\AuthService;
 use Illuminate\Http\Request;
 
@@ -40,7 +41,8 @@ class AuthController extends Controller
      *             @OA\Property(property="message", type="string", example="Success"),
      *             @OA\Property(property="data", type="object",
      *                 @OA\Property(property="user", type="object", example="..."),
-     *                 @OA\Property(property="token", type="string", example="1|w1BYT5mmAUSvNqFNnldp43RPH08DZ2cEiSi92QXG170d182a"),
+     *                 @OA\Property(property="access_token", type="string", example="1|w1BYT5mmAUSvNqFNnldp43RPH08DZ2cEiSi92QXG170d182a"),
+     *                 @OA\Property(property="refresh_token", type="string", example="your-refresh-token"),
      *                 @OA\Property(property="type", type="string", example="Bearer")
      *             )
      *         )
@@ -50,6 +52,71 @@ class AuthController extends Controller
     public function login(LoginRequest $request)
     {
         $data = $this->service->login($request);
+        return $this->response($data);
+    }
+
+    /**
+     * Summary of refreshToken
+     * @param \App\Http\Requests\Auth\RefreshTokenRequest $request
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Post(
+     *     path="/api/refresh-token",
+     *     tags={"Auth"},
+     *     summary="Refresh Token",
+     *     description="Obtain a new access token using a valid refresh token",
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"refresh_token"},
+     *             @OA\Property(property="refresh_token", type="string", example="your-refresh-token")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Refresh Token",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(property="data", type="object",
+     *                 @OA\Property(property="user", type="object", example="..."),
+     *                 @OA\Property(property="access_token", type="string", example="1|w1BYT5mmAUSvNqFNnldp43RPH08DZ2cEiSi92QXG170d182a"),
+     *                 @OA\Property(property="refresh_token", type="string", example="your-refresh-token"),
+     *                 @OA\Property(property="type", type="string", example="Bearer")
+     *             )
+     *         )
+     *     ),
+     * )
+     */
+    public function refreshToken(RefreshTokenRequest $request)
+    {
+        $data = $this->service->refreshToken($request);
+        return $this->response($data);
+    }
+
+    /**
+     * Summary of logout
+     * @param \Illuminate\Http\Request $request
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Post(
+     *     path="/api/logout",
+     *     tags={"Auth"},
+     *     summary="Logout user",
+     *     description="Logout the authenticated user",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Response(
+     *         response=200,
+     *         description="Logout",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(property="data", type="object", example={})
+     *         )
+     *     )
+     * )
+     */
+    public function logout(Request $request)
+    {
+        $data = $this->service->logout($request);
         return $this->response($data);
     }
 }

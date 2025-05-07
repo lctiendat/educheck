@@ -34,6 +34,8 @@ class User extends Authenticatable
         'date_of_birth',
         'address',
         'phone_number',
+        'refresh_token',
+        'refresh_token_expires_at',
     ];
 
     /**
