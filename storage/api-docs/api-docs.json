@@ -621,47 +621,6 @@
                     }
                 ]
             }
-        },
-        "/api/rooms": {
-            "get": {
-                "tags": [
-                    "Rooms"
-                ],
-                "summary": "Get all rooms",
-                "description": "Retrieve a list of all rooms",
-                "operationId": "f36201d4142b0b6e142bcd5e5d0bcc1e",
-                "responses": {
-                    "200": {
-                        "description": "Success",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "properties": {
-                                        "success": {
-                                            "type": "boolean",
-                                            "example": true
-                                        },
-                                        "message": {
-                                            "type": "string",
-                                            "example": "Success"
-                                        },
-                                        "data": {
-                                            "type": "array",
-                                            "items": {}
-                                        }
-                                    },
-                                    "type": "object"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ]
-            }
         }
     },
     "components": {
@@ -686,10 +645,6 @@
         {
             "name": "Departments",
             "description": "Departments"
-        },
-        {
-            "name": "Rooms",
-            "description": "Rooms"
         }
     ]
 }
