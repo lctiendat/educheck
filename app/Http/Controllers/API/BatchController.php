@@ -177,7 +177,7 @@ class BatchController extends Controller
      *     ),
      *     @OA\Response(
      *         response=200,
-     *         description="No Content",
+     *         description="Success",
      *         @OA\JsonContent(
      *             @OA\Property(property="success", type="boolean", example=true),
      *             @OA\Property(property="message", type="string", example="Success"),

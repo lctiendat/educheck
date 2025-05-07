@@ -9,14 +9,14 @@
         "version": "1.0.0"
     },
     "paths": {
-        "/api/auth/login": {
+        "/api/login": {
             "post": {
                 "tags": [
                     "Auth"
                 ],
                 "summary": "Login",
                 "description": "Login to the system",
-                "operationId": "f77777235d676b651c9465807d8f9485",
+                "operationId": "44212a9096e4b09358281e9ec8a0701d",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -89,7 +89,7 @@
                 ],
                 "summary": "Get all batches",
                 "description": "Get all batches",
-                "operationId": "f1d958aaba020b1d4ceb3788c6c90a98",
+                "operationId": "6aa5d4ef82e7f8a53ba77c8b0d7a6ef6",
                 "responses": {
                     "200": {
                         "description": "Success",
@@ -128,7 +128,7 @@
                 ],
                 "summary": "Create a new batch",
                 "description": "Create a new batch",
-                "operationId": "c0f1ec907ae448fb649b5c6025c2f236",
+                "operationId": "43168e3418cfa033e740b8ea41fb2147",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -188,7 +188,7 @@
                 ],
                 "summary": "Get a batch by ID",
                 "description": "Get a batch by ID",
-                "operationId": "ca685d4fc2e9f8def28237324bd3ef08",
+                "operationId": "0ea17dff25d4add97c9feebe4c8266aa",
                 "parameters": [
                     {
                         "name": "id",
@@ -238,7 +238,7 @@
                 ],
                 "summary": "Update a batch",
                 "description": "Update a batch",
-                "operationId": "4b3f03463dbfa64a3277431737d39b03",
+                "operationId": "a41e58c81130d8e1128ab4e38d383e0b",
                 "parameters": [
                     {
                         "name": "id",
@@ -307,7 +307,7 @@
                 ],
                 "summary": "Delete a batch",
                 "description": "Delete a batch",
-                "operationId": "41a7d8727dc6cf7468df4119ccc4d0c9",
+                "operationId": "fba52d19d22e3ab6865fdbb0e79d7708",
                 "parameters": [
                     {
                         "name": "id",
@@ -321,7 +321,277 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "No Content",
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Success"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": "..."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/departments": {
+            "get": {
+                "tags": [
+                    "Departments"
+                ],
+                "summary": "Get all departments",
+                "description": "Get all departments",
+                "operationId": "df38d359b0c63417850ab2ba3d01b776",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Success"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {}
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Departments"
+                ],
+                "summary": "Create a new department",
+                "description": "Create a new department",
+                "operationId": "b74d984d3f8b4a37f6403739efa9e305",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Computer Science"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Success"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": "..."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/departments/{id}": {
+            "get": {
+                "tags": [
+                    "Departments"
+                ],
+                "summary": "Get a department by ID",
+                "description": "Get a department by ID",
+                "operationId": "d48658e19ff31bd95393320496c26c32",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Department ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Success"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": "..."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Departments"
+                ],
+                "summary": "Update a department",
+                "description": "Update a department",
+                "operationId": "9307f9be6499625e2ca294326e41232d",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Department ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Batch 1"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Success"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": "..."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Departments"
+                ],
+                "summary": "Delete a department",
+                "description": "Delete a department",
+                "operationId": "b4e08de5d9fc8d48358348cc7d2fe5d4",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Department ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -371,6 +641,10 @@
         {
             "name": "Batches",
             "description": "Batches"
+        },
+        {
+            "name": "Departments",
+            "description": "Departments"
         }
     ]
 }
