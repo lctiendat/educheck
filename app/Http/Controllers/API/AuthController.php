@@ -20,7 +20,7 @@ class AuthController extends Controller
      * @param \App\Http\Requests\Auth\LoginRequest $request
      * @return mixed|\Illuminate\Http\JsonResponse
      * @OA\Post(
-     *     path="/api/auth/login",
+     *     path="/api/login",
      *     tags={"Auth"},
      *     summary="Login",
      *     description="Login to the system",
