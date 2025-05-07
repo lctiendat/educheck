@@ -18,6 +18,26 @@ class RoomController extends Controller
     /**
      * Summary of index
      * @return mixed|\Illuminate\Http\JsonResponse
+     * * @OA\Get(
+     *     path="/api/rooms",
+     *     tags={"Rooms"},
+     *     summary="Get all rooms",
+     *     description="Retrieve a list of all rooms",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(
+     *                 property="data",
+     *                 type="array",
+     *                 @OA\Items()
+     *             )
+     *         )
+     *     )
+     * )
      */
     public function index()
     {
