@@ -123,4 +123,14 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /**
+     * --------------------------------------------------------------------------
+     * Application Token Expiration
+     * --------------------------------------------------------------------------
+     */
+    
+    'token' => [
+        'access_token_expire' => env('ACCESS_TOKEN_EXPIRE', 60),
+        'refresh_token_expire' => env('REFRESH_TOKEN_EXPIRE', 60 * 24 * 30),
+    ]
 ];
