@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CreateMajorRequest;
+use App\Http\Requests\Major\CreateMajorRequest as MajorCreateMajorRequest;
 use App\Http\Requests\Major\UpdateMajorRequest;
 use App\Http\Resources\Major\MajorResource;
 use App\Models\Major;
@@ -29,10 +30,10 @@ class MajorController extends Controller
 
     /**
      * Summary of create
-     * @param \App\Http\Requests\CreateMajorRequest $request
+     * @param \App\Http\Requests\Major\CreateMajorRequest $request
      * @return mixed|\Illuminate\Http\JsonResponse
      */
-    public function create(CreateMajorRequest $request)
+    public function create(MajorCreateMajorRequest $request)
     {
         $data = $this->service->create($request->all());
         return $this->response(new MajorResource($data), statusCode: 201);
