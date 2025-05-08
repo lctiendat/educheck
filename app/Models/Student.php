@@ -16,6 +16,7 @@ class Student extends Model
         "batch_id",
         "user_id",
         "status",
+        "classes_id",
     ];
 
     protected $dates = ["enrollment_date", "graduation_date"];
@@ -41,5 +42,10 @@ class Student extends Model
     function batch()
     {
         return $this->belongsTo(Batch::class);
+    }
+
+    function classes()
+    {
+        return $this->belongsTo(Classes::class);
     }
 }

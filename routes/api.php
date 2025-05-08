@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\API\AuthController;
 use App\Http\Controllers\API\BatchController;
+use App\Http\Controllers\API\ClassesController;
 use App\Http\Controllers\API\DepartmentController;
 use App\Http\Controllers\API\MajorController;
 use App\Http\Controllers\API\RoomController;
@@ -76,4 +77,13 @@ Route::middleware("auth:sanctum")->group(function () {
         Route::put('/{student}', [StudentController::class, 'update'])->name('students.update');
         Route::delete('/{student}', [StudentController::class, 'destroy'])->name('students.destroy');
     });
+
+    Route::prefix('classes')->group(function () {
+        Route::get('/', [ClassesController::class, 'index'])->name('classes.index');
+        Route::post('/', [ClassesController::class, 'create'])->name('classes.create');
+        Route::get('/{class}', [ClassesController::class, 'show'])->name('classes.show');
+        Route::put('/{class}', [ClassesController::class, 'update'])->name('classes.update');
+        Route::delete('/{class}', [ClassesController::class, 'destroy'])->name('classes.destroy');
+    });
+
 })->middleware(CheckTokenExpiry::class);
