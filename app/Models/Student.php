@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\RoleEnum;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Student extends Model
+{
+    use SoftDeletes;
+    protected $fillable = [
+        "enrollment_date",
+        "graduation_date",
+        "major_id",
+        "batch_id",
+        "user_id",
+        "status",
+    ];
+
+    protected $dates = ["enrollment_date", "graduation_date"];
+
+    protected static function booted()
+    {
+        parent::booted();
+
+        static::created(function ($model) {
+            $model->user->role = RoleEnum::STUDENT;
+            $model->user->save();
+        });
+    }
+
+    function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+    function major()
+    {
+        return $this->belongsTo(Major::class);
+    }
+    function batch()
+    {
+        return $this->belongsTo(Batch::class);
+    }
+}

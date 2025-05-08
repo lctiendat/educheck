@@ -213,6 +213,6 @@ class TeacherController extends Controller
         $this->service->delete($teacher->id);
         $this->userService->delete($teacher->user_id);
         $data = [];
-        return $this->response($data, statusCode: 204);
+        return $this->response($data);
     }
 }
