@@ -6,6 +6,7 @@ use App\Http\Controllers\API\DepartmentController;
 use App\Http\Controllers\API\MajorController;
 use App\Http\Controllers\API\RoomController;
 use App\Http\Controllers\API\ScheduleController;
+use App\Http\Controllers\API\StudentController;
 use App\Http\Controllers\API\SubjectController;
 use App\Http\Controllers\API\TeacherController;
 use App\Http\Middleware\CheckTokenExpiry;
@@ -66,5 +67,13 @@ Route::middleware("auth:sanctum")->group(function () {
         Route::get('/{schedule}', [ScheduleController::class, 'show'])->name('schedules.show');
         Route::put('/{schedule}', [ScheduleController::class, 'update'])->name('schedules.update');
         Route::delete('/{schedule}', [ScheduleController::class, 'destroy'])->name('schedules.destroy');
+    });
+
+    Route::prefix('students')->group(function () {
+        Route::get('/', [StudentController::class, 'index'])->name('students.index');
+        Route::post('/', [StudentController::class, 'create'])->name('students.create');
+        Route::get('/{student}', [StudentController::class, 'show'])->name('students.show');
+        Route::put('/{student}', [StudentController::class, 'update'])->name('students.update');
+        Route::delete('/{student}', [StudentController::class, 'destroy'])->name('students.destroy');
     });
 })->middleware(CheckTokenExpiry::class);

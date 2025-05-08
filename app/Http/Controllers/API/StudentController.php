@@ -1,0 +1,213 @@
+<?php
+
+namespace App\Http\Controllers\API;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Student\CreateStudentRequest;
+use App\Http\Requests\Student\UpdateStudentRequest;
+use App\Http\Resources\Student\StudentResource;
+use App\Models\Student;
+use App\Services\StudentService;
+use App\Services\UserService;
+use Illuminate\Http\Request;
+
+class StudentController extends Controller
+{
+    protected $service;
+    protected $userService;
+    public function __construct(StudentService $service, UserService $userService)
+    {
+        $this->service = $service;
+        $this->userService = $userService;
+    }
+
+    /**
+     * Summary of index
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Get(
+     *     path="/api/students",
+     *     tags={"Students"},
+     *     summary="Get all students",
+     *     description="Retrieve a list of all students",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(
+     *                 property="data",
+     *                 type="array",
+     *                 @OA\Items()
+     *             )
+     *         )
+     *     )
+     * )
+     */
+    public function index()
+    {
+        $data = $this->service->all();
+        return $this->response(StudentResource::collection($data));
+    }
+
+    /**
+     * Summary of show
+     * @param \App\Models\Student $student
+     * @return mixed|\Illuminate\Http\JsonResponse
+      @OA\Get(
+     *     path="/api/students/{id}",
+     *     tags={"Students"},
+     *     summary="Get a student by ID",
+     *     description="Retrieve a specific student by ID",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="Student ID",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(property="data", type="object",example="..."),
+     *         )
+     *     )
+     * )
+     */
+    public function show(Student $student)
+    {
+        $data = $this->service->find($student->id);
+        return $this->response(new StudentResource($data));
+    }
+
+    /**
+     * Summary of create
+     * @param \App\Http\Requests\Student\CreateStudentRequest $request
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Post(
+     *     path="/api/students",
+     *     tags={"Students"},
+     *     summary="Create a new student",
+     *     description="Create a new student record and user account",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"first_name", "last_name", "email", "gender", "date_of_birth", "enrollment_date", "graduation_date", "major_id", "batch_id"},
+     *             @OA\Property(property="first_name", type="string", example="Alice"),
+     *             @OA\Property(property="last_name", type="string", example="Nguyen"),
+     *             @OA\Property(property="email", type="string", example="alice.nguyen@example.com"),
+     *             @OA\Property(property="gender", type="integer", enum={0,1,2}, example=1),
+     *             @OA\Property(property="date_of_birth", type="string", format="date", example="2000-01-01"),
+     *             @OA\Property(property="address", type="string", example="123 Street Name"),
+     *             @OA\Property(property="phone_number", type="string", example="0909123456"),
+     *             @OA\Property(property="enrollment_date", type="string", format="date", example="2019-09-01"),
+     *             @OA\Property(property="graduation_date", type="string", format="date", example="2023-06-01"),
+     *             @OA\Property(property="major_id", type="integer", example=1),
+     *             @OA\Property(property="batch_id", type="integer", example=2)
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(property="data", type="object", example="..."),
+     *         )
+     *     )
+     * )
+     */
+    public function create(CreateStudentRequest $request)
+    {
+        $data = $this->service->create($request->all());
+        return $this->response($data, statusCode: 201);
+    }
+
+    /**
+     * Summary of update
+     * @param \App\Http\Requests\Student\UpdateStudentRequest $request
+     * @param \App\Models\Student $student
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Put(
+     *     path="/api/students/{id}",
+     *     tags={"Students"},
+     *     summary="Update a student",
+     *     description="Update a student record",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="Student ID",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             @OA\Property(property="first_name", type="string", example="Alice"),
+     *             @OA\Property(property="last_name", type="string", example="Tran"),
+     *             @OA\Property(property="email", type="string", example="alice.tran@example.com"),
+     *             @OA\Property(property="gender", type="integer", enum={0,1,2}, example=2),
+     *             @OA\Property(property="date_of_birth", type="string", format="date", example="2001-05-10"),
+     *             @OA\Property(property="address", type="string", example="456 Street"),
+     *             @OA\Property(property="phone_number", type="string", example="0911123456"),
+     *             @OA\Property(property="enrollment_date", type="string", format="date", example="2018-09-01"),
+     *             @OA\Property(property="graduation_date", type="string", format="date", example="2022-06-01"),
+     *             @OA\Property(property="major_id", type="integer", example=1),
+     *             @OA\Property(property="batch_id", type="integer", example=3)
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(property="data", type="object", example="..."),
+     *         )
+     *     )
+     * )
+     */
+    public function update(UpdateStudentRequest $request, Student $student)
+    {
+        $data = $this->service->update($request->all(), $student);
+        return $this->response($data);
+    }
+
+    /**
+     * Summary of destroy
+     * @param \App\Models\Student $student
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Delete(
+     *     path="/api/students/{id}",
+     *     tags={"Students"},
+     *     summary="Delete a student",
+     *     description="Remove a student and their user account",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="Student ID",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *     )
+     * )
+     */
+    public function destroy(Student $student)
+    {
+        $this->service->delete($student->id);
+        $this->userService->delete($student->user_id);
+        $data = [];
+        return $this->response($data);
+    }
+}
