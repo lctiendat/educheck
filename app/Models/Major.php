@@ -22,4 +22,13 @@ class Major extends Model
     {
         return $this->hasMany(Subject::class);
     }
+
+    function students()
+    {
+        return $this->hasMany(Student::class);
+    }
+    function classes()
+    {
+        return $this->hasMany(Classes::class);
+    }
 }
