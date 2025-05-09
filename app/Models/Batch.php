@@ -20,4 +20,9 @@ class Batch extends Model
     {
         return $this->hasMany(Student::class);
     }
+
+    function semesters()
+    {
+        return $this->hasMany(Semester::class);
+    }
 }
