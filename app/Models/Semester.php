@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Semester extends Model
 {
-    use SoftDeletes;
 
     protected $fillable = [
         'name',
