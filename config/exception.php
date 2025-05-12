@@ -10,6 +10,7 @@ const INTERNAL_SERVER_ERROR_MESSAGE = 'Internal server error.';
 const UNAUTHORIZED_MESSAGE = 'Unauthorized.';
 const INVALID_CREDENTIALS_MESSAGE = 'Invalid credentials.';
 const TOKEN_EXPIRED_MESSAGE = 'Token expired.';
+const SCHEDULE_EXIST_MESSAGE = 'Schedule already exists for this room on the selected date and time.';
 
 function getStatusCode(Throwable $exception): int
 {

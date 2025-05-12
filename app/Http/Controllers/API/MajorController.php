@@ -61,12 +61,13 @@ class MajorController extends Controller
      *         required=true,
      *         @OA\JsonContent(
      *             required={"name"},
-     *             @OA\Property(property="name", type="string", example="Information Technology")
+     *             @OA\Property(property="name", type="string", example="Information Technology"),
+     *             @OA\Property(property="department_id", type="integer", example="1")
      *         )
      *     ),
      *     @OA\Response(
      *         response=201,
-     *         description="Created",
+     *         description="Success",
      *         @OA\JsonContent(
      *             @OA\Property(property="success", type="boolean", example=true),
      *             @OA\Property(property="message", type="string", example="Success"),
@@ -137,7 +138,8 @@ class MajorController extends Controller
      *         required=true,
      *         @OA\JsonContent(
      *             required={"name"},
-     *             @OA\Property(property="name", type="string", example="Software Engineering")
+     *             @OA\Property(property="name", type="string", example="Software Engineering"),
+     *             @OA\Property(property="department_id", type="integer", example="1")
      *         )
      *     ),
      *     @OA\Response(

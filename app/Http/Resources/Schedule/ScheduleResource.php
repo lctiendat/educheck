@@ -20,8 +20,6 @@ class ScheduleResource extends JsonResource
         return [
             'id' => $this->id,
             'room' => new RoomResource($this->room),
-            'teacher' => new TeacherResource($this->teacher),
-            'subject' => new SubjectResource($this->subject),
             'start_time' => $this->start_time,
             'end_time' => $this->end_time,
             'date' => $this->date,

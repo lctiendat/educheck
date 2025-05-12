@@ -6,34 +6,25 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Schedule extends Model
 {
-
+    use SoftDeletes;
     protected $fillable = [
+        'subject_offer_id',
         'room_id',
-        'teacher_id',
-        'subject_id',
         'start_time',
         'end_time',
-        'date'
+        'date',
     ];
 
     protected $dates = ['start_time', 'end_time', 'date'];
 
-    protected $casts = [
-        'date' => 'date:Y-m-d',
-    ];
-    
+
     function room()
     {
         return $this->belongsTo(Room::class);
     }
 
-    function teacher()
+    function subjectOffer()
     {
-        return $this->belongsTo(Teacher::class);
-    }
-
-    function subject()
-    {
-        return $this->belongsTo(Subject::class);
+        return $this->belongsTo(SubjectOffer::class);
     }
 }
