@@ -2836,6 +2836,58 @@
                 ]
             }
         },
+        "/api/subject-offers/{id}/schedules": {
+            "get": {
+                "tags": [
+                    "Subject Offers"
+                ],
+                "summary": "Get schedules for a subject offer",
+                "description": "Summary of schedules",
+                "operationId": "a4cc59678882b5349bfa24d96f8d205a",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of the subject offer",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Success"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": "..."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/teachers": {
             "get": {
                 "tags": [
