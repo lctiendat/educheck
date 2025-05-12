@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Traits;
+
+use Carbon\Carbon;
+use Carbon\CarbonPeriod;
+
+trait DateTrait
+{
+
+    /**
+     * Summary of getDateExcludeSunday
+     * @param mixed $startDate
+     * @param mixed $endDate
+     * @return array
+     */
+    static function getDateExcludeSunday($startDate, $endDate)
+    {
+        $dates = [];
+        $startDate = Carbon::createFromFormat('Y-m-d', $startDate);
+        $endDate = Carbon::createFromFormat('Y-m-d', $endDate);
+
+        $period = CarbonPeriod::create($startDate, $endDate);
+
+        foreach ($period as $date) {
+            if ($date->dayOfWeek !== Carbon::SUNDAY) {
+                $dates[] = $date->format('Y-m-d');
+            }
+        }
+        return $dates;
+    }
+
+    /**
+     * Summary of getSpecificWeekdaysBetween
+     * @param mixed $start
+     * @param mixed $end
+     * @param mixed $weekday
+     * @return array
+     */
+    static function getSpecificWeekdaysBetween($start, $end, $weekday)
+    {
+        $startDate = Carbon::createFromFormat('Y-m-d', $start);
+        $endDate = Carbon::createFromFormat('Y-m-d', $end);
+        $period = CarbonPeriod::create($startDate, $endDate);
+        $dates = [];
+        foreach ($period as $date) {
+            if ($date->dayOfWeek == $weekday) {
+                $dates[] = $date->format('Y-m-d');
+            }
+        }
+        return $dates;
+    }
+}

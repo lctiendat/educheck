@@ -2,14 +2,154 @@
 
 namespace App\Services;
 
+use App\Enums\LesssonPeriodEnum;
+use App\Enums\RepeatEnum;
+use App\Enums\WeekDayEnum;
+use App\Http\Resources\SubjectOffer\ScheduleSubjectOfferResource;
 use App\Repositories\ScheduleRepository;
+use App\Traits\DateTrait;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
-class ScheduleService extends BaseService 
+class ScheduleService extends BaseService
 {
+    use DateTrait;
     protected $repository;
 
     public function __construct(ScheduleRepository $repository)
     {
         $this->repository = $repository;
+    }
+
+    /**
+     * Summary of createSchedule
+     * @param mixed $data
+     * @param mixed $subjectOffer
+     * @return ScheduleSubjectOfferResource
+     */
+    public function createSchedule($data, $subjectOffer)
+    {
+        if ($data->repeat == RepeatEnum::NONE->value) {
+            $this->createASchedule($data, $subjectOffer);
+        } else if ($data->repeat == RepeatEnum::DAILY->value) {
+            $this->createDailySchedule($data, $subjectOffer);
+        } else if ($data->repeat == RepeatEnum::WEEKLY->value) {
+            $this->createWeeklySchedule($data, $subjectOffer);
+        }
+        $data = new ScheduleSubjectOfferResource($subjectOffer);
+        return $data;
+    }
+
+    /**
+     * Summary of checkExistingSchedule
+     * @param mixed $data
+     * @throws \Symfony\Component\HttpKernel\Exception\BadRequestHttpException
+     * @return void
+     */
+    public function checkExistingSchedule($data)
+    {
+        $existingSchedule = $this->repository->checkExistingSchedule($data);
+        if ($existingSchedule) {
+            throw new BadRequestHttpException(SCHEDULE_EXIST_MESSAGE);
+        }
+    }
+
+    /**
+     * Summary of createASchedule
+     * @param mixed $data
+     * @param mixed $subjectOffer
+     */
+    public function createASchedule($data, $subjectOffer)
+    {
+        $this->checkExistingSchedule($data);
+        $startTime = Carbon::createFromFormat('H:i', LesssonPeriodEnum::from($data->from_period)->timeRange()[0]);
+        $endTime = Carbon::createFromFormat('H:i', LesssonPeriodEnum::from($data->to_period)->timeRange()[1]);
+        $scheduleData = [
+            "room_id" => $data->room_id,
+            "start_time" => $startTime,
+            "end_time" => $endTime,
+            "date" => $data->date,
+            "subject_offer_id" => $subjectOffer->id,
+        ];
+        $schedule = $this->create($scheduleData);
+        return $schedule;
+    }
+
+    /**
+     * Summary of createDailySchedule
+     * @param mixed $data
+     * @param mixed $subjectOffer
+     * @throws \Symfony\Component\HttpKernel\Exception\BadRequestHttpException
+     * @return array
+     */
+    public function createDailySchedule($data, $subjectOffer)
+    {
+        $startDate = $data->start_date ?? $subjectOffer->start_date;
+        $endDate = $data->end_date ?? $subjectOffer->end_date;
+        $days = $this->getDateExcludeSunday($startDate, $endDate);
+        $schedules = [];
+        try {
+            DB::beginTransaction();
+            foreach ($days as $day) {
+                $data['date'] = $day;
+                $schedules[] = $this->createASchedule($data, $subjectOffer);
+            }
+            DB::commit();
+            return $schedules;
+        } catch (\Exception $e) {
+            DB::rollBack();
+            throw new BadRequestHttpException($e->getMessage());
+        }
+    }
+
+    /**
+     * Summary of createWeeklySchedule
+     * @param mixed $data
+     * @param mixed $subjectOffer
+     * @throws \Symfony\Component\HttpKernel\Exception\BadRequestHttpException
+     * @return array
+     */
+    function createWeeklySchedule($data, $subjectOffer)
+    {
+        $startDate = $data->start_date ?? $subjectOffer->start_date;
+        $endDate = $data->end_date ?? $subjectOffer->end_date;
+        $weekday = WeekDayEnum::from($data->weekday)->value;
+        $days = $this->getSpecificWeekdaysBetween($startDate, $endDate, $weekday);
+        $schedules = [];
+        try {
+            DB::beginTransaction();
+            foreach ($days as $day) {
+                $data['date'] = $day;
+                $schedules[] = $this->createASchedule($data, $subjectOffer);
+            }
+            DB::commit();
+            return $schedules;
+        } catch (\Exception $e) {
+            DB::rollBack();
+            throw new BadRequestHttpException($e->getMessage());
+        }
+    }
+
+    /**
+     * Summary of update
+     * @param mixed $data
+     * @param mixed $schedule
+     * @return ScheduleSubjectOfferResource
+     */
+    public function update($data, $schedule)
+    {
+        $this->checkExistingSchedule($data);
+        $startTime = Carbon::createFromFormat('H:i', LesssonPeriodEnum::from($data->from_period)->timeRange()[0]);
+        $endTime = Carbon::createFromFormat('H:i', LesssonPeriodEnum::from($data->to_period)->timeRange()[1]);
+        $scheduleData = [
+            "room_id" => $data->room_id,
+            "start_time" => $startTime,
+            "end_time" => $endTime,
+            "date" => $data->date,
+        ];
+        $this->repository->update($scheduleData, $schedule->id);
+        $data = new ScheduleSubjectOfferResource($schedule->subjectOffer);
+        return $data;
     }
 }

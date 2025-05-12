@@ -10,6 +10,7 @@ use App\Http\Controllers\API\ScheduleController;
 use App\Http\Controllers\API\SemesterController;
 use App\Http\Controllers\API\StudentController;
 use App\Http\Controllers\API\SubjectController;
+use App\Http\Controllers\API\SubjectOfferController;
 use App\Http\Controllers\API\TeacherController;
 use App\Http\Middleware\CheckTokenExpiry;
 use Illuminate\Support\Facades\Route;
@@ -65,7 +66,7 @@ Route::middleware("auth:sanctum")->group(function () {
 
     Route::prefix('schedules')->group(function () {
         Route::get('/', [ScheduleController::class, 'index'])->name('schedules.index');
-        Route::post('/', [ScheduleController::class, 'create'])->name('schedules.create');
+        Route::post('/{subjectOffer}', [ScheduleController::class, 'create'])->name('schedules.create');
         Route::get('/{schedule}', [ScheduleController::class, 'show'])->name('schedules.show');
         Route::put('/{schedule}', [ScheduleController::class, 'update'])->name('schedules.update');
         Route::delete('/{schedule}', [ScheduleController::class, 'destroy'])->name('schedules.destroy');
@@ -95,4 +96,12 @@ Route::middleware("auth:sanctum")->group(function () {
         Route::delete('/{semester}', [SemesterController::class, 'destroy'])->name('semesters.destroy');
     });
 
+    Route::prefix('subject-offers')->group(function () {
+        Route::get('/', [SubjectOfferController::class, 'index'])->name('subjects-offers.index');
+        Route::post('/', [SubjectOfferController::class, 'create'])->name('subjects-offers.create');
+        Route::get('/{subjectOffer}', [SubjectOfferController::class, 'show'])->name('subjects-offers.show');
+        Route::put('/{subjectOffer}', [SubjectOfferController::class, 'update'])->name('subjects-offers.update');
+        Route::delete('/{subjectOffer}', [SubjectOfferController::class, 'destroy'])->name('subjects-offers.destroy');
+        Route::get('/{subjectOffer}/schedules', [SubjectOfferController::class, 'schedules'])->name('subjects-offers.schedules');
+    });
 })->middleware(CheckTokenExpiry::class);

@@ -7,8 +7,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Classes extends Model
 {
-    use SoftDeletes;
-
     protected $fillable = [
         "name",
         "major_id",

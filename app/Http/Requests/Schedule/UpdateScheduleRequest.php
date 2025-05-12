@@ -17,10 +17,8 @@ class UpdateScheduleRequest extends BaseRequest
     {
         return [
             "room_id" => "nullable|exists:rooms,id",
-            "teacher_id" => "nullable|exists:teachers,id",
-            "subject_id" => "nullable|exists:subjects,id",
-            "start_time" => "nullable|date_format:H:i",
-            "end_time" => "nullable|date_format:H:i|after:start_time",
+            "from_period" => "nullable|integer|in:1,2,3,4,5,6,7,8,9,10",
+            "to_period" => "nullable|integer|in:2,3,4,5,6,7,8,9,10|gt:from_period",
             "date" => "nullable|date_format:Y-m-d",
         ];
     }
