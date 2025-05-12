@@ -198,6 +198,33 @@ class SubjectOfferController extends Controller
         return $this->response($data);
     }
 
+    /**
+     * Summary of schedules
+     * @param \App\Models\SubjectOffer $subjectOffer
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Get(
+     *     path="/api/subject-offers/{id}/schedules",
+     *     tags={"Subject Offers"},
+     *     summary="Get schedules for a subject offer",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="ID of the subject offer",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(property="data", type="object", example="...")
+     *         )
+     *     )
+     * )
+     */
     public function schedules(SubjectOffer $subjectOffer)
     {
         $data = ScheduleResource::collection($subjectOffer->schedules);
