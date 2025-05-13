@@ -12,7 +12,7 @@ class UpdateTeacherRequest extends BaseRequest
         return [
             'first_name' => 'nullable|string|max:255',
             'last_name' => 'nullable|string|max:255',
-            'email' => 'nullable|email|unique:users,email',
+            'email' => 'nullable|email|unique:users,email,' . $this->user()->id,
             'gender' => 'nullable|in:0,1,2',
             'date_of_birth' => 'nullable|date|before:today',
             'address' => 'nullable|string|max:255',
