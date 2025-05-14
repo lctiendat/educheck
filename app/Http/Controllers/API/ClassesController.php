@@ -5,6 +5,7 @@ namespace App\Http\Controllers\API;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Classes\CreateClassesRequest;
 use App\Http\Requests\Classes\UpdateClassesRequest;
+use App\Http\Requests\SearchFilterRequest;
 use App\Http\Resources\Classes\ClassesResource;
 use App\Models\Classes;
 use App\Services\ClassesService;
@@ -26,20 +27,75 @@ class ClassesController extends Controller
      *     summary="Get all classes",
      *     description="Returns list of all classes",
      *     security={{"bearerAuth":{}}},
+     *     @OA\Parameter(
+     *         name="query",
+     *         in="query",
+     *         required=false,
+     *         description="Search keyword",
+     *         @OA\Schema(type="string", example="math")
+     *     ),
+     *     @OA\Parameter(
+     *         name="filters",
+     *         in="query",
+     *         required=false,
+     *         description="Dynamic filter object. Example: filters[name]=1&filters[weekday]=2",
+     *         style="deepObject",
+     *         explode=true,
+     *         @OA\Schema(
+     *             type="object",
+     *             additionalProperties={
+     *                 "type"="string"
+     *             },
+     *             example={"name": "1", "weekday": "2"}
+     *         )
+     *     ),
+     *     @OA\Parameter(
+     *         name="sort_by",
+     *         in="query",
+     *         required=false,
+     *         description="Field to sort by",
+     *         @OA\Schema(type="string", example="created_at")
+     *     ),
+     *     @OA\Parameter(
+     *         name="sort_order",
+     *         in="query",
+     *         required=false,
+     *         description="Sort order: asc or desc",
+     *         @OA\Schema(type="string", enum={"asc", "desc"}, example="desc")
+     *     ),
+     *     @OA\Parameter(
+     *         name="per_page",
+     *         in="query",
+     *         required=false,
+     *         description="Items per page (default 10, max 100)",
+     *         @OA\Schema(type="integer", minimum=1, maximum=100, example=10)
+     *     ),
+     *     @OA\Parameter(
+     *         name="page",
+     *         in="query",
+     *         required=false,
+     *         description="Page number",
+     *         @OA\Schema(type="integer", minimum=1, example=1)
+     *     ),
      *     @OA\Response(
      *         response=200,
      *         description="Success",
      *         @OA\JsonContent(
      *             @OA\Property(property="success", type="boolean", example=true),
      *             @OA\Property(property="message", type="string", example="Success"),
-     *             @OA\Property(property="data", type="array", @OA\Items())
+     *             @OA\Property(
+     *                 property="data",
+     *                 type="array",
+     *                 @OA\Items(),
+     *             )
      *         )
      *     )
      * )
      */
-    public function index()
+
+    public function index(SearchFilterRequest $request)
     {
-        $data = $this->service->all();
+        $data = $this->service->all($request);
         return $this->response(ClassesResource::collection($data));
     }
 
