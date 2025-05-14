@@ -1,10 +1,12 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Batch;
 
-class BatchRequest extends BaseRequest
+use App\Http\Requests\BaseRequest;
+use Illuminate\Foundation\Http\FormRequest;
+
+class CreateBatchRequest extends BaseRequest
 {
-
     /**
      * Get the validation rules that apply to the request.
      *

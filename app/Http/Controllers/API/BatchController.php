@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Batch\CreateBatchRequest;
+use App\Http\Requests\Batch\UpdateBatchRequest;
 use App\Http\Resources\Batch\BatchResource;
 use App\Http\Requests\BatchRequest;
 use App\Http\Requests\SearchFilterRequest;
@@ -128,7 +130,7 @@ class BatchController extends Controller
      *         )
      * )
      */
-    public function create(BatchRequest $request)
+    public function create(CreateBatchRequest $request)
     {
         $this->authorize("create", Batch::class);
         $data = $this->service->create($request->all());
@@ -206,7 +208,7 @@ class BatchController extends Controller
      *)
      *)
      */
-    public function update(BatchRequest $request, Batch $batch)
+    public function update(UpdateBatchRequest $request, Batch $batch)
     {
         $this->authorize("update", Batch::class);
         $data = $this->service->update($request->all(), $batch->id);
