@@ -4,7 +4,7 @@ namespace App\Services;
 
 interface ServiceInteface
 {
-    public function all($columns = ['*']);
+    public function all($data);
 
     public function find($id, $columns = ['*']);
 

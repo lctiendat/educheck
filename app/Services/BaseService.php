@@ -11,9 +11,13 @@ abstract class BaseService implements ServiceInteface
         $this->repository = $repository;
     }
 
-    public function all($columns = ['*'])
+    public function all($data)
     {
-        return $this->repository->all($columns);
+        $filters = $data->filters();
+        $sort = $data->sort();
+        $pagination = $data->pagination();
+        $data = array_merge($filters, $sort, $pagination);
+        return $this->repository->all($data);
     }
 
     public function find($id, $columns = ['*'])
@@ -26,7 +30,7 @@ abstract class BaseService implements ServiceInteface
     }
     public function update(array $data, $id)
     {
-        return $this->repository->update($data,$id);
+        return $this->repository->update($data, $id);
     }
     public function delete($id)
     {

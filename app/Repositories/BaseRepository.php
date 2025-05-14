@@ -11,9 +11,25 @@ abstract class BaseRepository implements RepositoryInteface
         $this->model = $model;
     }
 
-    public function all($columns = ['*'])
+    public function all(array $params = [])
     {
-        return $this->model::all($columns);
+        $builder = $this->model::search('*');
+        if (!empty($params['query'])) {
+            $builder = $this->model::search($params['query']);
+        }
+        if (!empty($params['filters']) && is_array($params['filters'])) {
+            foreach ($params['filters'] as $field => $value) {
+                $builder->where($field, $value);
+            }
+        }
+        if (!empty($params['sort_by'])) {
+            $dataExclude = ['created_at', 'updated_at', 'id'];
+            if (!in_array($params['sort_by'], $dataExclude)) {
+                $params['sort_by'] = $params['sort_by'] . '.keyword';
+            }
+            $builder->orderBy($params['sort_by'], $params['sort_order']);
+        }
+        return $builder->take($params['page'])->paginate($params['per_page']);
     }
 
     public function find($id, $columns = ['*'])

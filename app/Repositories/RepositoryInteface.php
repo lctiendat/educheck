@@ -3,7 +3,7 @@ namespace App\Repositories;
 
 interface RepositoryInteface
 {
-    public function all($columns = ['*']);
+    public function all(array $params = []);
 
     public function find($id, $columns = ['*']);
 

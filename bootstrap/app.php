@@ -18,7 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions) {
         $exceptions->renderable(function (Throwable $th) {
             $statusCode = getStatusCode($th);
-            $message = $th->getMessage() ?? INTERNAL_SERVER_ERROR_MESSAGE;
+            $message = $statusCode == 404 ? DATA_NOT_FOUND_MESSAGE : $th->getMessage() ?? INTERNAL_SERVER_ERROR_MESSAGE;
             $data = $th->getTrace() ?? null;
             return response()->json([
                 'success' => false,
