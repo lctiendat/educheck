@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Department\CreateDepartmentRequest;
+use App\Http\Requests\Department\UpdateDepartmentRequest;
 use App\Http\Requests\DepartmentRequest;
 use App\Http\Requests\SearchFilterRequest;
 use App\Http\Resources\Department\DepartmentResource;
@@ -101,7 +103,7 @@ class DepartmentController extends Controller
 
     /**
      * Summary of create
-     * @param \App\Http\Requests\DepartmentRequest $request
+     * @param \App\Http\Requests\Department\CreateDepartmentRequest $request
      * @return mixed|\Illuminate\Http\JsonResponse
      * @OA\Post(
      *     path="/api/departments",
@@ -128,7 +130,7 @@ class DepartmentController extends Controller
      *         )
      * )
      */
-    public function create(DepartmentRequest $request)
+    public function create(CreateDepartmentRequest $request)
     {
         $this->authorize("create", Department::class);
         $data = $this->service->create($request->all());
@@ -172,7 +174,7 @@ class DepartmentController extends Controller
 
     /**
      * Summary of update
-     * @param \App\Http\Requests\DepartmentRequest $request
+     * @param \App\Http\Requests\Department\UpdateDepartmentRequest $request
      * @param \App\Models\Department $department
      * @return mixed|\Illuminate\Http\JsonResponse
      * @OA\Put(
@@ -206,7 +208,7 @@ class DepartmentController extends Controller
      *)
      *)
      */
-    public function update(DepartmentRequest $request, Department $department)
+    public function update(UpdateDepartmentRequest $request, Department $department)
     {
         $this->authorize("update", Department::class);
         $data = $this->service->update($request->all(), $department->id);

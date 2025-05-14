@@ -103,7 +103,7 @@ class BatchController extends Controller
 
     /**
      * Summary of create
-     * @param \App\Http\Requests\BatchRequest $request
+     * @param \App\Http\Requests\Batch\CreateBatchRequest $request
      * @return mixed|\Illuminate\Http\JsonResponse
      * @OA\Post(
      *     path="/api/batches",
@@ -174,7 +174,7 @@ class BatchController extends Controller
 
     /**
      * Summary of update
-     * @param \App\Http\Requests\BatchRequest $request
+     * @param \App\Http\Requests\Batch\UpdateBatchRequest $request
      * @param \App\Models\Batch $batch
      * @return mixed|\Illuminate\Http\JsonResponse
      * @OA\Put(
