@@ -96,6 +96,7 @@ class SubjectOfferController extends Controller
      */
     public function index(SearchFilterRequest $request)
     {
+        $this->authorize("index", SubjectOffer::class);
         $data = $this->service->all($request);
         return $this->response(SubjectOfferResource::collection($data));
     }
@@ -129,6 +130,7 @@ class SubjectOfferController extends Controller
      */
     public function show(SubjectOffer $subjectOffer)
     {
+        $this->authorize("show", SubjectOffer::class);
         $data = $this->service->find($subjectOffer->id);
         return $this->response(new SubjectOfferResource($data));
     }
@@ -166,6 +168,7 @@ class SubjectOfferController extends Controller
      */
     public function create(CreateSubjectOfferRequest $request)
     {
+        $this->authorize("create", SubjectOffer::class);
         $data = $this->service->create($request->all());
         return $this->response(new SubjectOfferResource($data), statusCode: 201);
     }
@@ -211,6 +214,7 @@ class SubjectOfferController extends Controller
      */
     public function update(UpdateSubjectOfferRequest $request, SubjectOffer $subjectOffer)
     {
+        $this->authorize("update", SubjectOffer::class);
         $data = $this->service->update($request->all(), $subjectOffer->id);
         return $this->response(new SubjectOfferResource($data));
     }
@@ -244,6 +248,7 @@ class SubjectOfferController extends Controller
      */
     public function destroy(SubjectOffer $subjectOffer)
     {
+        $this->authorize("destroy", SubjectOffer::class);
         $this->service->delete($subjectOffer->id);
         $data = [];
         return $this->response($data);
@@ -278,6 +283,7 @@ class SubjectOfferController extends Controller
      */
     public function schedules(SubjectOffer $subjectOffer)
     {
+        $this->authorize("showSchedulesBySubjectOffer", SubjectOffer::class);
         $data = ScheduleResource::collection($subjectOffer->schedules);
         return $this->response($data);
     }

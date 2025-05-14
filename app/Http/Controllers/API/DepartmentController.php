@@ -94,6 +94,7 @@ class DepartmentController extends Controller
 
     public function index(SearchFilterRequest $request)
     {
+        $this->authorize("index", Department::class);
         $data = $this->service->all($request);
         return $this->response(DepartmentResource::collection($data));
     }
@@ -129,6 +130,7 @@ class DepartmentController extends Controller
      */
     public function create(DepartmentRequest $request)
     {
+        $this->authorize("create", Department::class);
         $data = $this->service->create($request->all());
         return $this->response(new DepartmentResource($data), statusCode: 201);
     }
@@ -163,6 +165,7 @@ class DepartmentController extends Controller
      */
     public function show(Department $department)
     {
+        $this->authorize("show", Department::class);
         $data = $this->service->find($department->id);
         return $this->response(new DepartmentResource($data));
     }
@@ -205,6 +208,7 @@ class DepartmentController extends Controller
      */
     public function update(DepartmentRequest $request, Department $department)
     {
+        $this->authorize("update", Department::class);
         $data = $this->service->update($request->all(), $department->id);
         return $this->response(new DepartmentResource($data));
     }
@@ -239,6 +243,7 @@ class DepartmentController extends Controller
      */
     public function destroy(Department $department)
     {
+        $this->authorize("destroy", Department::class);
         $this->service->delete($department->id);
         $data = [];
         return $this->response($data);

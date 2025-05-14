@@ -94,6 +94,7 @@ class BatchController extends Controller
 
     public function index(SearchFilterRequest $request)
     {
+        $this->authorize("index", Batch::class);
         $data = $this->service->all($request);
         return $this->response(BatchResource::collection($data));
     }
@@ -129,6 +130,7 @@ class BatchController extends Controller
      */
     public function create(BatchRequest $request)
     {
+        $this->authorize("create", Batch::class);
         $data = $this->service->create($request->all());
         return $this->response(new BatchResource($data), statusCode: 201);
     }
@@ -163,6 +165,7 @@ class BatchController extends Controller
      */
     public function show(Batch $batch)
     {
+        $this->authorize("show", Batch::class);
         $data = $this->service->find($batch->id);
         return $this->response(new BatchResource($data));
     }
@@ -205,6 +208,7 @@ class BatchController extends Controller
      */
     public function update(BatchRequest $request, Batch $batch)
     {
+        $this->authorize("update", Batch::class);
         $data = $this->service->update($request->all(), $batch->id);
         return $this->response(new BatchResource($data));
     }
@@ -239,6 +243,7 @@ class BatchController extends Controller
      */
     public function destroy(Batch $batch)
     {
+        $this->authorize("destroy", Batch::class);
         $this->service->delete($batch->id);
         $data = [];
         return $this->response($data);
