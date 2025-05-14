@@ -95,6 +95,7 @@ class MajorController extends Controller
 
     public function index(SearchFilterRequest $request)
     {
+        $this->authorize("index", Major::class);
         $data = $this->service->all($request);
         return $this->response(MajorResource::collection($data));
     }
@@ -130,6 +131,7 @@ class MajorController extends Controller
      */
     public function create(CreateMajorRequest $request)
     {
+        $this->authorize("create", Major::class);
         $data = $this->service->create($request->all());
         return $this->response(new MajorResource($data), statusCode: 201);
     }
@@ -164,6 +166,7 @@ class MajorController extends Controller
      */
     public function show(Major $major)
     {
+        $this->authorize("show", Major::class);
         $data = $this->service->find($major->id);
         return $this->response(new MajorResource($data));
     }
@@ -207,6 +210,7 @@ class MajorController extends Controller
      */
     public function update(UpdateMajorRequest $request, Major $major)
     {
+        $this->authorize("update", Major::class);
         $data = $this->service->update($request->all(), $major->id);
         return $this->response(new MajorResource($data));
     }
@@ -241,6 +245,7 @@ class MajorController extends Controller
      */
     public function destroy(Major $major)
     {
+        $this->authorize("destroy", Major::class);
         $this->service->delete($major->id);
         $data = [];
         return $this->response($data);

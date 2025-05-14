@@ -95,6 +95,7 @@ class ClassesController extends Controller
 
     public function index(SearchFilterRequest $request)
     {
+        $this->authorize("index", Classes::class);
         $data = $this->service->all($request);
         return $this->response(ClassesResource::collection($data));
     }
@@ -126,6 +127,7 @@ class ClassesController extends Controller
      */
     public function show(Classes $class)
     {
+        $this->authorize("show", Classes::class);
         $data = $this->service->find($class->id);
         return $this->response(new ClassesResource($data));
     }
@@ -159,6 +161,7 @@ class ClassesController extends Controller
      */
     public function create(CreateClassesRequest $request)
     {
+        $this->authorize("create", Classes::class);
         $data = $this->service->create($request->all());
         return $this->response(new ClassesResource($data), statusCode: 201);
     }
@@ -198,6 +201,7 @@ class ClassesController extends Controller
      */
     public function update(UpdateClassesRequest $request, Classes $class)
     {
+        $this->authorize("update", Classes::class);
         $data = $this->service->update($request->all(), $class->id);
         return $this->response(new ClassesResource($data));
     }
@@ -224,6 +228,7 @@ class ClassesController extends Controller
      */
     public function destroy(Classes $class)
     {
+        $this->authorize("destroy", Classes::class);
         $this->service->delete($class->id);
         $data = [];
         return $this->response($data);

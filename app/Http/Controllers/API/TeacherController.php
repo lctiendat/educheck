@@ -98,6 +98,7 @@ class TeacherController extends Controller
      */
     public function index(SearchFilterRequest $request)
     {
+        $this->authorize("index", Teacher::class);
         $data = $this->service->all($request);
         return $this->response(TeacherResource::collection($data));
     }
@@ -135,6 +136,7 @@ class TeacherController extends Controller
      */
     public function show(Teacher $teacher)
     {
+        $this->authorize("show", Teacher::class);
         $data = $this->service->find($teacher->id);
         return $this->response(new TeacherResource($data));
     }
@@ -180,6 +182,7 @@ class TeacherController extends Controller
      */
     public function create(CreateTeacherRequest $request)
     {
+        $this->authorize("create", Teacher::class);
         $data = $this->service->create($request->all());
         return $this->response($data, statusCode: 201);
     }
@@ -232,6 +235,7 @@ class TeacherController extends Controller
      */
     public function update(UpdateTeacherRequest $request, Teacher $teacher)
     {
+        $this->authorize("update", Teacher::class);
         $data = $this->service->update($request->all(), $teacher);
         return $this->response(new TeacherResource($data));
     }
@@ -261,6 +265,7 @@ class TeacherController extends Controller
      */
     public function destroy(Teacher $teacher)
     {
+        $this->authorize("destroy", Teacher::class);
         $this->service->delete($teacher->id);
         $this->userService->delete($teacher->user_id);
         $data = [];

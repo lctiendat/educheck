@@ -98,6 +98,7 @@ class StudentController extends Controller
      */
     public function index(SearchFilterRequest $request)
     {
+        $this->authorize("index", Student::class);
         $data = $this->service->all($request);
         return $this->response(StudentResource::collection($data));
     }
@@ -132,6 +133,7 @@ class StudentController extends Controller
      */
     public function show(Student $student)
     {
+        $this->authorize("show", Student::class);
         $data = $this->service->find($student->id);
         return $this->response(new StudentResource($data));
     }
@@ -176,6 +178,7 @@ class StudentController extends Controller
      */
     public function create(CreateStudentRequest $request)
     {
+        $this->authorize("create", Student::class);
         $data = $this->service->create($request->all());
         return $this->response($data, statusCode: 201);
     }
@@ -227,6 +230,7 @@ class StudentController extends Controller
      */
     public function update(UpdateStudentRequest $request, Student $student)
     {
+        $this->authorize("update", Student::class);
         $data = $this->service->update($request->all(), $student);
         return $this->response($data);
     }
@@ -256,6 +260,7 @@ class StudentController extends Controller
      */
     public function destroy(Student $student)
     {
+        $this->authorize("destroy", Student::class);
         $this->service->delete($student->id);
         $this->userService->delete($student->user_id);
         $data = [];

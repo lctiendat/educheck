@@ -96,6 +96,7 @@ class ScheduleController extends Controller
      */
     public function index(SearchFilterRequest $request)
     {
+        $this->authorize("index", Schedule::class);
         $data = $this->service->all($request);
         return $this->response(ScheduleSubjectOfferResource::collection($data));
     }
@@ -126,6 +127,7 @@ class ScheduleController extends Controller
      */
     public function show(Schedule $schedule)
     {
+        $this->authorize("show", Schedule::class);
         $data = $this->service->find($schedule->id);
         return $this->response(new ScheduleResource($data));
     }
@@ -169,6 +171,7 @@ class ScheduleController extends Controller
      */
     public function create(CreateScheduleRequest $request, SubjectOffer $subjectOffer)
     {
+        $this->authorize("create", Schedule::class);
         $data = $this->service->createSchedule($request, $subjectOffer);
         return $this->response($data, statusCode: 201);
     }
@@ -208,6 +211,7 @@ class ScheduleController extends Controller
      */
     public function update(UpdateScheduleRequest $request, Schedule $schedule)
     {
+        $this->authorize("update", Schedule::class);
         $data = $this->service->update($request->all(), $schedule);
         return $this->response($data);
     }
@@ -238,6 +242,7 @@ class ScheduleController extends Controller
      */
     public function destroy(Schedule $schedule)
     {
+        $this->authorize("destroy", Schedule::class);
         $this->service->delete($schedule->id);
         return $this->response([], statusCode: 204);
     }

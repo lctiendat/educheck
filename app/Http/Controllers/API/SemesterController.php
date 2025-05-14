@@ -93,6 +93,7 @@ class SemesterController extends Controller
      */
     public function index(SearchFilterRequest $request)
     {
+        $this->authorize("index", Semester::class);
         $data = $this->service->all($request);
         return $this->response(SemesterResource::collection($data));
     }
@@ -123,6 +124,7 @@ class SemesterController extends Controller
      */
     public function show(Semester $semester)
     {
+        $this->authorize("show", Semester::class);
         $data = $this->service->find($semester->id);
         return $this->response(new SemesterResource($data));
     }
@@ -156,6 +158,7 @@ class SemesterController extends Controller
      */
     public function create(CreateSemesterRequest $request)
     {
+        $this->authorize("create", Semester::class);
         $data = $this->service->create($request->all());
         return $this->response(new SemesterResource($data), statusCode: 201);
     }
@@ -195,6 +198,7 @@ class SemesterController extends Controller
      */
     public function update(UpdateSemesterRequest $request, Semester $semester)
     {
+        $this->authorize("update", Semester::class);
         $data = $this->service->update($request->all(), $semester->id);
         return $this->response(new SemesterResource($data));
     }
@@ -220,6 +224,7 @@ class SemesterController extends Controller
      */
     public function destroy(Semester $semester)
     {
+        $this->authorize("destroy", Semester::class);
         $this->service->delete($semester->id);
         $data = [];
         return $this->response($data);

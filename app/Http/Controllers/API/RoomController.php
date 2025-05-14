@@ -5,6 +5,7 @@ namespace App\Http\Controllers\API;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\SearchFilterRequest;
 use App\Http\Resources\Room\RoomResource;
+use App\Models\Room;
 use App\Services\RoomService;
 use Illuminate\Http\Request;
 
@@ -92,6 +93,7 @@ class RoomController extends Controller
      */
     public function index(SearchFilterRequest $request)
     {
+        $this->authorize("index", Room::class);
         $data = $this->service->all($request);
         return $this->response(RoomResource::collection($data));
     }

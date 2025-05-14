@@ -94,6 +94,7 @@ class SubjectController extends Controller
      */
     public function index(SearchFilterRequest $request)
     {
+        $this->authorize("index", Subject::class);
         $data = $this->service->all($request);
         return $this->response(SubjectResource::collection($data));
     }
@@ -130,6 +131,7 @@ class SubjectController extends Controller
      */
     public function create(CreateSubjectRequest $request)
     {
+        $this->authorize("create", Subject::class);
         $data = $this->service->create($request->all());
         return $this->response(new SubjectResource($data), statusCode: 201);
     }
@@ -164,6 +166,7 @@ class SubjectController extends Controller
      */
     public function show(Subject $subject)
     {
+        $this->authorize("show", Subject::class);
         $data = $this->service->find($subject->id);
         return $this->response(new SubjectResource($data));
     }
@@ -208,6 +211,7 @@ class SubjectController extends Controller
      */
     public function update(UpdateSubjectRequest $request, Subject $subject)
     {
+        $this->authorize("update", Subject::class);
         $data = $this->service->update($request->all(), $subject->id);
         return $this->response(new SubjectResource($data));
     }
@@ -237,6 +241,7 @@ class SubjectController extends Controller
      */
     public function destroy(Subject $subject)
     {
+        $this->authorize("destroy", Subject::class);
         $this->service->delete($subject->id);
         $data = [];
         return $this->response($data);
