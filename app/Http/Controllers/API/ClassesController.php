@@ -201,7 +201,7 @@ class ClassesController extends Controller
      */
     public function update(UpdateClassesRequest $request, Classes $class)
     {
-        $this->authorize("update", Classes::class);
+        $this->authorize("update", $class);
         $data = $this->service->update($request->all(), $class->id);
         return $this->response(new ClassesResource($data));
     }
@@ -228,7 +228,7 @@ class ClassesController extends Controller
      */
     public function destroy(Classes $class)
     {
-        $this->authorize("destroy", Classes::class);
+        $this->authorize("destroy", $class);
         $this->service->delete($class->id);
         $data = [];
         return $this->response($data);

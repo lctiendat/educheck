@@ -210,7 +210,7 @@ class MajorController extends Controller
      */
     public function update(UpdateMajorRequest $request, Major $major)
     {
-        $this->authorize("update", Major::class);
+        $this->authorize("update", $major);
         $data = $this->service->update($request->all(), $major->id);
         return $this->response(new MajorResource($data));
     }
@@ -245,7 +245,7 @@ class MajorController extends Controller
      */
     public function destroy(Major $major)
     {
-        $this->authorize("destroy", Major::class);
+        $this->authorize("destroy", $major);
         $this->service->delete($major->id);
         $data = [];
         return $this->response($data);

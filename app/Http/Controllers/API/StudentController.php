@@ -230,7 +230,7 @@ class StudentController extends Controller
      */
     public function update(UpdateStudentRequest $request, Student $student)
     {
-        $this->authorize("update", Student::class);
+        $this->authorize("update", $student);
         $data = $this->service->update($request->all(), $student);
         return $this->response($data);
     }
@@ -260,7 +260,7 @@ class StudentController extends Controller
      */
     public function destroy(Student $student)
     {
-        $this->authorize("destroy", Student::class);
+        $this->authorize("destroy", $student);
         $this->service->delete($student->id);
         $this->userService->delete($student->user_id);
         $data = [];

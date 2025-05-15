@@ -235,7 +235,7 @@ class TeacherController extends Controller
      */
     public function update(UpdateTeacherRequest $request, Teacher $teacher)
     {
-        $this->authorize("update", Teacher::class);
+        $this->authorize("update", $teacher);
         $data = $this->service->update($request->all(), $teacher);
         return $this->response(new TeacherResource($data));
     }
@@ -265,7 +265,7 @@ class TeacherController extends Controller
      */
     public function destroy(Teacher $teacher)
     {
-        $this->authorize("destroy", Teacher::class);
+        $this->authorize("destroy", $teacher);
         $this->service->delete($teacher->id);
         $this->userService->delete($teacher->user_id);
         $data = [];

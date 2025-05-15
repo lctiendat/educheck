@@ -198,7 +198,7 @@ class SemesterController extends Controller
      */
     public function update(UpdateSemesterRequest $request, Semester $semester)
     {
-        $this->authorize("update", Semester::class);
+        $this->authorize("update", $semester);
         $data = $this->service->update($request->all(), $semester->id);
         return $this->response(new SemesterResource($data));
     }
@@ -224,7 +224,7 @@ class SemesterController extends Controller
      */
     public function destroy(Semester $semester)
     {
-        $this->authorize("destroy", Semester::class);
+        $this->authorize("destroy", $semester);
         $this->service->delete($semester->id);
         $data = [];
         return $this->response($data);

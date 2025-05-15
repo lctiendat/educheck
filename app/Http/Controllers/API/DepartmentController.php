@@ -208,7 +208,7 @@ class DepartmentController extends Controller
      */
     public function update(DepartmentRequest $request, Department $department)
     {
-        $this->authorize("update", Department::class);
+        $this->authorize("update", $department);
         $data = $this->service->update($request->all(), $department->id);
         return $this->response(new DepartmentResource($data));
     }
@@ -243,7 +243,7 @@ class DepartmentController extends Controller
      */
     public function destroy(Department $department)
     {
-        $this->authorize("destroy", Department::class);
+        $this->authorize("destroy", $department);
         $this->service->delete($department->id);
         $data = [];
         return $this->response($data);
