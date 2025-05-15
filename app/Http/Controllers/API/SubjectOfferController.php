@@ -287,4 +287,36 @@ class SubjectOfferController extends Controller
         $data = ScheduleResource::collection($subjectOffer->schedules);
         return $this->response($data);
     }
+
+    /**
+     * Summary of getOfTeacher
+     * @param \Illuminate\Http\Request $request
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Get(
+     *     path="/api/subject-offers/teacher",
+     *     tags={"Subject Offers"},
+     *     summary="Get subject offers of the authenticated teacher",
+     *     description="Returns a list of subject offers assigned to the authenticated teacher",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(
+     *                 property="data",
+     *                 type="array",
+     *                 @OA\Items()
+     *             )
+     *         )
+     *     ),
+     * )
+     */
+    public function getOfTeacher(Request $request)
+    {
+        $this->authorize("getOfTeacher", SubjectOffer::class);
+        $data = $request->user()?->teacher?->subjectOffers ?? collect();
+        return $this->response(SubjectOfferResource::collection($data));
+    }
 }

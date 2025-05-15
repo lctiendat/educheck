@@ -65,7 +65,7 @@ Route::middleware("auth:sanctum")->group(function () {
     });
 
     Route::prefix('schedules')->group(function () {
-        Route::get('/', [ScheduleController::class, 'index'])->name('schedules.index');
+        Route::get('/teacher', [ScheduleController::class, 'getScheduleOfTeacher'])->name('schedule.get-of-teacher');
         Route::post('/{subjectOffer}', [ScheduleController::class, 'create'])->name('schedules.create');
         Route::get('/{schedule}', [ScheduleController::class, 'show'])->name('schedules.show');
         Route::put('/{schedule}', [ScheduleController::class, 'update'])->name('schedules.update');
@@ -97,11 +97,12 @@ Route::middleware("auth:sanctum")->group(function () {
     });
 
     Route::prefix('subject-offers')->group(function () {
+        Route::get('/{subjectOffer}/schedules', [SubjectOfferController::class, 'schedules'])->name('subjects-offers.schedules');
+        Route::get('/teacher', [SubjectOfferController::class, 'getOfTeacher'])->name('schedule.get-of-teacher');
         Route::get('/', [SubjectOfferController::class, 'index'])->name('subjects-offers.index');
         Route::post('/', [SubjectOfferController::class, 'create'])->name('subjects-offers.create');
         Route::get('/{subjectOffer}', [SubjectOfferController::class, 'show'])->name('subjects-offers.show');
         Route::put('/{subjectOffer}', [SubjectOfferController::class, 'update'])->name('subjects-offers.update');
         Route::delete('/{subjectOffer}', [SubjectOfferController::class, 'destroy'])->name('subjects-offers.destroy');
-        Route::get('/{subjectOffer}/schedules', [SubjectOfferController::class, 'schedules'])->name('subjects-offers.schedules');
     });
 })->middleware(CheckTokenExpiry::class);

@@ -13,6 +13,10 @@ class ScheduleRepository extends BaseRepository
         parent::__construct($model);
     }
 
+    /**
+     * Summary of checkExistingSchedule
+     * @param mixed $data
+     */
     public function checkExistingSchedule($data)
     {
         $startTime = Carbon::createFromFormat('H:i', LesssonPeriodEnum::from($data['from_period'])->timeRange()[0]);
@@ -27,5 +31,20 @@ class ScheduleRepository extends BaseRepository
                 return $startTime < $existingEnd && $endTime > $existingStart;
             })
             ->isNotEmpty();
+    }
+
+    /**
+     * Summary of getScheduleOfTeacher
+     * @param mixed $teacherId
+     * @param mixed $fromDate
+     * @param mixed $toDate
+     */
+    public function getScheduleOfTeacher($teacherId, $fromDate, $toDate)
+    {
+        return $this->model::whereHas('subjectOffer', function ($query) use ($teacherId) {
+            $query->where('teacher_id', $teacherId);
+        })
+            ->whereBetween('date', [$fromDate, $toDate])
+            ->get();
     }
 }

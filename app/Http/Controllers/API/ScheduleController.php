@@ -4,15 +4,12 @@ namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Schedule\CreateScheduleRequest;
+use App\Http\Requests\Schedule\ScheduleFilterRequest;
 use App\Http\Requests\Schedule\UpdateScheduleRequest;
-use App\Http\Requests\SearchFilterRequest;
-use App\Http\Resources\Room\RoomResource;
 use App\Http\Resources\Schedule\ScheduleResource;
-use App\Http\Resources\SubjectOffer\ScheduleSubjectOfferResource;
 use App\Models\Schedule;
 use App\Models\SubjectOffer;
 use App\Services\ScheduleService;
-use Illuminate\Http\Request;
 
 class ScheduleController extends Controller
 {
@@ -21,84 +18,6 @@ class ScheduleController extends Controller
     public function __construct(ScheduleService $service)
     {
         $this->service = $service;
-    }
-
-    /**
-     * @OA\Get(
-     *     path="/api/schedules",
-     *     tags={"Schedules"},
-     *     summary="Get list of schedules",
-     *     security={{"bearerAuth":{}}},
-     *     @OA\Parameter(
-     *         name="query",
-     *         in="query",
-     *         required=false,
-     *         description="Search keyword",
-     *         @OA\Schema(type="string", example="math")
-     *     ),
-     *     @OA\Parameter(
-     *         name="filters",
-     *         in="query",
-     *         required=false,
-     *         description="Dynamic filter object. Example: filters[name]=1&filters[weekday]=2",
-     *         style="deepObject",
-     *         explode=true,
-     *         @OA\Schema(
-     *             type="object",
-     *             additionalProperties={
-     *                 "type"="string"
-     *             },
-     *             example={"name": "1", "weekday": "2"}
-     *         )
-     *     ),
-     *     @OA\Parameter(
-     *         name="sort_by",
-     *         in="query",
-     *         required=false,
-     *         description="Field to sort by",
-     *         @OA\Schema(type="string", example="created_at")
-     *     ),
-     *     @OA\Parameter(
-     *         name="sort_order",
-     *         in="query",
-     *         required=false,
-     *         description="Sort order: asc or desc",
-     *         @OA\Schema(type="string", enum={"asc", "desc"}, example="desc")
-     *     ),
-     *     @OA\Parameter(
-     *         name="per_page",
-     *         in="query",
-     *         required=false,
-     *         description="Items per page (default 10, max 100)",
-     *         @OA\Schema(type="integer", minimum=1, maximum=100, example=10)
-     *     ),
-     *     @OA\Parameter(
-     *         name="page",
-     *         in="query",
-     *         required=false,
-     *         description="Page number",
-     *         @OA\Schema(type="integer", minimum=1, example=1)
-     *     ),
-     *     @OA\Response(
-     *         response=200,
-     *         description="Success",
-     *         @OA\JsonContent(
-     *             @OA\Property(property="success", type="boolean", example=true),
-     *             @OA\Property(property="message", type="string", example="Success"),
-     *             @OA\Property(
-     *                 property="data",
-     *                 type="array",
-     *                 @OA\Items(),
-     *             )
-     *         )
-     *     )
-     * )
-     */
-    public function index(SearchFilterRequest $request)
-    {
-        $this->authorize("index", Schedule::class);
-        $data = $this->service->all($request);
-        return $this->response(ScheduleSubjectOfferResource::collection($data));
     }
 
     /**
@@ -134,7 +53,7 @@ class ScheduleController extends Controller
 
     /**
      * @OA\Post(
-     *     path="/api/subject-offers/{subjectOffer}/schedules",
+     *     path="/api/schedules/{subjectOffer}",
      *     tags={"Schedules"},
      *     summary="Create a new schedule for a subject offer",
      *     security={{"bearerAuth":{}}},
@@ -244,6 +163,52 @@ class ScheduleController extends Controller
     {
         $this->authorize("destroy", $schedule);
         $this->service->delete($schedule->id);
-        return $this->response([], statusCode: 204);
+        return $this->response([]);
+    }
+
+    /**
+     * Summary of getScheduleOfTeacher
+     * @param \App\Http\Requests\Schedule\ScheduleFilterRequest $request
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Get(
+     *     path="/api/schedules/teacher",
+     *     tags={"Schedules"},
+     *     summary="Get teacher's schedule for a date range",
+     *     description="Retrieve the authenticated teacher's schedule between from_date and to_date (defaults to current week)",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Parameter(
+     *         name="from_date",
+     *         in="query",
+     *         required=false,
+     *         description="Start date in Y-m-d format (default: start of current week)",
+     *         @OA\Schema(type="string", format="date", example="2025-05-12")
+     *     ),
+     *     @OA\Parameter(
+     *         name="to_date",
+     *         in="query",
+     *         required=false,
+     *         description="End date in Y-m-d format (default: end of current week)",
+     *         @OA\Schema(type="string", format="date", example="2025-05-18")
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(
+     *                 property="data",
+     *                 type="array",
+     *                 @OA\Items()
+     *             )
+     *         )
+     *     ),
+     * )
+     */
+    public function getScheduleOfTeacher(ScheduleFilterRequest $request)
+    {
+        $this->authorize('getScheduleOfTeacher', Schedule::class);
+        $data = $this->service->getScheduleOfTeacher($request);
+        return $this->response($data);
     }
 }

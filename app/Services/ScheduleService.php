@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\LesssonPeriodEnum;
 use App\Enums\RepeatEnum;
 use App\Enums\WeekDayEnum;
+use App\Http\Resources\Schedule\ScheduleDetailResource;
 use App\Http\Resources\SubjectOffer\ScheduleSubjectOfferResource;
 use App\Repositories\ScheduleRepository;
 use App\Traits\DateTrait;
@@ -150,6 +151,21 @@ class ScheduleService extends BaseService
         ];
         $this->repository->update($scheduleData, $schedule->id);
         $data = new ScheduleSubjectOfferResource($schedule->subjectOffer);
+        return $data;
+    }
+
+    /**
+     * Summary of getScheduleOfTeacher
+     * @param mixed $request
+     * @return \Illuminate\Http\Resources\Json\AnonymousResourceCollection
+     */
+    public function getScheduleOfTeacher($request)
+    {
+        $teacher = $request->user()->teacher;
+        $fromDate = $request->from_date();
+        $toDate = $request->to_date();
+        $schedules = $this->repository->getScheduleOfTeacher($teacher->id, $fromDate, $toDate);
+        $data = ScheduleDetailResource::collection($schedules);
         return $data;
     }
 }

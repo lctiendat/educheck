@@ -1707,123 +1707,6 @@
                 ]
             }
         },
-        "/api/schedules": {
-            "get": {
-                "tags": [
-                    "Schedules"
-                ],
-                "summary": "Get list of schedules",
-                "operationId": "bfed299707cf2f47b89d6e0a029966aa",
-                "parameters": [
-                    {
-                        "name": "query",
-                        "in": "query",
-                        "description": "Search keyword",
-                        "required": false,
-                        "schema": {
-                            "type": "string",
-                            "example": "math"
-                        }
-                    },
-                    {
-                        "name": "filters",
-                        "in": "query",
-                        "description": "Dynamic filter object. Example: filters[name]=1&filters[weekday]=2",
-                        "required": false,
-                        "style": "deepObject",
-                        "explode": true,
-                        "schema": {
-                            "type": "object",
-                            "example": {
-                                "name": "1",
-                                "weekday": "2"
-                            },
-                            "additionalProperties": {
-                                "type": "string"
-                            }
-                        }
-                    },
-                    {
-                        "name": "sort_by",
-                        "in": "query",
-                        "description": "Field to sort by",
-                        "required": false,
-                        "schema": {
-                            "type": "string",
-                            "example": "created_at"
-                        }
-                    },
-                    {
-                        "name": "sort_order",
-                        "in": "query",
-                        "description": "Sort order: asc or desc",
-                        "required": false,
-                        "schema": {
-                            "type": "string",
-                            "enum": [
-                                "asc",
-                                "desc"
-                            ],
-                            "example": "desc"
-                        }
-                    },
-                    {
-                        "name": "per_page",
-                        "in": "query",
-                        "description": "Items per page (default 10, max 100)",
-                        "required": false,
-                        "schema": {
-                            "type": "integer",
-                            "maximum": 100,
-                            "minimum": 1,
-                            "example": 10
-                        }
-                    },
-                    {
-                        "name": "page",
-                        "in": "query",
-                        "description": "Page number",
-                        "required": false,
-                        "schema": {
-                            "type": "integer",
-                            "minimum": 1,
-                            "example": 1
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Success",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "properties": {
-                                        "success": {
-                                            "type": "boolean",
-                                            "example": true
-                                        },
-                                        "message": {
-                                            "type": "string",
-                                            "example": "Success"
-                                        },
-                                        "data": {
-                                            "type": "array",
-                                            "items": {}
-                                        }
-                                    },
-                                    "type": "object"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ]
-            }
-        },
         "/api/schedules/{id}": {
             "get": {
                 "tags": [
@@ -2002,13 +1885,13 @@
                 ]
             }
         },
-        "/api/subject-offers/{subjectOffer}/schedules": {
+        "/api/schedules/{subjectOffer}": {
             "post": {
                 "tags": [
                     "Schedules"
                 ],
                 "summary": "Create a new schedule for a subject offer",
-                "operationId": "bda789d764ffc1ee336750d7776c311d",
+                "operationId": "67ee0f22bcf0ec27c0ce1f30a82b8386",
                 "parameters": [
                     {
                         "name": "subjectOffer",
@@ -2085,6 +1968,71 @@
                                         "data": {
                                             "type": "object",
                                             "example": "..."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/schedules/teacher": {
+            "get": {
+                "tags": [
+                    "Schedules"
+                ],
+                "summary": "Get teacher's schedule for a date range",
+                "description": "Retrieve the authenticated teacher's schedule between from_date and to_date (defaults to current week)",
+                "operationId": "4e3f25c4d53c769986bb4306fe1236c5",
+                "parameters": [
+                    {
+                        "name": "from_date",
+                        "in": "query",
+                        "description": "Start date in Y-m-d format (default: start of current week)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2025-05-12"
+                        }
+                    },
+                    {
+                        "name": "to_date",
+                        "in": "query",
+                        "description": "End date in Y-m-d format (default: end of current week)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2025-05-18"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Success"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {}
                                         }
                                     },
                                     "type": "object"
@@ -3643,6 +3591,47 @@
                                         "data": {
                                             "type": "object",
                                             "example": "..."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/subject-offers/teacher": {
+            "get": {
+                "tags": [
+                    "Subject Offers"
+                ],
+                "summary": "Get subject offers of the authenticated teacher",
+                "description": "Returns a list of subject offers assigned to the authenticated teacher",
+                "operationId": "46ded56728c18e8d33f3efb382217787",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Success"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {}
                                         }
                                     },
                                     "type": "object"
