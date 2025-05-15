@@ -2,8 +2,6 @@
 
 namespace App\Policies;
 
-use App\Enums\RoleEnum;
-use App\Models\Batch;
 use App\Models\User;
 
 class BatchPolicy extends BasePolicy
