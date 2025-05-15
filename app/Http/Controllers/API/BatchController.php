@@ -210,7 +210,7 @@ class BatchController extends Controller
      */
     public function update(UpdateBatchRequest $request, Batch $batch)
     {
-        $this->authorize("update", Batch::class);
+        $this->authorize("update", $batch);
         $data = $this->service->update($request->all(), $batch->id);
         return $this->response(new BatchResource($data));
     }
@@ -245,7 +245,7 @@ class BatchController extends Controller
      */
     public function destroy(Batch $batch)
     {
-        $this->authorize("destroy", Batch::class);
+        $this->authorize("destroy", $batch);
         $this->service->delete($batch->id);
         $data = [];
         return $this->response($data);

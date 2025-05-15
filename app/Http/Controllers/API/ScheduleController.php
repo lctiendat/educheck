@@ -211,7 +211,7 @@ class ScheduleController extends Controller
      */
     public function update(UpdateScheduleRequest $request, Schedule $schedule)
     {
-        $this->authorize("update", Schedule::class);
+        $this->authorize("update", $schedule);
         $data = $this->service->update($request->all(), $schedule);
         return $this->response($data);
     }
@@ -242,7 +242,7 @@ class ScheduleController extends Controller
      */
     public function destroy(Schedule $schedule)
     {
-        $this->authorize("destroy", Schedule::class);
+        $this->authorize("destroy", $schedule);
         $this->service->delete($schedule->id);
         return $this->response([], statusCode: 204);
     }

@@ -214,7 +214,7 @@ class SubjectOfferController extends Controller
      */
     public function update(UpdateSubjectOfferRequest $request, SubjectOffer $subjectOffer)
     {
-        $this->authorize("update", SubjectOffer::class);
+        $this->authorize("update", $subjectOffer);
         $data = $this->service->update($request->all(), $subjectOffer->id);
         return $this->response(new SubjectOfferResource($data));
     }
@@ -248,7 +248,7 @@ class SubjectOfferController extends Controller
      */
     public function destroy(SubjectOffer $subjectOffer)
     {
-        $this->authorize("destroy", SubjectOffer::class);
+        $this->authorize("destroy", $subjectOffer);
         $this->service->delete($subjectOffer->id);
         $data = [];
         return $this->response($data);
