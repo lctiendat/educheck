@@ -39,8 +39,8 @@ class Teacher extends Model
         return $this->belongsTo(Department::class, 'department_id');
     }
 
-    function schedules()
+    function subjectOffers()
     {
-        return $this->hasMany(Schedule::class);
+        return $this->hasMany(SubjectOffer::class);
     }
 }
