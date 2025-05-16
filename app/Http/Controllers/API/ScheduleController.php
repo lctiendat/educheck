@@ -205,10 +205,10 @@ class ScheduleController extends Controller
      *     ),
      * )
      */
-    public function getScheduleOfTeacher(ScheduleFilterRequest $request)
+    public function getScheduleOfMe(ScheduleFilterRequest $request)
     {
-        $this->authorize('getScheduleOfTeacher', Schedule::class);
-        $data = $this->service->getScheduleOfTeacher($request);
+        $this->authorize('getScheduleOfMe', Schedule::class);
+        $data = $this->service->getScheduleOfMe($request);
         return $this->response($data);
     }
 }

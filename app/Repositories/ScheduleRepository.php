@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Enums\LesssonPeriodEnum;
 use App\Models\Schedule;
+use App\Models\Student;
 use Carbon\Carbon;
 
 class ScheduleRepository extends BaseRepository
@@ -43,6 +44,16 @@ class ScheduleRepository extends BaseRepository
     {
         return $this->model::whereHas('subjectOffer', function ($query) use ($teacherId) {
             $query->where('teacher_id', $teacherId);
+        })
+            ->whereBetween('date', [$fromDate, $toDate])
+            ->get();
+    }
+
+    public function getScheduleOfStudent($studentId, $fromDate, $toDate)
+    {
+        $student = Student::with('classes')->find($studentId);
+        return Schedule::whereHas('subjectOffer', function ($query) use ($student) {
+            $query->where('classes_id', $student->classes_id);
         })
             ->whereBetween('date', [$fromDate, $toDate])
             ->get();

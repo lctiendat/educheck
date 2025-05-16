@@ -26,4 +26,9 @@ class Classes extends Model
     {
         return $this->hasMany(Student::class);
     }
+
+    function subjectOffers()
+    {
+        return $this->hasMany(SubjectOffer::class);
+    }
 }
