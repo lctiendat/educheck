@@ -35,8 +35,8 @@ extends BasePolicy
         return $this->isAdmin($user);
     }
 
-    public function getScheduleOfTeacher(User $user)
+    public function getScheduleOfMe(User $user)
     {
-        return $this->isTeacher($user);
+        return $this->isTeacher($user) || $this->isStudent($user);
     }
 }

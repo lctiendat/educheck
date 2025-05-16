@@ -65,7 +65,7 @@ Route::middleware("auth:sanctum")->group(function () {
     });
 
     Route::prefix('schedules')->group(function () {
-        Route::get('/teacher', [ScheduleController::class, 'getScheduleOfTeacher'])->name('schedule.get-of-teacher');
+        Route::get('/me', [ScheduleController::class, 'getScheduleOfMe'])->name('schedule.get-of-me');
         Route::post('/{subjectOffer}', [ScheduleController::class, 'create'])->name('schedules.create');
         Route::get('/{schedule}', [ScheduleController::class, 'show'])->name('schedules.show');
         Route::put('/{schedule}', [ScheduleController::class, 'update'])->name('schedules.update');

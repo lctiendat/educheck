@@ -24,4 +24,9 @@ class BasePolicy
     {
         return $user->role == RoleEnum::TEACHER;
     }
+
+    public function isStudent(User $user)
+    {
+        return $user->role == RoleEnum::STUDENT;
+    }
 }
