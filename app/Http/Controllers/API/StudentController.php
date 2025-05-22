@@ -165,6 +165,8 @@ class StudentController extends Controller
      *             @OA\Property(property="graduation_date", type="string", format="date", example="2023-06-01"),
      *             @OA\Property(property="major_id", type="integer", example=1),
      *             @OA\Property(property="batch_id", type="integer", example=2)
+     *             @OA\Property(property="classes_id", type="integer", example=2)
+
      *         )
      *     ),
      *     @OA\Response(
@@ -216,7 +218,8 @@ class StudentController extends Controller
      *             @OA\Property(property="enrollment_date", type="string", format="date", example="2018-09-01"),
      *             @OA\Property(property="graduation_date", type="string", format="date", example="2022-06-01"),
      *             @OA\Property(property="major_id", type="integer", example=1),
-     *             @OA\Property(property="batch_id", type="integer", example=3)
+     *             @OA\Property(property="batch_id", type="integer", example=3),
+     *             @OA\Property(property="classes_id", type="integer", example=2)
      *         )
      *     ),
      *     @OA\Response(

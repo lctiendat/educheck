@@ -32,4 +32,9 @@ class Schedule extends Model
     {
         return $this->hasOne(QrCode::class);
     }
+
+    function attendance()
+    {
+        return $this->hasMany(Attendance::class);
+    }
 }
