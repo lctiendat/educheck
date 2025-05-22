@@ -8,6 +8,7 @@ use App\Http\Requests\Batch\UpdateBatchRequest;
 use App\Http\Resources\Batch\BatchResource;
 use App\Http\Requests\BatchRequest;
 use App\Http\Requests\SearchFilterRequest;
+use App\Http\Resources\PaginationResource;
 use App\Models\Batch;
 use App\Services\BatchService;
 
@@ -98,7 +99,7 @@ class BatchController extends Controller
     {
         $this->authorize("index", Batch::class);
         $data = $this->service->all($request);
-        return $this->response(BatchResource::collection($data));
+        return $this->response(new PaginationResource(BatchResource::collection($data)));
     }
 
     /**

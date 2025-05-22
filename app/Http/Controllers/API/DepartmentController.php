@@ -8,6 +8,7 @@ use App\Http\Requests\Department\UpdateDepartmentRequest;
 use App\Http\Requests\DepartmentRequest;
 use App\Http\Requests\SearchFilterRequest;
 use App\Http\Resources\Department\DepartmentResource;
+use App\Http\Resources\PaginationResource;
 use App\Models\Department;
 use App\Services\DepartmentService;
 
@@ -98,7 +99,7 @@ class DepartmentController extends Controller
     {
         $this->authorize("index", Department::class);
         $data = $this->service->all($request);
-        return $this->response(DepartmentResource::collection($data));
+        return $this->response(new PaginationResource(DepartmentResource::collection($data)));
     }
 
     /**

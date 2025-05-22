@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\SearchFilterRequest;
 use App\Http\Requests\Subject\CreateSubjectRequest;
 use App\Http\Requests\Subject\UpdateSubjectRequest;
+use App\Http\Resources\PaginationResource;
 use App\Http\Resources\Subject\SubjectResource;
 use App\Models\Subject;
 use App\Services\SubjectService;
@@ -96,7 +97,7 @@ class SubjectController extends Controller
     {
         $this->authorize("index", Subject::class);
         $data = $this->service->all($request);
-        return $this->response(SubjectResource::collection($data));
+        return $this->response(new PaginationResource(SubjectResource::collection($data)));
     }
 
     /**

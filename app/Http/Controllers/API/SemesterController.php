@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\SearchFilterRequest;
 use App\Http\Requests\Semester\CreateSemesterRequest;
 use App\Http\Requests\Semester\UpdateSemesterRequest;
+use App\Http\Resources\PaginationResource;
 use App\Http\Resources\Semester\SemesterResource;
 use App\Models\Semester;
 use App\Services\SemesterService;
@@ -95,7 +96,7 @@ class SemesterController extends Controller
     {
         $this->authorize("index", Semester::class);
         $data = $this->service->all($request);
-        return $this->response(SemesterResource::collection($data));
+        return $this->response(new PaginationResource(SemesterResource::collection($data)));
     }
 
     /**
