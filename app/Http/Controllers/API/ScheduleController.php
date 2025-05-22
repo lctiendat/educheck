@@ -172,9 +172,9 @@ class ScheduleController extends Controller
      * @param \App\Http\Requests\Schedule\ScheduleFilterRequest $request
      * @return mixed|\Illuminate\Http\JsonResponse
      * @OA\Get(
-     *     path="/api/schedules/teacher",
+     *     path="/api/schedules/me",
      *     tags={"Schedules"},
-     *     summary="Get teacher's schedule for a date range",
+     *     summary="Get teacher's an student's schedule for a date range",
      *     description="Retrieve the authenticated teacher's schedule between from_date and to_date (defaults to current week)",
      *     security={{"bearerAuth":{}}},
      *     @OA\Parameter(
