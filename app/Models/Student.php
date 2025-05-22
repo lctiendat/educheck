@@ -47,4 +47,9 @@ class Student extends Model
     {
         return $this->belongsTo(Classes::class);
     }
+
+    function attendances()
+    {
+        return $this->hasMany(Attendance::class);
+    }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Models\Schedule;
 use App\Models\User;
 
 class SchedulePolicy
@@ -38,5 +39,10 @@ extends BasePolicy
     public function getScheduleOfMe(User $user)
     {
         return $this->isTeacher($user) || $this->isStudent($user);
+    }
+
+    public function createQrCode(User $user, Schedule $schedule)
+    {
+        return $this->isTeacher($user) && $user->teacher->id == $schedule->subjectOffer->teacher_id;
     }
 }

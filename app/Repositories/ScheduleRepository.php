@@ -5,13 +5,18 @@ namespace App\Repositories;
 use App\Enums\LesssonPeriodEnum;
 use App\Models\Schedule;
 use App\Models\Student;
+use App\Traits\DateTrait;
 use Carbon\Carbon;
 
 class ScheduleRepository extends BaseRepository
 {
-    public function __construct(Schedule $model)
+    use DateTrait;
+    protected $studentModel;
+    public function __construct(Schedule $model, Student $studentModel)
     {
         parent::__construct($model);
+        $this->studentModel = $studentModel;
+        $this->model = $model;
     }
 
     /**
@@ -49,10 +54,17 @@ class ScheduleRepository extends BaseRepository
             ->get();
     }
 
+    /**
+     * Summary of getScheduleOfStudent
+     * @param mixed $studentId
+     * @param mixed $fromDate
+     * @param mixed $toDate
+     * @return \Illuminate\Database\Eloquent\Collection<int, Schedule>
+     */
     public function getScheduleOfStudent($studentId, $fromDate, $toDate)
     {
-        $student = Student::with('classes')->find($studentId);
-        return Schedule::whereHas('subjectOffer', function ($query) use ($student) {
+        $student = $this->studentModel::with('classes')->find($studentId);
+        return $this->model::whereHas('subjectOffer', function ($query) use ($student) {
             $query->where('classes_id', $student->classes_id);
         })
             ->whereBetween('date', [$fromDate, $toDate])

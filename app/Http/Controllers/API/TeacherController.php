@@ -7,6 +7,9 @@ use App\Http\Requests\SearchFilterRequest;
 use App\Http\Requests\Teacher\CreateTeacherRequest;
 use App\Http\Requests\Teacher\UpdateTeacherRequest;
 use App\Http\Resources\Teacher\TeacherResource;
+use App\Models\Schedule;
+use App\Models\Student;
+use App\Models\SubjectOffer;
 use App\Models\Teacher;
 use App\Services\TeacherService;
 use App\Services\UserService;
@@ -269,6 +272,49 @@ class TeacherController extends Controller
         $this->service->delete($teacher->id);
         $this->userService->delete($teacher->user_id);
         $data = [];
+        return $this->response($data);
+    }
+
+    /**
+     * Summary of attendanceStudent
+     * @param \App\Models\Schedule $schedule
+     * @param \App\Models\Student $student
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Post(
+     *     path="/api/teachers/{schedule}/student/{student}",
+     *     tags={"Teachers"},
+     *     summary="Mark attendance for a student",
+     *     description="Mark attendance for a specific student in a schedule",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Parameter(
+     *         name="schedule",
+     *         in="path",
+     *         required=true,
+     *         description="Schedule ID",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Parameter(
+     *         name="student",
+     *         in="path",
+     *         required=true,
+     *         description="Student ID",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *    @OA\Response(
+     *        response=200,
+     *       description="Success",
+     *       @OA\JsonContent(
+     *           @OA\Property(property="success", type="boolean", example=true),
+     *          @OA\Property(property="message", type="string", example="Success"),
+     *          @OA\Property(property="data", type="object", example="..."),
+     *      )
+     *   )
+     * )
+     */
+    public function attendanceStudent(Schedule $schedule, Student $student)
+    {
+        $this->authorize("attendanceStudent", Teacher::class);
+        $data = $this->service->attendanceStudent($schedule, $student);
         return $this->response($data);
     }
 }

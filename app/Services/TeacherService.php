@@ -2,21 +2,35 @@
 
 namespace App\Services;
 
+use App\Helpers\DateHelper;
 use App\Http\Resources\Teacher\TeacherResource;
+use App\Repositories\AttendanceRepository;
+use App\Repositories\SubjectOfferRepository;
 use App\Repositories\TeacherRepository;
 use App\Repositories\UserRepository;
+use App\Traits\DateTrait;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 class TeacherService extends BaseService
 {
+    use DateTrait;
     protected $repository;
     protected $userRepository;
+    protected $subjectOfferRepository;
+    protected $attendanceRepository;
 
-    public function __construct(TeacherRepository $repository, UserRepository $userRepository)
-    {
+    public function __construct(
+        TeacherRepository $repository,
+        UserRepository $userRepository,
+        SubjectOfferRepository $subjectOfferRepository,
+        AttendanceRepository $attendanceRepository
+    ) {
         $this->repository = $repository;
         $this->userRepository = $userRepository;
+        $this->subjectOfferRepository = $subjectOfferRepository;
+        $this->attendanceRepository = $attendanceRepository;
     }
 
     /**
@@ -63,5 +77,38 @@ class TeacherService extends BaseService
             DB::rollBack();
             throw $th;
         }
+    }
+
+    /**
+     * Summary of attendanceStudent
+     * @param mixed $schedule
+     * @param mixed $student
+     * @throws \Symfony\Component\HttpKernel\Exception\BadRequestHttpException
+     * @return array
+     */
+    public function attendanceStudent($schedule, $student)
+    {
+        $startTime = $schedule->start_time;
+        $endTime = $schedule->end_time;
+        $scheduleId = $schedule->id;
+        $availableTime = DateHelper::checkAvailableTimeRanger($startTime, $endTime);
+        if (!$availableTime) {
+            throw new BadRequestHttpException(TIME_NOT_AVAILABLE_MESSAGE);
+        }
+        $studentExist = $this->subjectOfferRepository->checkStudentOfSubjectOffer($student->id, $scheduleId);
+        if (!$studentExist) {
+            throw new BadRequestHttpException(STUDENT_NOT_IN_CLASS_MESSAGE);
+        }
+        $checkAlreadyAttendance = $this->attendanceRepository->checkAlreadyAttendanceByDate($student->id, $scheduleId);
+        if ($checkAlreadyAttendance) {
+            throw new BadRequestHttpException(ALREADY_ATTENDANCE_MESSAGE);
+        }
+        $this->attendanceRepository->create([
+            'student_id' => $student->id,
+            'schedule_id' => $scheduleId,
+            'check_in_at' => $this->getCurrentDateTime(),
+        ]);
+        $data = [];
+        return $data;
     }
 }

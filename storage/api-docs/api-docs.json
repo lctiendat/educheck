@@ -1990,7 +1990,7 @@
                 ],
                 "summary": "Get teacher's schedule for a date range",
                 "description": "Retrieve the authenticated teacher's schedule between from_date and to_date (defaults to current week)",
-                "operationId": "4e3f25c4d53c769986bb4306fe1236c5",
+                "operationId": "6e5cd9dcfb1fd646f4150663cef9d824",
                 "parameters": [
                     {
                         "name": "from_date",
@@ -2033,6 +2033,110 @@
                                         "data": {
                                             "type": "array",
                                             "items": {}
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/schedules/{id}/qr-code": {
+            "post": {
+                "tags": [
+                    "Schedules"
+                ],
+                "summary": "Create a QR code for a schedule",
+                "description": "Summary of createQrCode",
+                "operationId": "23f0d2ce555b75fa0ccb6a2049fa843c",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of the schedule",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Success"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": "..."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/schedules/{id}/students": {
+            "get": {
+                "tags": [
+                    "Subject Offers"
+                ],
+                "summary": "Get students of a schedules",
+                "description": "Summary of getStudents",
+                "operationId": "24f59d71948239f89ecc4bc9a1f4eb18",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of the schedules",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Success"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": "..."
                                         }
                                     },
                                     "type": "object"
@@ -2814,6 +2918,66 @@
                 "responses": {
                     "200": {
                         "description": "Success"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/students/attendance": {
+            "post": {
+                "tags": [
+                    "Students"
+                ],
+                "summary": "Record student attendance",
+                "description": "Record attendance for a student",
+                "operationId": "ed86c9e2afbccbaa9acccbb6b30198b2",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "code"
+                                ],
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": "123456"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Success"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": "..."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
                     }
                 },
                 "security": [
@@ -4054,6 +4218,67 @@
                     }
                 ]
             }
+        },
+        "/api/teachers/{schedule}/student/{student}": {
+            "post": {
+                "tags": [
+                    "Teachers"
+                ],
+                "summary": "Mark attendance for a student",
+                "description": "Mark attendance for a specific student in a schedule",
+                "operationId": "a10c8a809f85a8be0e64be215aab0b7a",
+                "parameters": [
+                    {
+                        "name": "schedule",
+                        "in": "path",
+                        "description": "Schedule ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "student",
+                        "in": "path",
+                        "description": "Student ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Success"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": "..."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
         }
     },
     "components": {
@@ -4096,6 +4321,10 @@
             "description": "Schedules"
         },
         {
+            "name": "Subject Offers",
+            "description": "Subject Offers"
+        },
+        {
             "name": "Semesters",
             "description": "Semesters"
         },
@@ -4106,10 +4335,6 @@
         {
             "name": "Subjects",
             "description": "Subjects"
-        },
-        {
-            "name": "Subject Offers",
-            "description": "Subject Offers"
         },
         {
             "name": "Teachers",

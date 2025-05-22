@@ -7,6 +7,7 @@ use App\Http\Requests\SearchFilterRequest;
 use App\Http\Requests\SubjectOffer\CreateSubjectOfferRequest;
 use App\Http\Requests\SubjectOffer\UpdateSubjectOfferRequest;
 use App\Http\Resources\Schedule\ScheduleResource;
+use App\Http\Resources\Student\StudentResource;
 use App\Http\Resources\SubjectOffer\ScheduleSubjectOfferResource;
 use App\Http\Resources\SubjectOffer\SubjectOfferResource;
 use App\Models\SubjectOffer;

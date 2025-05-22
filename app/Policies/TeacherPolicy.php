@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Models\SubjectOffer;
 use App\Models\User;
 
 class TeacherPolicy
@@ -38,5 +39,10 @@ extends BasePolicy
     public function destroy(User $user)
     {
         return $this->isAdmin($user);
+    }
+
+    public function attendanceStudent(User $user, SubjectOffer $subjectOffer)
+    {
+        return $this->isTeacher($user) && $user->teacher->id == $subjectOffer->teacher_id;
     }
 }
