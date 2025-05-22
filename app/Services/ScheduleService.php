@@ -8,9 +8,11 @@ use App\Enums\RoleEnum;
 use App\Enums\WeekDayEnum;
 use App\Http\Resources\Schedule\ScheduleDetailResource;
 use App\Http\Resources\SubjectOffer\ScheduleSubjectOfferResource;
+use App\Repositories\QrCodeRepository;
 use App\Repositories\ScheduleRepository;
 use App\Traits\DateTrait;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
@@ -18,10 +20,14 @@ class ScheduleService extends BaseService
 {
     use DateTrait;
     protected $repository;
+    protected $qrCodeRepository;
 
-    public function __construct(ScheduleRepository $repository)
-    {
+    public function __construct(
+        ScheduleRepository $repository,
+        QrCodeRepository $qrCodeRepository
+    ) {
         $this->repository = $repository;
+        $this->qrCodeRepository = $qrCodeRepository;
     }
 
     /**
@@ -178,6 +184,32 @@ class ScheduleService extends BaseService
                 $schedules;
         }
         $data = ScheduleDetailResource::collection($schedules);
+        return $data;
+    }
+
+    /**
+     * Summary of createQrCode
+     * @param mixed $subjectOffer
+     * @return string
+     */
+    public function createQrCode($schedule)
+    {
+        $now = $this->getCurrentDate();
+        $expiredAt = Carbon::now()->addSeconds((int)config('app.qr_code.expire'))->format('Y-m-d H:i:s');
+        $code = Crypt::encrypt($schedule->id);
+        $qrCode = [
+            'schedule_id' => $schedule->id,
+            'date' => $now,
+            'code' => $code,
+            'expired_at' => $expiredAt
+        ];
+        $oldQrCode = $this->qrCodeRepository->getQrCodeByDate($schedule->id, $now);
+        if ($oldQrCode) {
+            $this->qrCodeRepository->update($qrCode, $oldQrCode->id);
+        } else {
+            $this->qrCodeRepository->create($qrCode);
+        }
+        $data = $code;
         return $data;
     }
 }

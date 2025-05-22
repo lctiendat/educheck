@@ -11,6 +11,11 @@ const UNAUTHORIZED_MESSAGE = 'Unauthorized.';
 const INVALID_CREDENTIALS_MESSAGE = 'Invalid credentials.';
 const TOKEN_EXPIRED_MESSAGE = 'Token expired.';
 const SCHEDULE_EXIST_MESSAGE = 'Schedule already exists for this room on the selected date and time.';
+const ATTENDANCE_ERROR_MESSAGE = 'Attendance error.';
+const INVALID_QR_CODE_MESSAGE = 'Invalid QR code.';
+const ALREADY_ATTENDANCE_MESSAGE = 'You have already attended this class.';
+const STUDENT_NOT_IN_CLASS_MESSAGE = 'You are not in this class.';
+const TIME_NOT_AVAILABLE_MESSAGE = 'Time not available.';
 
 function getStatusCode(Throwable $exception): int
 {

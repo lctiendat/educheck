@@ -29,7 +29,6 @@ class SubjectOffer extends Model
     {
         return $this->belongsTo(Teacher::class);
     }
-
     public function schedules()
     {
         return $this->hasMany(Schedule::class);

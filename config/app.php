@@ -128,9 +128,12 @@ return [
      * Application Token Expiration
      * --------------------------------------------------------------------------
      */
-    
+
     'token' => [
         'access_token_expire' => env('ACCESS_TOKEN_EXPIRE', 60),
         'refresh_token_expire' => env('REFRESH_TOKEN_EXPIRE', 60 * 24 * 30),
+    ],
+    'qr_code' => [
+        'expire' => env('QR_CODE_EXPIRY', 60),
     ]
 ];

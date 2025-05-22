@@ -50,4 +50,18 @@ trait DateTrait
         }
         return $dates;
     }
+
+    static function getCurrentDate()
+    {
+        return Carbon::now()->format('Y-m-d');
+    }
+    static function getCurrentDateTime()
+    {
+        return Carbon::now()->format('Y-m-d H:i:s');
+    }
+
+    static function getCurrentTime()
+    {
+        return Carbon::now()->format('H:i:s');
+    }
 }

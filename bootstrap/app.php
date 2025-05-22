@@ -1,6 +1,8 @@
 <?php
 
+use App\Console\Commands\NoticationRefreshQrCodeWhenItExpiry;
 use App\Http\Middleware\CheckTokenExpiry;
+use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -18,7 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions) {
         $exceptions->renderable(function (Throwable $th) {
             $statusCode = getStatusCode($th);
-            $message = $statusCode == 404 ? DATA_NOT_FOUND_MESSAGE : $th->getMessage() ?? INTERNAL_SERVER_ERROR_MESSAGE;
+            $message =  $th->getMessage() ?? INTERNAL_SERVER_ERROR_MESSAGE;
             $data = $th->getTrace() ?? null;
             return response()->json([
                 'success' => false,
@@ -26,4 +28,9 @@ return Application::configure(basePath: dirname(__DIR__))
                 'data' => $data,
             ], $statusCode);
         });
-    })->create();
+    })
+    ->withSchedule(function (Schedule $schedule) {
+        $schedule->command('app:notication-refresh-qr-code-when-it-expiry')->everyMinute();
+        $schedule->command('app:auto-close-qr-code')->everyMinute();
+    })
+    ->create();

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\SearchFilterRequest;
+use App\Http\Requests\Student\AttendanceRequest;
 use App\Http\Requests\Student\CreateStudentRequest;
 use App\Http\Requests\Student\UpdateStudentRequest;
 use App\Http\Resources\Student\StudentResource;
@@ -264,6 +265,42 @@ class StudentController extends Controller
         $this->service->delete($student->id);
         $this->userService->delete($student->user_id);
         $data = [];
+        return $this->response($data);
+    }
+
+    /**
+     * Summary of attendance
+     * @param \App\Http\Requests\Student\AttendanceRequest $request
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Post(
+     *     path="/api/students/attendance",
+     *     tags={"Students"},
+     *     summary="Record student attendance",
+     *     description="Record attendance for a student",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"code"},
+     *            @OA\Property(property="code", type="string", example="123456"),
+     *        )
+     *    ),
+     *    @OA\Response(
+     *        response=200,
+     *       description="Success",
+     *       @OA\JsonContent(
+     *           @OA\Property(property="success", type="boolean", example=true),
+     *          @OA\Property(property="message", type="string", example="Success"),
+     *          @OA\Property(property="data", type="object", example="..."),
+     *      )
+     *   )
+     * )
+     */
+    public function attendance(AttendanceRequest $request)
+    {
+        $user = $request->user();
+        $this->authorize("attendance", $user);
+        $data = $this->service->attendance($request);
         return $this->response($data);
     }
 }

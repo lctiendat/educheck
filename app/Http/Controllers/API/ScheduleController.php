@@ -7,6 +7,7 @@ use App\Http\Requests\Schedule\CreateScheduleRequest;
 use App\Http\Requests\Schedule\ScheduleFilterRequest;
 use App\Http\Requests\Schedule\UpdateScheduleRequest;
 use App\Http\Resources\Schedule\ScheduleResource;
+use App\Http\Resources\Student\StudentResource;
 use App\Models\Schedule;
 use App\Models\SubjectOffer;
 use App\Services\ScheduleService;
@@ -209,6 +210,73 @@ class ScheduleController extends Controller
     {
         $this->authorize('getScheduleOfMe', Schedule::class);
         $data = $this->service->getScheduleOfMe($request);
+        return $this->response($data);
+    }
+
+    /**
+     * Summary of createQrCode
+     * @param \App\Models\Schedule $schedule
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Post(
+     *     path="/api/schedules/{id}/qr-code",
+     *     tags={"Schedules"},
+     *     summary="Create a QR code for a schedule",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="ID of the schedule",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(property="data", type="object", example="...")
+     *         )
+     *     )
+     * )
+     */
+    public function createQrCode(Schedule $schedule)
+    {
+        $this->authorize("createQrCode", $schedule);
+        $data = $this->service->createQrCode($schedule);
+        return $this->response($data);
+    }
+
+    /**
+     * Summary of getStudents
+     * @param \App\Models\SubjectOffer $subjectOffer
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Get(
+     *     path="/api/schedules/{id}/students",
+     *     tags={"Subject Offers"},
+     *     summary="Get students of a schedules",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="ID of the schedules",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(property="data", type="object", example="...")
+     *         )
+     *     )
+     * )
+     */
+    public function getStudents(SubjectOffer $subjectOffer)
+    {
+        $data = StudentResource::collection($subjectOffer?->classes?->students);
         return $this->response($data);
     }
 }

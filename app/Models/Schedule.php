@@ -27,4 +27,9 @@ class Schedule extends Model
     {
         return $this->belongsTo(SubjectOffer::class);
     }
+
+    function qrCode()
+    {
+        return $this->hasOne(QrCode::class);
+    }
 }
