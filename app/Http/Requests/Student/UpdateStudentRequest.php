@@ -27,6 +27,7 @@ class UpdateStudentRequest extends BaseRequest
             'status' => 'nullable|in:0,1,2,3,4',
             'major_id' => 'nullable|exists:majors,id',
             'batch_id' => 'nullable|exists:batches,id',
+            'classes_id' => 'nullable|exists:classes,id',
         ];
     }
 }

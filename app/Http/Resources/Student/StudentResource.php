@@ -3,6 +3,7 @@
 namespace App\Http\Resources\Student;
 
 use App\Http\Resources\Batch\BatchResource;
+use App\Http\Resources\Classes\ClassesResource;
 use App\Http\Resources\Major\MajorResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -31,6 +32,7 @@ class StudentResource extends JsonResource
             "status" => $this->status,
             "major" => new MajorResource($this->major),
             "batch" => new BatchResource($this->batch),
+            "classroom" => new ClassesResource($this->classes),
             "created_at" => $this->created_at,
             "updated_at" => $this->updated_at,
         ];

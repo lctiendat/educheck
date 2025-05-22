@@ -9,7 +9,8 @@ class Attendance extends Model
     protected $fillable = [
         'student_id',
         'qr_code_id',
-        'check_in_at'
+        'check_in_at',
+        'schedule_id',
     ];
 
     public function student()
@@ -20,5 +21,10 @@ class Attendance extends Model
     public function qrCode()
     {
         return $this->belongsTo(QrCode::class);
+    }
+
+    public function schedule()
+    {
+        return $this->belongsTo(Schedule::class);
     }
 }

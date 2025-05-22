@@ -27,6 +27,7 @@ class CreateStudentRequest extends BaseRequest
             'graduation_date' => 'required|date|date_format:Y-m-d|after:enrollment_date',
             'major_id' => 'required|exists:majors,id',
             'batch_id' => 'required|exists:batches,id',
+            'classes_id ' => 'required|exists:classes,id',
         ];
     }
 }
