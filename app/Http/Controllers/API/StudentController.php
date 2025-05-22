@@ -7,6 +7,7 @@ use App\Http\Requests\SearchFilterRequest;
 use App\Http\Requests\Student\AttendanceRequest;
 use App\Http\Requests\Student\CreateStudentRequest;
 use App\Http\Requests\Student\UpdateStudentRequest;
+use App\Http\Resources\PaginationResource;
 use App\Http\Resources\Student\StudentResource;
 use App\Models\Student;
 use App\Services\StudentService;
@@ -101,7 +102,7 @@ class StudentController extends Controller
     {
         $this->authorize("index", Student::class);
         $data = $this->service->all($request);
-        return $this->response(StudentResource::collection($data));
+        return $this->response(new PaginationResource(StudentResource::collection($data)));
     }
 
     /**

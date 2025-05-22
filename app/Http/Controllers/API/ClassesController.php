@@ -7,6 +7,7 @@ use App\Http\Requests\Classes\CreateClassesRequest;
 use App\Http\Requests\Classes\UpdateClassesRequest;
 use App\Http\Requests\SearchFilterRequest;
 use App\Http\Resources\Classes\ClassesResource;
+use App\Http\Resources\PaginationResource;
 use App\Models\Classes;
 use App\Services\ClassesService;
 use Illuminate\Http\Request;
@@ -97,7 +98,7 @@ class ClassesController extends Controller
     {
         $this->authorize("index", Classes::class);
         $data = $this->service->all($request);
-        return $this->response(ClassesResource::collection($data));
+        return $this->response(new PaginationResource(ClassesResource::collection($data)));
     }
 
     /**

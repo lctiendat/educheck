@@ -42,8 +42,8 @@ class SearchFilterRequest extends BaseRequest
     public function pagination(): array
     {
         return [
-            'page'     => $this->input('page', 1),
-            'per_page' => $this->input('per_page', 10),
+            'page'     => $this->input('page'),
+            'per_page' => $this->input('per_page'),
         ];
     }
 }

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\SearchFilterRequest;
 use App\Http\Requests\Teacher\CreateTeacherRequest;
 use App\Http\Requests\Teacher\UpdateTeacherRequest;
+use App\Http\Resources\PaginationResource;
 use App\Http\Resources\Teacher\TeacherResource;
 use App\Models\Schedule;
 use App\Models\Student;
@@ -103,7 +104,7 @@ class TeacherController extends Controller
     {
         $this->authorize("index", Teacher::class);
         $data = $this->service->all($request);
-        return $this->response(TeacherResource::collection($data));
+        return $this->response(new PaginationResource(TeacherResource::collection($data)));
     }
 
     /**

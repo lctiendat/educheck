@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\SearchFilterRequest;
 use App\Http\Requests\SubjectOffer\CreateSubjectOfferRequest;
 use App\Http\Requests\SubjectOffer\UpdateSubjectOfferRequest;
+use App\Http\Resources\PaginationResource;
 use App\Http\Resources\Schedule\ScheduleResource;
 use App\Http\Resources\Student\StudentResource;
 use App\Http\Resources\SubjectOffer\ScheduleSubjectOfferResource;
@@ -99,7 +100,7 @@ class SubjectOfferController extends Controller
     {
         $this->authorize("index", SubjectOffer::class);
         $data = $this->service->all($request);
-        return $this->response(SubjectOfferResource::collection($data));
+        return $this->response(new PaginationResource(SubjectOfferResource::collection($data)));
     }
 
     /**

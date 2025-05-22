@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\SearchFilterRequest;
+use App\Http\Resources\PaginationResource;
 use App\Http\Resources\Room\RoomResource;
 use App\Models\Room;
 use App\Services\RoomService;
@@ -95,6 +96,6 @@ class RoomController extends Controller
     {
         $this->authorize("index", Room::class);
         $data = $this->service->all($request);
-        return $this->response(RoomResource::collection($data));
+        return $this->response(new PaginationResource(RoomResource::collection($data)));
     }
 }

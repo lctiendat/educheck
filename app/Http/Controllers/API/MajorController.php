@@ -7,6 +7,7 @@ use App\Http\Requests\Major\CreateMajorRequest;
 use App\Http\Requests\Major\UpdateMajorRequest;
 use App\Http\Requests\SearchFilterRequest;
 use App\Http\Resources\Major\MajorResource;
+use App\Http\Resources\PaginationResource;
 use App\Models\Major;
 use App\Services\MajorService;
 
@@ -97,7 +98,7 @@ class MajorController extends Controller
     {
         $this->authorize("index", Major::class);
         $data = $this->service->all($request);
-        return $this->response(MajorResource::collection($data));
+        return $this->response(new PaginationResource(MajorResource::collection($data)));
     }
 
     /**
