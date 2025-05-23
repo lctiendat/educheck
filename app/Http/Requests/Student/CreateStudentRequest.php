@@ -25,9 +25,9 @@ class CreateStudentRequest extends BaseRequest
             'phone_number' => 'nullable|string|max:15',
             'enrollment_date' => 'required|date|date_format:Y-m-d|before:today',
             'graduation_date' => 'required|date|date_format:Y-m-d|after:enrollment_date',
-            'major_id' => 'required|exists:majors,id',
-            'batch_id' => 'required|exists:batches,id',
-            'classes_id ' => 'required|exists:classes,id',
+            'major_id' => 'nullable|exists:majors,id',
+            'batch_id' => 'nullable|exists:batches,id',
+            'classes_id' => 'nullable|exists:classes,id',
         ];
     }
 }

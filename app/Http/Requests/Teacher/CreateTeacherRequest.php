@@ -17,7 +17,7 @@ class CreateTeacherRequest extends BaseRequest
             'date_of_birth' => 'required|date|before:today',
             'address' => 'nullable|string|max:255',
             'phone_number' => 'nullable|string|max:15',
-            'department_id' => 'required|exists:departments,id',
+            'department_id' => 'nullable|exists:departments,id',
             'start_working_date' => 'required|date',
         ];
     }
