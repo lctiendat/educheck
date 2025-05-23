@@ -1983,14 +1983,14 @@
                 ]
             }
         },
-        "/api/schedules/teacher": {
+        "/api/schedules/me": {
             "get": {
                 "tags": [
                     "Schedules"
                 ],
-                "summary": "Get teacher's schedule for a date range",
+                "summary": "Get teacher's an student's schedule for a date range",
                 "description": "Retrieve the authenticated teacher's schedule between from_date and to_date (defaults to current week)",
-                "operationId": "6e5cd9dcfb1fd646f4150663cef9d824",
+                "operationId": "31945b14a72169fa2d72cbd8d2cf8ca0",
                 "parameters": [
                     {
                         "name": "from_date",
@@ -2692,6 +2692,10 @@
                                     "batch_id": {
                                         "type": "integer",
                                         "example": 2
+                                    },
+                                    "classes_id": {
+                                        "type": "integer",
+                                        "example": 2
                                     }
                                 },
                                 "type": "object"
@@ -2858,6 +2862,10 @@
                                     "batch_id": {
                                         "type": "integer",
                                         "example": 3
+                                    },
+                                    "classes_id": {
+                                        "type": "integer",
+                                        "example": 2
                                     }
                                 },
                                 "type": "object"

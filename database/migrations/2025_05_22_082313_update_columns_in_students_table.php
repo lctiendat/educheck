@@ -14,21 +14,27 @@ return new class extends Migration
     {
         Schema::table('students', function (Blueprint $table) {
             if (Schema::hasColumn('students', 'major_id')) {
-                DB::statement("ALTER TABLE students DROP FOREIGN KEY IF EXISTS students_major_id_foreign");
-                DB::statement("DROP INDEX IF EXISTS students_major_id_foreign ON students");
-
+                // DB::statement("ALTER TABLE students DROP FOREIGN KEY IF EXISTS students_major_id_foreign");
+                // DB::statement("DROP INDEX IF EXISTS students_major_id_foreign ON students");
+                $table->dropForeign(['major_id']);
+                $table->dropIndex(['major_id']);
                 $table->dropColumn('major_id');
             }
 
             if (Schema::hasColumn('students', 'batch_id')) {
-                DB::statement("ALTER TABLE students DROP FOREIGN KEY IF EXISTS students_batch_id_foreign");
-                DB::statement("DROP INDEX IF EXISTS students_batch_id_foreign ON students");
+                // DB::statement("ALTER TABLE students DROP FOREIGN KEY IF EXISTS students_batch_id_foreign");
+                // DB::statement("DROP INDEX IF EXISTS students_batch_id_foreign ON students");
+                $table->dropForeign(['batch_id']);
+                $table->dropIndex(['batch_id']);
                 $table->dropColumn('batch_id');
+
             }
 
             if (Schema::hasColumn('students', 'classes_id')) {
-                DB::statement("ALTER TABLE students DROP FOREIGN KEY IF EXISTS students_classes_id_foreign");
-                DB::statement("DROP INDEX IF EXISTS students_classes_id_foreign ON students");
+                // DB::statement("ALTER TABLE students DROP FOREIGN KEY IF EXISTS students_classes_id_foreign");
+                // DB::statement("DROP INDEX IF EXISTS students_classes_id_foreign ON students");
+                $table->dropForeign(['classes_id']);
+                $table->dropIndex(['classes_id']);
                 $table->dropColumn('classes_id');
             }
 
