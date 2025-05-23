@@ -19,9 +19,9 @@ class StudentResource extends JsonResource
     {
         return [
             "id" => $this->id,
-            "first_name" => $this->user->first_name,
-            "last_name" => $this->user->last_name,
-            "full_name" => $this->user->full_name,
+            "first_name" => $this->user?->first_name,
+            "last_name" => $this->user?->last_name,
+            "full_name" => $this->user?->full_name,
             "email" => $this->user->email,
             "gender" => $this->user->gender,
             "date_of_birth" => $this->user->date_of_birth,
