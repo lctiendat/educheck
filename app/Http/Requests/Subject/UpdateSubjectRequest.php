@@ -16,7 +16,7 @@ class UpdateSubjectRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            "name"=> "nullable|string|max:255",
+            "name"=> "nullable|string|max:255|unique:subjects,name," . $this->route('subject')->id,
             "credit"=> "nullable|integer|min:1|max:10",
             "major_id"=> "nullable|exists:majors,id",
         ];

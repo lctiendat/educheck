@@ -15,7 +15,7 @@ class CreateClassesRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            "name"=> "required|string|max:255",
+            "name"=> "required|string|max:255|unique:classes,name",
             "major_id"=> "required|exists:majors,id",
             "batch_id"=> "required|exists:batches,id",
         ];

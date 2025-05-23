@@ -14,7 +14,7 @@ return new class extends Migration
                 if (MigrateHelper::foreignKeyExists('students', 'students_major_id_foreign')) {
                     $table->dropForeign(['major_id']);
                 }
-
+                
                 if (MigrateHelper::indexExists('students', 'students_major_id_foreign')) {
                     $table->dropIndex('students_major_id_foreign');
                 }
