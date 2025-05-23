@@ -168,7 +168,7 @@ class ScheduleController extends Controller
     }
 
     /**
-     * Summary of getScheduleOfTeacher
+     * Summary of getScheduleOfMe
      * @param \App\Http\Requests\Schedule\ScheduleFilterRequest $request
      * @return mixed|\Illuminate\Http\JsonResponse
      * @OA\Get(
