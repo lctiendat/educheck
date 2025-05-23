@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Student;
 
 use App\Http\Requests\BaseRequest;
+use App\Rules\OnlyLettersAndSpacesRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class CreateStudentRequest extends BaseRequest
@@ -16,11 +17,11 @@ class CreateStudentRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            'first_name' => 'required|string|max:255',
-            'last_name' => 'required|string|max:255',
+            'first_name' => ['required', 'string', 'max:255', new OnlyLettersAndSpacesRule],
+            'last_name' => ['required', 'string', 'max:255', new OnlyLettersAndSpacesRule],
             'email' => 'required|email|unique:users,email',
             'gender' => 'required|in:0,1,2',
-            'date_of_birth' => 'required|date|before:today',
+            'date_of_birth' => 'required|date|before:today|before:enrollment_date',
             'address' => 'nullable|string|max:255',
             'phone_number' => 'nullable|string|max:15',
             'enrollment_date' => 'required|date|date_format:Y-m-d|before:today',
