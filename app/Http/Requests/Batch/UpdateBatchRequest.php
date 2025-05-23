@@ -16,7 +16,7 @@ class UpdateBatchRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            'name' => 'nullable|string|max:255',
+            'name' => 'nullable|string|max:255|unique:batches,name,' . $this->route('batch')->id,
         ];
     }
 }

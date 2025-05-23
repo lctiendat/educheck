@@ -16,7 +16,7 @@ class UpdateSemesterRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            'name' => 'nullable|string|max:255',
+            'name' => 'nullable|string|max:255|unique:semesters,name,' . $this->route('semester')->id,
             'start_date' => 'nullable|date|date_format:Y-m-d',
             'end_date' => 'nullable|date|date_format:Y-m-d|after:start_date',
             'batch_id' => 'nullable|exists:batches,id'

@@ -16,7 +16,7 @@ class CreateSubjectRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            "name" => "required|string|max:255",
+            "name" => "required|string|max:255|unique:subjects,name",
             "credit" => "nullable|integer|min:1|max:10",
             "major_id"=> "required|exists:majors,id",
         ];

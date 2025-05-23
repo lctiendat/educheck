@@ -15,7 +15,7 @@ class CreateMajorRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            "name" => "required|string|max:255",
+            "name" => "required|string|max:255|unique:majors,name",
             "department_id" => "required|exists:departments,id"
         ];
     }

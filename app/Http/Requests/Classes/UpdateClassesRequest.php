@@ -16,7 +16,7 @@ class UpdateClassesRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            "name" => "nullable|string|max:255",
+            "name" => "nullable|string|max:255|unique:classes,name," . $this->route('class')->id,
             "major_id" => "nullable|exists:majors,id",
             "batch_id" => "nullable|exists:batches,id",
         ];
