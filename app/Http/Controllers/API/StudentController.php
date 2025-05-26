@@ -283,7 +283,7 @@ class StudentController extends Controller
      *         required=true,
      *         @OA\JsonContent(
      *             required={"code"},
-     *            @OA\Property(property="code", type="string", example="123456"),
+     *            @OA\Property(property="code", type="string", example="eyJpdiI6IkhVNTZKLzRjbHpPOVlFZkdkTWN4VUE9PSIsInZhbHVlIjoicFN2YzhvajlOMkt3ZzdDWnpXeWQ2Zz09IiwibWFjIjoiYzJhYmU0YmJmMWQxNDU5OWI0MWY2YWMwM2Y5YWM1ZmQ1ZWNiNzA3ZmM0MDAxMTRkNTRjNzhkZWJhNGQ5N2VmYSIsInRhZyI6IiJ9"),
      *        )
      *    ),
      *    @OA\Response(

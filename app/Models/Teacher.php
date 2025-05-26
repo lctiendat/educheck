@@ -29,6 +29,15 @@ class Teacher extends Model
         });
     }
 
+    function toSearchableArray()
+    {
+        return [
+            $this->toArray(),
+            'full_name' => $this->user->full_name,
+            'email' => $this->user->email,
+        ];
+    }
+
     function user()
     {
         return $this->belongsTo(User::class, 'user_id');
