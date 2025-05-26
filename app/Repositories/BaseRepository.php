@@ -29,7 +29,11 @@ abstract class BaseRepository implements RepositoryInteface
             }
             $builder->orderBy($params['sort_by'], $params['sort_order']);
         }
-        return $builder->take($params['page'])->paginate($params['per_page']);
+
+        if (!empty($params['page']) && !empty($params['per_page'])) {
+            return $builder->take($params['page'])->paginate($params['per_page']);
+        }
+        return $builder->take(10000)->paginate(10000);
     }
 
     public function find($id, $columns = ['*'])

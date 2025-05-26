@@ -12,7 +12,6 @@ class Student extends Model
         "enrollment_date",
         "graduation_date",
         "major_id",
-        "batch_id",
         "user_id",
         "status",
         "classes_id",
