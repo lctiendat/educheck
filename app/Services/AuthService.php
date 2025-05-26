@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Enums\PlatformEnum;
+use App\Enums\RoleEnum;
 use App\Http\Requests\Auth\RefreshTokenRequest;
 use App\Http\Resources\Auth\LoginResource;
 use App\Repositories\UserRepository;
@@ -34,6 +36,14 @@ class AuthService extends BaseService
         if (!$user || !password_verify($credentials['password'], $user->password)) {
             throw new BadRequestHttpException(INVALID_CREDENTIALS_MESSAGE);
         }
+        if (
+            ($user->role === RoleEnum::STUDENT && $request->platform != PlatformEnum::MOBILE->value) ||
+            ($user->role === RoleEnum::TEACHER && $request->platform != PlatformEnum::WEB->value) ||
+            ($user->role === RoleEnum::ADMIN && $request->platform != PlatformEnum::WEB->value)
+        ) {
+            throw new BadRequestHttpException(FORBIDDEN_MESSAGE);
+        }
+
         $user->tokens()->delete();
         $token = $user->createToken('auth_token')->plainTextToken;
         $lastToken = $user->tokens()->first();
