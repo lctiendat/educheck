@@ -31,7 +31,6 @@ class StudentResource extends JsonResource
             "graduation_date" => $this->graduation_date,
             "status" => $this->status,
             "major" => new MajorResource($this->major),
-            "batch" => new BatchResource($this->batch),
             "classroom" => new ClassesResource($this->classes),
             "created_at" => $this->created_at,
             "updated_at" => $this->updated_at,
