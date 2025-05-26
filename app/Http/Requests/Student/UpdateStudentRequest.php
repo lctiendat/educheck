@@ -3,6 +3,8 @@
 namespace App\Http\Requests\Student;
 
 use App\Http\Requests\BaseRequest;
+use App\Rules\OnlyEmailRule;
+use App\Rules\OnlyLettersAndSpacesRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateStudentRequest extends BaseRequest
@@ -15,9 +17,14 @@ class UpdateStudentRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            'first_name' => 'nullable|string|max:255',
-            'last_name' => 'nullable|string|max:255',
-            'email' => 'nullable|email|unique:users,email,' . $this->route('student')->user->id,
+            'first_name' => ['nullable', 'string', 'max:255', new OnlyLettersAndSpacesRule],
+            'last_name' => ['nullable', 'string', 'max:255', new OnlyLettersAndSpacesRule],
+            'email' => [
+                'nullable',
+                'email',
+                'unique:users,email,' . $this->route('student')->user->id,
+                new OnlyEmailRule
+            ],
             'gender' => 'nullable|in:0,1,2',
             'date_of_birth' => 'nullable|date|before:today',
             'address' => 'nullable|string|max:255',
@@ -26,7 +33,6 @@ class UpdateStudentRequest extends BaseRequest
             'graduation_date' => 'nullable|date|after:enrollment_date',
             'status' => 'nullable|in:0,1,2,3,4',
             'major_id' => 'nullable|exists:majors,id',
-            'batch_id' => 'nullable|exists:batches,id',
             'classes_id' => 'nullable|exists:classes,id',
         ];
     }
