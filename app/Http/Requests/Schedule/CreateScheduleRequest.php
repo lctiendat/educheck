@@ -17,8 +17,8 @@ class CreateScheduleRequest extends BaseRequest
     {
         return [
             "room_id" => "required|exists:rooms,id",
-            "from_period" => "required|integer|in:1,2,3,4,5,6,7,8,9,10",
-            "to_period" => "required|integer|in:2,3,4,5,6,7,8,9,10|gt:from_period",
+            "from_period" => "required|integer|in:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15",
+            "to_period" => "required|integer|in:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15|gte:from_period",
             "start_date" => "nullable|date_format:Y-m-d|after_or_equal:today",
             "end_date" => "nullable|date_format:Y-m-d|after:start_date",
             "weekday" => "nullable|in:0,1,2,3,4,5,6",

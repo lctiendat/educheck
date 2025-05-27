@@ -9,6 +9,7 @@ use App\Enums\WeekDayEnum;
 use App\Http\Resources\Schedule\ScheduleDetailResource;
 use App\Http\Resources\SubjectOffer\ScheduleSubjectOfferResource;
 use App\Repositories\QrCodeRepository;
+use App\Repositories\RoomRepository;
 use App\Repositories\ScheduleRepository;
 use App\Traits\DateTrait;
 use Carbon\Carbon;
@@ -21,13 +22,16 @@ class ScheduleService extends BaseService
     use DateTrait;
     protected $repository;
     protected $qrCodeRepository;
+    protected $roomRepository;
 
     public function __construct(
         ScheduleRepository $repository,
-        QrCodeRepository $qrCodeRepository
+        QrCodeRepository $qrCodeRepository,
+        RoomRepository $roomRepository
     ) {
         $this->repository = $repository;
         $this->qrCodeRepository = $qrCodeRepository;
+        $this->roomRepository = $roomRepository;
     }
 
     /**
@@ -57,9 +61,15 @@ class ScheduleService extends BaseService
      */
     public function checkExistingSchedule($data)
     {
+        $room = $this->roomRepository->find($data->room_id);
         $existingSchedule = $this->repository->checkExistingSchedule($data);
         if ($existingSchedule) {
-            throw new BadRequestHttpException(SCHEDULE_EXIST_MESSAGE);
+            throw new BadRequestHttpException(__('messages.schedule.conflict', [
+                'room' => $room->name,
+                'date' => Carbon::parse($data->date)->format('Y-m-d'),
+                'from_period' => LesssonPeriodEnum::from($data->from_period)->timeRange()[0],
+                'to_period' => LesssonPeriodEnum::from($data->to_period)->timeRange()[1],
+            ]));
         }
     }
 

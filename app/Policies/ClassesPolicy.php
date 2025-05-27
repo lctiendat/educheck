@@ -39,4 +39,11 @@ extends BasePolicy
     {
         return $this->isAdmin($user);
     }
+
+    public function getStudents(User $user)
+    {
+        return $this->isAdmin($user);
+    }
+
+    
 }
