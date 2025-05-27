@@ -276,7 +276,44 @@ class ScheduleController extends Controller
      */
     public function getStudents(SubjectOffer $subjectOffer)
     {
+        $this->authorize("getStudents", $subjectOffer);
         $data = StudentResource::collection($subjectOffer?->classes?->students);
+        return $this->response($data);
+    }
+
+    /**
+     * Summary of checkAvailable
+     * @param \App\Http\Requests\Schedule\CreateScheduleRequest $request
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Post(
+     *    path="/api/schedules/check-available",
+     *   tags={"Schedules"},
+     *   summary="Check if a schedule is available",
+     *  security={{"bearerAuth":{}}},
+     * @OA\RequestBody(
+     *    required=true,
+     *   @OA\JsonContent(
+     *       @OA\Property(property="room_id", type="integer", example=1),
+     *      @OA\Property(property="from_period", type="integer", example=2),
+     *     @OA\Property(property="to_period", type="integer", example=4),
+     *     @OA\Property(property="date", type="string", format="date", example="2025-09-01")
+     * )
+     * ),
+     * @OA\Response(
+     *   response=200,
+     *  description="Success",
+     * @OA\JsonContent(
+     *      @OA\Property(property="success", type="boolean", example=true),
+     *     @OA\Property(property="message", type="string", example="Success"),
+     *    @OA\Property(property="data", type="object", example="...")
+     *  )
+     * )
+     * )
+     */
+    public function checkAvailable(CreateScheduleRequest $request)
+    {
+        $this->authorize("checkAvailable", Schedule::class);
+        $data = $this->service->checkAvailable($request);
         return $this->response($data);
     }
 }

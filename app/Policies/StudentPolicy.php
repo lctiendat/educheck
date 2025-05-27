@@ -42,7 +42,6 @@ extends BasePolicy
 
     public function attendance(User $user)
     {
-        dd($user);
         return $this->isStudent($user);
     }
 }

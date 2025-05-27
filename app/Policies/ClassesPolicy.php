@@ -42,8 +42,16 @@ extends BasePolicy
 
     public function getStudents(User $user)
     {
-        return $this->isAdmin($user);
+        return $this->isAdmin($user) || $this->isTeacher($user);
     }
 
-    
+    public function searchStudents(User $user)
+    {
+        return $this->isAdmin($user) || $this->isTeacher($user);
+    }
+
+    public function addStudents(User $user)
+    {
+        return $this->isAdmin($user) || $this->isTeacher($user);
+    }
 }
