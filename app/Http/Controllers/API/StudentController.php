@@ -299,8 +299,7 @@ class StudentController extends Controller
      */
     public function attendance(AttendanceRequest $request)
     {
-        $user = $request->user();
-        $this->authorize("attendance", $user);
+        $this->authorize("attendance", Student::class);
         $data = $this->service->attendance($request);
         return $this->response($data);
     }

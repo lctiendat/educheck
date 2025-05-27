@@ -2329,6 +2329,76 @@
                 ]
             }
         },
+        "/api/schedules/check-available": {
+            "post": {
+                "tags": [
+                    "Schedules"
+                ],
+                "summary": "Check if a schedule is available",
+                "description": "Summary of checkAvailable",
+                "operationId": "1aae624a433e9c4cec32349bd96252f9",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "room_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "from_period": {
+                                        "type": "integer",
+                                        "example": 2
+                                    },
+                                    "to_period": {
+                                        "type": "integer",
+                                        "example": 4
+                                    },
+                                    "date": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2025-09-01"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Success"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": "..."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/semesters": {
             "get": {
                 "tags": [

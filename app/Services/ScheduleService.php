@@ -222,4 +222,16 @@ class ScheduleService extends BaseService
         $data = $code;
         return $data;
     }
+
+    /**
+     * Summary of checkAvailable
+     * @param mixed $request
+     * @return array
+     */
+    public function checkAvailable($request)
+    {
+        $this->checkExistingSchedule($request);
+        $data = [];
+        return $data;
+    }
 }
