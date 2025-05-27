@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\RoleEnum;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Query\Builder;
 
 class Student extends Model
 {
@@ -31,11 +32,14 @@ class Student extends Model
 
     function toSearchableArray()
     {
-        return [
+        return array_merge(
             $this->toArray(),
-            'full_name' => $this->user->full_name,
-            'email' => $this->user->email,
-        ];
+            [
+                'has_class' => $this->classes_id !== null,
+                'full_name' => $this->user->full_name,
+                'email' => $this->user->email,
+            ]
+        );
     }
 
     function user()

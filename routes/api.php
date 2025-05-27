@@ -90,6 +90,9 @@ Route::middleware("auth:sanctum")->group(function () {
         Route::get('/{class}', [ClassesController::class, 'show'])->name('classes.show');
         Route::put('/{class}', [ClassesController::class, 'update'])->name('classes.update');
         Route::delete('/{class}', [ClassesController::class, 'destroy'])->name('classes.destroy');
+        Route::get('/{class}/students', [ClassesController::class, 'getStudents'])->name('classes.students');
+        Route::post('/{class}/students', [ClassesController::class, 'addStudents'])->name('classes.add-students');
+        Route::get('/students/search', [ClassesController::class, 'searchStudents'])->name('classes.search-students');
     });
 
     Route::prefix('semesters')->group(function () {

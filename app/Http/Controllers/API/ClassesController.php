@@ -3,11 +3,14 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Classes\AddStudentsRequest;
 use App\Http\Requests\Classes\CreateClassesRequest;
+use App\Http\Requests\Classes\SearchStudentsRequest;
 use App\Http\Requests\Classes\UpdateClassesRequest;
 use App\Http\Requests\SearchFilterRequest;
 use App\Http\Resources\Classes\ClassesResource;
 use App\Http\Resources\PaginationResource;
+use App\Http\Resources\Student\StudentResource;
 use App\Models\Classes;
 use App\Services\ClassesService;
 use Illuminate\Http\Request;
@@ -232,6 +235,129 @@ class ClassesController extends Controller
         $this->authorize("destroy", $class);
         $this->service->delete($class->id);
         $data = [];
+        return $this->response($data);
+    }
+
+    /**
+     * Summary of getStudents
+     * @param \App\Models\Classes $class
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Get(
+     *     path="/api/classes/{id}/students",
+     *     tags={"Classes"},
+     *     summary="Get students of a class",
+     *     description="Returns a list of students enrolled in a specific class",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="Class ID",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(
+     *                 property="data",
+     *                 type="array",
+     *                @OA\Items()
+     *            )
+     *        )
+     *    )
+     * )
+     */
+    public function getStudents(Classes $class)
+    {
+        $this->authorize("getStudents", Classes::class);
+        $data = StudentResource::collection($class->students);
+        return $this->response($data);
+    }
+
+    /**
+     * Summary of searchStudents
+     * @param \App\Http\Requests\Classes\SearchStudentsRequest $request
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Get(
+     *     path="/api/classes/students/search",
+     *     tags={"Classes"},
+     *     summary="Search students not enrolled in any class",
+     *     description="Searches for students who are not currently enrolled in any class",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Parameter(
+     *         name="query",
+     *         in="query",
+     *         required=false,
+     *         description="Search keyword",
+     *         @OA\Schema(type="string", example="John")
+     *     ),
+     *     @OA\Response(
+     *         response=200,    
+     *        description="Success",
+     *        @OA\JsonContent(
+     *            @OA\Property(property="success", type="boolean", example=true),
+     *           @OA\Property(property="message", type="string", example="Success"),
+     *           @OA\Property(
+     *               property="data",
+     *              type="array",
+     *              @OA\Items()
+     *          )
+     *       )
+     *   )
+     * )
+     */
+    public function searchStudents(SearchStudentsRequest $request)
+    {
+        $data = $this->service->searchStudents($request);
+        return $this->response($data);
+    }
+
+    /**
+     * Summary of addStudents
+     * @param \App\Http\Requests\Classes\AddStudentsRequest $request
+     * @param \App\Models\Classes $class
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Post(
+     *    path="/api/classes/{id}/students",
+     *   tags={"Classes"},
+     *   summary="Add students to a class",
+     *  description="Adds one or more students to a specific class",
+     *  security={{"bearerAuth":{}}},
+     * @OA\Parameter(
+     *       name="id",
+     *      in="path",
+     *     required=true,
+     *     description="Class ID",
+     *    @OA\Schema(type="integer")
+     *   ),
+     * @OA\RequestBody(
+     *      required=true,
+     *     @OA\JsonContent(
+     *        required={"students"},
+     *      @OA\Property(property="students", type="array", @OA\Items(type="integer", example=1)),
+     *       )
+     *  ),
+     * @OA\Response(
+     *      response=200,
+     *     description="Success",
+     *    @OA\JsonContent(
+     *       @OA\Property(property="success", type="boolean", example=true),
+     *      @OA\Property(property="message", type="string", example="Success"),
+     *     @OA\Property(
+     *        property="data",
+     *      type="array",
+     *     @OA\Items()
+     *   )
+     *  )
+     *  )
+     * )
+     */
+    public function addStudents(AddStudentsRequest $request, Classes $class)
+    {
+        $data = $this->service->addStudents($request, $class);
         return $this->response($data);
     }
 }
