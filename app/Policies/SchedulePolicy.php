@@ -55,4 +55,9 @@ extends BasePolicy
     {
         return $this->isAdmin($user);
     }
+
+    public function getPeriodsAvailable(User $user)
+    {
+        return $this->isAdmin($user);
+    }
 }

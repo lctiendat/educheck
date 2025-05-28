@@ -20,7 +20,7 @@ class UpdateSubjectOfferRequest extends BaseRequest
             "classes_id" => "nullable|exists:classes,id",
             "semester_id" => "nullable|exists:semesters,id",
             "teacher_id" => "nullable|exists:teachers,id",
-            "start_date" => "nullable|date|date_format:Y-m-d|after_or_equal:today",
+            "start_date" => "nullable|date|date_format:Y-m-d",
             "end_date" => "nullable|date|date_format:Y-m-d|after:start_date",
         ];
     }

@@ -70,4 +70,16 @@ class ScheduleRepository extends BaseRepository
             ->whereBetween('date', [$fromDate, $toDate])
             ->get();
     }
+
+    /**
+     * Summary of getPeriodAvailable
+     * @param mixed $roomId
+     * @param mixed $date
+     */
+    public function getPeriodAvailable($roomId, $date)
+    {
+        return $this->model::where('room_id', $roomId)
+            ->where('date', $date)
+            ->get();
+    }
 }

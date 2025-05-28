@@ -2399,6 +2399,69 @@
                 ]
             }
         },
+        "/api/schedules/periods-available": {
+            "get": {
+                "tags": [
+                    "Schedules"
+                ],
+                "summary": "Get available periods for a room on a specific date",
+                "description": "Summary of getPeriodsAvailable",
+                "operationId": "090b550f163bac9f9ef10694abeebb67",
+                "parameters": [
+                    {
+                        "name": "room_id",
+                        "in": "query",
+                        "description": "ID of the room",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "description": "Date in Y-m-d format",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2025-09-01"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Success"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": "..."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/semesters": {
             "get": {
                 "tags": [

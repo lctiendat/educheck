@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Schedule\CreateScheduleRequest;
+use App\Http\Requests\Schedule\GetPeriodsAvailableRequest;
 use App\Http\Requests\Schedule\ScheduleFilterRequest;
 use App\Http\Requests\Schedule\UpdateScheduleRequest;
 use App\Http\Resources\Schedule\ScheduleResource;
@@ -314,6 +315,48 @@ class ScheduleController extends Controller
     {
         $this->authorize("checkAvailable", Schedule::class);
         $data = $this->service->checkAvailable($request);
+        return $this->response($data);
+    }
+
+    /**
+     * Summary of getPeriodsAvailable
+     * @param \App\Http\Requests\Schedule\GetPeriodsAvailableRequest $request
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Get(
+     *   path="/api/schedules/periods-available",
+     *  tags={"Schedules"},
+     * summary="Get available periods for a room on a specific date",
+     * security={{"bearerAuth":{}}},
+     * @OA\Parameter(
+     *     name="room_id",
+     *     in="query",
+     *     required=true,
+     *     description="ID of the room",
+     *     @OA\Schema(type="integer")
+     * ),
+     * @OA\Parameter(
+     *     name="date",
+     *     in="query",
+     *     required=true,
+     *     description="Date in Y-m-d format",
+     *     @OA\Schema(type="string", format="date", example="2025-09-01")
+     * ),
+     * @OA\Response(
+     *     response=200,
+     *     description="Success",
+     *     @OA\JsonContent(
+     *         @OA\Property(property="success", type="boolean", example=true),
+     *         @OA\Property(property="message", type="string", example="Success"),
+     *         @OA\Property(property="data", type="object", example="...")
+     *     )
+     * )
+     * )
+     * )
+     */
+    public function getPeriodsAvailable(GetPeriodsAvailableRequest $request)
+    {
+        $this->authorize("getPeriodsAvailable", Schedule::class);
+        $data = $this->service->getPeriodsAvailable($request);
         return $this->response($data);
     }
 }
