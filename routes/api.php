@@ -21,6 +21,7 @@ Route::post('/refresh-token', [AuthController::class, 'refreshToken'])->name('re
 Route::middleware("auth:sanctum")->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/me', [AuthController::class, 'me'])->name('me');
 
     Route::prefix('batches')->group(function () {
         Route::get('/', [BatchController::class, 'index'])->name('batches.index');

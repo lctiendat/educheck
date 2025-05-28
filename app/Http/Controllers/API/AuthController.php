@@ -5,6 +5,7 @@ namespace App\Http\Controllers\API;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RefreshTokenRequest;
+use App\Http\Resources\User\UserResource;
 use App\Services\AuthService;
 use Illuminate\Http\Request;
 
@@ -103,6 +104,13 @@ class AuthController extends Controller
      *     summary="Logout user",
      *     description="Logout the authenticated user",
      *     security={{"bearerAuth":{}}},
+     * @OA\Parameter(
+     *     name="platform",
+     *     in="query",
+     *     required=true,
+     *     description="Platform to logout from (0 for web, 1 for mobile)",
+     *     @OA\Schema(type="integer")
+     * ),
      *     @OA\Response(
      *         response=200,
      *         description="Logout",
@@ -118,5 +126,32 @@ class AuthController extends Controller
     {
         $data = $this->service->logout($request);
         return $this->response($data);
+    }
+
+    /**
+     * Summary of me
+     * @param \Illuminate\Http\Request $request
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Get(
+     *     path="/api/me",
+     *     tags={"Auth"},
+     *     summary="Get authenticated user",
+     *     description="Retrieve the authenticated user's information",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Response(
+     *         response=200,
+     *         description="Authenticated user information",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(property="data", type="object", example="...")
+     *         )
+     *     )
+     * )
+     */
+    public function me(Request $request)
+    {
+        $data = $request->user();
+        return $this->response(new UserResource($data));
     }
 }
