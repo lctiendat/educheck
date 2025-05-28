@@ -6,6 +6,7 @@ use App\Enums\LesssonPeriodEnum;
 use App\Enums\RepeatEnum;
 use App\Enums\RoleEnum;
 use App\Enums\WeekDayEnum;
+use App\Helpers\DateHelper;
 use App\Http\Resources\Schedule\ScheduleDetailResource;
 use App\Http\Resources\SubjectOffer\ScheduleSubjectOfferResource;
 use App\Repositories\QrCodeRepository;
@@ -232,6 +233,23 @@ class ScheduleService extends BaseService
     {
         $this->checkExistingSchedule($request);
         $data = [];
+        return $data;
+    }
+
+    /**
+     * Summary of getPeriodsAvailable
+     * @param mixed $request
+     * @return array
+     */
+    public function getPeriodsAvailable($request)
+    {
+        $schedules = $this->repository->getPeriodAvailable($request->room_id, $request->date)->toArray();
+        foreach ($schedules as $schedule) {
+            $occupiedPeriods[] = DateHelper::getPeriodsFromTimeRange($schedule['start_time'], $schedule['end_time']);
+        }
+        $allPeriods = array_map(fn($period) => $period->value, LesssonPeriodEnum::cases());
+        $occupiedPeriods  = array_merge(...$occupiedPeriods);
+        $data = array_values(array_diff($allPeriods, $occupiedPeriods));
         return $data;
     }
 }
