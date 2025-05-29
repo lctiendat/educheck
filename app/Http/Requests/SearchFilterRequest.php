@@ -34,7 +34,7 @@ class SearchFilterRequest extends BaseRequest
     public function sort(): array
     {
         return [
-            'sort_by' => $this->input('sort_by', 'created_at'),
+            'sort_by' => $this->input('sort_by', 'id'),
             'sort_order' => $this->input('sort_order', 'desc'),
         ];
     }
