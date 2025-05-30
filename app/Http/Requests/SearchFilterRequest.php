@@ -25,9 +25,13 @@ class SearchFilterRequest extends BaseRequest
 
     public function filters(): array
     {
+        $filters = $this->input('filters', []);
+        $filters = array_filter($filters, function ($value) {
+            return $value !== null && $value !== '';
+        });
         return [
             'query' => $this->input('query', ''),
-            'filters' => $this->input('filters', []),
+            'filters' => $filters,
         ];
     }
 
