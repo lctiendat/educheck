@@ -243,13 +243,17 @@ class ScheduleService extends BaseService
      */
     public function getPeriodsAvailable($request)
     {
+        $occupiedPeriods = [];
         $schedules = $this->repository->getPeriodAvailable($request->room_id, $request->date)->toArray();
         foreach ($schedules as $schedule) {
             $occupiedPeriods[] = DateHelper::getPeriodsFromTimeRange($schedule['start_time'], $schedule['end_time']);
         }
         $allPeriods = array_map(fn($period) => $period->value, LesssonPeriodEnum::cases());
-        $occupiedPeriods  = array_merge(...$occupiedPeriods);
-        $data = array_values(array_diff($allPeriods, $occupiedPeriods));
+        $mergedOccupiedPeriods = !empty($occupiedPeriods)
+            ? array_merge(...$occupiedPeriods)
+            : [];
+
+        $data = array_values(array_diff($allPeriods, $mergedOccupiedPeriods));
         return $data;
     }
 }
