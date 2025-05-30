@@ -16,7 +16,7 @@ class GetPeriodsAvailableRequest extends BaseRequest
     {
         return [
             "room_id" => "required|exists:rooms,id",
-            "date" => "required|date_format:Y-m-d|after_or_equal:today",
+            "date" => "required|date_format:Y-m-d",
         ];
     }
 }
