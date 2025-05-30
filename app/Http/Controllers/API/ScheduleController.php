@@ -133,7 +133,7 @@ class ScheduleController extends Controller
     public function update(UpdateScheduleRequest $request, Schedule $schedule)
     {
         $this->authorize("update", $schedule);
-        $data = $this->service->update($request->all(), $schedule);
+        $data = $this->service->update($request, $schedule);
         return $this->response($data);
     }
 
