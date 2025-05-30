@@ -60,10 +60,10 @@ class ScheduleService extends BaseService
      * @throws \Symfony\Component\HttpKernel\Exception\BadRequestHttpException
      * @return void
      */
-    public function checkExistingSchedule($data)
+    public function checkExistingSchedule($data, $excludeScheduleId = null)
     {
         $room = $this->roomRepository->find($data->room_id);
-        $existingSchedule = $this->repository->checkExistingSchedule($data);
+        $existingSchedule = $this->repository->checkExistingSchedule($data, $excludeScheduleId);
         if ($existingSchedule) {
             throw new BadRequestHttpException(__('messages.schedule.conflict', [
                 'room' => $room->name,
@@ -161,6 +161,8 @@ class ScheduleService extends BaseService
         $this->checkExistingSchedule($data);
         $startTime = Carbon::createFromFormat('H:i', LesssonPeriodEnum::from($data->from_period)->timeRange()[0]);
         $endTime = Carbon::createFromFormat('H:i', LesssonPeriodEnum::from($data->to_period)->timeRange()[1]);
+        $dataStartTime = Carbon::createFromFormat('H:i', $schedule->start_time);
+        $dataEndTime = Carbon::createFromFormat('H:i', $schedule->end_time);
         $scheduleData = [
             "room_id" => $data->room_id,
             "start_time" => $startTime,
