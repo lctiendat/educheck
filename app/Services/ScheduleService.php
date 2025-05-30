@@ -158,11 +158,9 @@ class ScheduleService extends BaseService
      */
     public function update($data, $schedule)
     {
-        $this->checkExistingSchedule($data);
+        $this->checkExistingSchedule($data, $schedule->id);
         $startTime = Carbon::createFromFormat('H:i', LesssonPeriodEnum::from($data->from_period)->timeRange()[0]);
         $endTime = Carbon::createFromFormat('H:i', LesssonPeriodEnum::from($data->to_period)->timeRange()[1]);
-        $dataStartTime = Carbon::createFromFormat('H:i', $schedule->start_time);
-        $dataEndTime = Carbon::createFromFormat('H:i', $schedule->end_time);
         $scheduleData = [
             "room_id" => $data->room_id,
             "start_time" => $startTime,
