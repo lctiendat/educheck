@@ -15,7 +15,7 @@ class CreateSemesterRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            'name' => 'required|string|max:255|unique:semesters,name',
+            'name' => 'required|string|max:255',
             'start_date' => 'required|date|date_format:Y-m-d',
             'end_date' => 'required|date|date_format:Y-m-d|after:start_date',
             'batch_id' => 'required|exists:batches,id'
