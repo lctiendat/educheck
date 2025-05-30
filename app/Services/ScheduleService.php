@@ -131,8 +131,8 @@ class ScheduleService extends BaseService
      */
     function createWeeklySchedule($data, $subjectOffer)
     {
-        $startDate = $data->start_date ?? $subjectOffer->start_date;
-        $endDate = $data->end_date ?? $subjectOffer->end_date;
+        $startDate = !isset($data->start_date) || $data->start_date < $subjectOffer->start_date ? $subjectOffer->start_date : $data->start_date;
+        $endDate =  !isset($data->end_date) || $data->end_date > $subjectOffer->end_date ? $subjectOffer->end_date : $data->end_date;
         $weekday = WeekDayEnum::from($data->weekday)->value;
         $days = $this->getSpecificWeekdaysBetween($startDate, $endDate, $weekday);
         $schedules = [];
