@@ -35,18 +35,19 @@ trait DateTrait
      * @param mixed $start
      * @param mixed $end
      * @param mixed $weekday
-     * @return array
+     * @return string[]
      */
     static function getSpecificWeekdaysBetween($start, $end, $weekday)
     {
         $startDate = Carbon::createFromFormat('Y-m-d', $start);
         $endDate = Carbon::createFromFormat('Y-m-d', $end);
-        $period = CarbonPeriod::create($startDate, $endDate);
+        while ($startDate->dayOfWeek !== $weekday && $startDate->lte($endDate)) {
+            $startDate->addDay();
+        }
         $dates = [];
-        foreach ($period as $date) {
-            if ($date->dayOfWeek == $weekday) {
-                $dates[] = $date->format('Y-m-d');
-            }
+        while ($startDate->lte($endDate)) {
+            $dates[] = $startDate->copy()->format('Y-m-d');
+            $startDate->addWeek();
         }
         return $dates;
     }
