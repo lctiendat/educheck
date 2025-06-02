@@ -123,4 +123,15 @@ class StudentService extends BaseService
             throw $e;
         }
     }
+
+    public function all($data)
+    {
+        $filters = $data->filters();
+        $sort = $data->sort();
+        $sort['sort_by'] = $sort['sort_by'] ?? 'name';
+        $sort['sort_order'] = $sort['sort_order'] ?? 'asc';
+        $pagination = $data->pagination();
+        $data = array_merge($filters, $sort, $pagination);
+        return $this->repository->all($data);
+    }
 }
