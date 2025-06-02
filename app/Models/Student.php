@@ -31,10 +31,12 @@ class Student extends Model
 
     function toSearchableArray()
     {
+        $lastName = explode(' ', $this->user->full_name);
         return [
             $this->toArray(),
             'full_name' => $this->user->full_name,
             'email' => $this->user->email,
+            'name' => end($lastName),
         ];
     }
 
