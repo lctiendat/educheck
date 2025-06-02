@@ -114,7 +114,7 @@ class StudentService extends BaseService
                 'qr_code_id' => $qrCode->id,
                 'check_in_at' => $this->getCurrentDateTime(),
             ]);
-            event(new RefreshQrCode($scheduleId));
+            // event(new RefreshQrCode($scheduleId));
             DB::commit();
             $data = [];
             return $data;

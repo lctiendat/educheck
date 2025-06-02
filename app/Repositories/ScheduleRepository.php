@@ -23,20 +23,24 @@ class ScheduleRepository extends BaseRepository
      * Summary of checkExistingSchedule
      * @param mixed $data
      */
-    public function checkExistingSchedule($data)
+    public function checkExistingSchedule($data, $excludeScheduleId)
     {
-        $startTime = Carbon::createFromFormat('H:i', LesssonPeriodEnum::from($data['from_period'])->timeRange()[0]);
-        $endTime = Carbon::createFromFormat('H:i', LesssonPeriodEnum::from($data['to_period'])->timeRange()[1]);
+        $query = $this->model
+            ->where('room_id', $data->room_id)
+            ->where('date', $data->date)
+            ->where(function ($q) use ($data) {
+                $startTime = LesssonPeriodEnum::from($data->from_period)->timeRange()[0];
+                $endTime = LesssonPeriodEnum::from($data->to_period)->timeRange()[1];
 
-        return $this->model::where('room_id', $data['room_id'])
-            ->where('date', $data['date'])
-            ->get()
-            ->filter(function ($schedule) use ($startTime, $endTime) {
-                $existingStart = Carbon::createFromFormat('H:i:s', $schedule->start_time);
-                $existingEnd = Carbon::createFromFormat('H:i:s', $schedule->end_time);
-                return $startTime < $existingEnd && $endTime > $existingStart;
-            })
-            ->isNotEmpty();
+                $q->where(function ($q2) use ($startTime, $endTime) {
+                    $q2->where('start_time', '<', $endTime)
+                        ->where('end_time', '>', $startTime);
+                });
+            });
+        if ($excludeScheduleId) {
+            $query->where('id', '!=', $excludeScheduleId);
+        }
+        return $query->first();
     }
 
     /**
@@ -68,6 +72,18 @@ class ScheduleRepository extends BaseRepository
             $query->where('classes_id', $student->classes_id);
         })
             ->whereBetween('date', [$fromDate, $toDate])
+            ->get();
+    }
+
+    /**
+     * Summary of getPeriodAvailable
+     * @param mixed $roomId
+     * @param mixed $date
+     */
+    public function getPeriodAvailable($roomId, $date)
+    {
+        return $this->model::where('room_id', $roomId)
+            ->where('date', $date)
             ->get();
     }
 }

@@ -21,6 +21,7 @@ Route::post('/refresh-token', [AuthController::class, 'refreshToken'])->name('re
 Route::middleware("auth:sanctum")->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/me', [AuthController::class, 'me'])->name('me');
 
     Route::prefix('batches')->group(function () {
         Route::get('/', [BatchController::class, 'index'])->name('batches.index');
@@ -66,6 +67,8 @@ Route::middleware("auth:sanctum")->group(function () {
     });
 
     Route::prefix('schedules')->group(function () {
+        Route::post('/check-available', [ScheduleController::class, 'checkAvailable'])->name('schedules.check-available');
+        Route::get('/periods-available', [ScheduleController::class, 'getPeriodsAvailable'])->name('schedules.get-periods-available');
         Route::get('/me', [ScheduleController::class, 'getScheduleOfMe'])->name('schedule.get-of-me');
         Route::post('/{subjectOffer}', [ScheduleController::class, 'create'])->name('schedules.create');
         Route::get('/{schedule}', [ScheduleController::class, 'show'])->name('schedules.show');
@@ -90,6 +93,9 @@ Route::middleware("auth:sanctum")->group(function () {
         Route::get('/{class}', [ClassesController::class, 'show'])->name('classes.show');
         Route::put('/{class}', [ClassesController::class, 'update'])->name('classes.update');
         Route::delete('/{class}', [ClassesController::class, 'destroy'])->name('classes.destroy');
+        Route::get('/{class}/students', [ClassesController::class, 'getStudents'])->name('classes.students');
+        Route::post('/{class}/students', [ClassesController::class, 'addStudents'])->name('classes.add-students');
+        Route::get('/students/search', [ClassesController::class, 'searchStudents'])->name('classes.search-students');
     });
 
     Route::prefix('semesters')->group(function () {

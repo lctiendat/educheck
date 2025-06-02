@@ -6,9 +6,11 @@ use App\Enums\LesssonPeriodEnum;
 use App\Enums\RepeatEnum;
 use App\Enums\RoleEnum;
 use App\Enums\WeekDayEnum;
+use App\Helpers\DateHelper;
 use App\Http\Resources\Schedule\ScheduleDetailResource;
 use App\Http\Resources\SubjectOffer\ScheduleSubjectOfferResource;
 use App\Repositories\QrCodeRepository;
+use App\Repositories\RoomRepository;
 use App\Repositories\ScheduleRepository;
 use App\Traits\DateTrait;
 use Carbon\Carbon;
@@ -21,13 +23,16 @@ class ScheduleService extends BaseService
     use DateTrait;
     protected $repository;
     protected $qrCodeRepository;
+    protected $roomRepository;
 
     public function __construct(
         ScheduleRepository $repository,
-        QrCodeRepository $qrCodeRepository
+        QrCodeRepository $qrCodeRepository,
+        RoomRepository $roomRepository
     ) {
         $this->repository = $repository;
         $this->qrCodeRepository = $qrCodeRepository;
+        $this->roomRepository = $roomRepository;
     }
 
     /**
@@ -55,11 +60,17 @@ class ScheduleService extends BaseService
      * @throws \Symfony\Component\HttpKernel\Exception\BadRequestHttpException
      * @return void
      */
-    public function checkExistingSchedule($data)
+    public function checkExistingSchedule($data, $excludeScheduleId = null)
     {
-        $existingSchedule = $this->repository->checkExistingSchedule($data);
+        $room = $this->roomRepository->find($data->room_id);
+        $existingSchedule = $this->repository->checkExistingSchedule($data, $excludeScheduleId);
         if ($existingSchedule) {
-            throw new BadRequestHttpException(SCHEDULE_EXIST_MESSAGE);
+            throw new BadRequestHttpException(__('messages.schedule.conflict', [
+                'room' => $room->name,
+                'date' => Carbon::parse($data->date)->format('Y-m-d'),
+                'from_period' => LesssonPeriodEnum::from($data->from_period)->timeRange()[0],
+                'to_period' => LesssonPeriodEnum::from($data->to_period)->timeRange()[1],
+            ]));
         }
     }
 
@@ -120,8 +131,8 @@ class ScheduleService extends BaseService
      */
     function createWeeklySchedule($data, $subjectOffer)
     {
-        $startDate = $data->start_date ?? $subjectOffer->start_date;
-        $endDate = $data->end_date ?? $subjectOffer->end_date;
+        $startDate = !isset($data->start_date) || $data->start_date < $subjectOffer->start_date ? $subjectOffer->start_date : $data->start_date;
+        $endDate =  !isset($data->end_date) || $data->end_date > $subjectOffer->end_date ? $subjectOffer->end_date : $data->end_date;
         $weekday = WeekDayEnum::from($data->weekday)->value;
         $days = $this->getSpecificWeekdaysBetween($startDate, $endDate, $weekday);
         $schedules = [];
@@ -147,7 +158,7 @@ class ScheduleService extends BaseService
      */
     public function update($data, $schedule)
     {
-        $this->checkExistingSchedule($data);
+        $this->checkExistingSchedule($data, $schedule->id);
         $startTime = Carbon::createFromFormat('H:i', LesssonPeriodEnum::from($data->from_period)->timeRange()[0]);
         $endTime = Carbon::createFromFormat('H:i', LesssonPeriodEnum::from($data->to_period)->timeRange()[1]);
         $scheduleData = [
@@ -210,6 +221,39 @@ class ScheduleService extends BaseService
             $this->qrCodeRepository->create($qrCode);
         }
         $data = $code;
+        return $data;
+    }
+
+    /**
+     * Summary of checkAvailable
+     * @param mixed $request
+     * @return array
+     */
+    public function checkAvailable($request)
+    {
+        $this->checkExistingSchedule($request);
+        $data = [];
+        return $data;
+    }
+
+    /**
+     * Summary of getPeriodsAvailable
+     * @param mixed $request
+     * @return array
+     */
+    public function getPeriodsAvailable($request)
+    {
+        $occupiedPeriods = [];
+        $schedules = $this->repository->getPeriodAvailable($request->room_id, $request->date)->toArray();
+        foreach ($schedules as $schedule) {
+            $occupiedPeriods[] = DateHelper::getPeriodsFromTimeRange($schedule['start_time'], $schedule['end_time']);
+        }
+        $allPeriods = array_map(fn($period) => $period->value, LesssonPeriodEnum::cases());
+        $mergedOccupiedPeriods = !empty($occupiedPeriods)
+            ? array_merge(...$occupiedPeriods)
+            : [];
+
+        $data = array_values(array_diff($allPeriods, $mergedOccupiedPeriods));
         return $data;
     }
 }

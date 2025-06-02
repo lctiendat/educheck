@@ -18,6 +18,7 @@ class LoginRequest extends BaseRequest
         return [
             "email" => "required|email",
             "password" => "required|string|max:255",
+            "platform" => "required|in:0,1",
         ];
     }
 }

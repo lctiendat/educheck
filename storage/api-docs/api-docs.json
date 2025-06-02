@@ -166,6 +166,17 @@
                 "summary": "Logout user",
                 "description": "Logout the authenticated user",
                 "operationId": "79854151e609bd20032aa5aa4d5a35c0",
+                "parameters": [
+                    {
+                        "name": "platform",
+                        "in": "query",
+                        "description": "Platform to logout from (0 for web, 1 for mobile)",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
                 "responses": {
                     "200": {
                         "description": "Logout",
@@ -184,6 +195,47 @@
                                         "data": {
                                             "type": "object",
                                             "example": []
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/me": {
+            "get": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Get authenticated user",
+                "description": "Retrieve the authenticated user's information",
+                "operationId": "f606b7972b0f95109c9cd5b591061f41",
+                "responses": {
+                    "200": {
+                        "description": "Authenticated user information",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Success"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": "..."
                                         }
                                     },
                                     "type": "object"
@@ -878,6 +930,183 @@
                 "responses": {
                     "204": {
                         "description": "Success"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/classes/{id}/students": {
+            "get": {
+                "tags": [
+                    "Classes"
+                ],
+                "summary": "Get students of a class",
+                "description": "Returns a list of students enrolled in a specific class",
+                "operationId": "773318b4475c083f7eee12e0f62942e3",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Class ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Success"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {}
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Classes"
+                ],
+                "summary": "Add students to a class",
+                "description": "Adds one or more students to a specific class",
+                "operationId": "30a0210afffc34433de307217da90087",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Class ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "students"
+                                ],
+                                "properties": {
+                                    "students": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer",
+                                            "example": 1
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Success"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {}
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/classes/students/search": {
+            "get": {
+                "tags": [
+                    "Classes"
+                ],
+                "summary": "Search students not enrolled in any class",
+                "description": "Searches for students who are not currently enrolled in any class",
+                "operationId": "7d50c6c510745c24e8d141dcb2cdb544",
+                "parameters": [
+                    {
+                        "name": "query",
+                        "in": "query",
+                        "description": "Search keyword",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "John"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Success"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {}
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
                     }
                 },
                 "security": [
@@ -2152,6 +2381,139 @@
                 ]
             }
         },
+        "/api/schedules/check-available": {
+            "post": {
+                "tags": [
+                    "Schedules"
+                ],
+                "summary": "Check if a schedule is available",
+                "description": "Summary of checkAvailable",
+                "operationId": "1aae624a433e9c4cec32349bd96252f9",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "room_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "from_period": {
+                                        "type": "integer",
+                                        "example": 2
+                                    },
+                                    "to_period": {
+                                        "type": "integer",
+                                        "example": 4
+                                    },
+                                    "date": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2025-09-01"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Success"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": "..."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/schedules/periods-available": {
+            "get": {
+                "tags": [
+                    "Schedules"
+                ],
+                "summary": "Get available periods for a room on a specific date",
+                "description": "Summary of getPeriodsAvailable",
+                "operationId": "090b550f163bac9f9ef10694abeebb67",
+                "parameters": [
+                    {
+                        "name": "room_id",
+                        "in": "query",
+                        "description": "ID of the room",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "description": "Date in Y-m-d format",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2025-09-01"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Success"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": "..."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/semesters": {
             "get": {
                 "tags": [
@@ -2689,10 +3051,6 @@
                                         "type": "integer",
                                         "example": 1
                                     },
-                                    "batch_id": {
-                                        "type": "integer",
-                                        "example": 2
-                                    },
                                     "classes_id": {
                                         "type": "integer",
                                         "example": 2
@@ -2859,10 +3217,6 @@
                                         "type": "integer",
                                         "example": 1
                                     },
-                                    "batch_id": {
-                                        "type": "integer",
-                                        "example": 3
-                                    },
                                     "classes_id": {
                                         "type": "integer",
                                         "example": 2
@@ -2954,7 +3308,7 @@
                                 "properties": {
                                     "code": {
                                         "type": "string",
-                                        "example": "123456"
+                                        "example": "eyJpdiI6IkhVNTZKLzRjbHpPOVlFZkdkTWN4VUE9PSIsInZhbHVlIjoicFN2YzhvajlOMkt3ZzdDWnpXeWQ2Zz09IiwibWFjIjoiYzJhYmU0YmJmMWQxNDU5OWI0MWY2YWMwM2Y5YWM1ZmQ1ZWNiNzA3ZmM0MDAxMTRkNTRjNzhkZWJhNGQ5N2VmYSIsInRhZyI6IiJ9"
                                     }
                                 },
                                 "type": "object"
