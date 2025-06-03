@@ -86,4 +86,17 @@ class ScheduleRepository extends BaseRepository
             ->where('date', $date)
             ->get();
     }
+
+    /**
+     * Summary of getTeachingToday
+     * @param mixed $teacherId
+     */
+    public function getTeachingToday($teacherId)
+    {
+        return $this->model::whereHas('subjectOffer', function ($query) use ($teacherId) {
+            $query->where('teacher_id', $teacherId);
+        })
+            ->currentDate()
+            ->get();
+    }
 }
