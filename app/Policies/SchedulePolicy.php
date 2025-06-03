@@ -18,7 +18,7 @@ extends BasePolicy
 
     public function show(User $user)
     {
-        return $this->isAdmin($user);
+        return $this->isAdmin($user) || $this->isTeacher($user);
     }
 
     public function create(User $user)
@@ -59,5 +59,10 @@ extends BasePolicy
     public function getPeriodsAvailable(User $user)
     {
         return $this->isAdmin($user);
+    }
+
+    public function getTeachingToday(User $user)
+    {
+        return $this->isTeacher($user);
     }
 }

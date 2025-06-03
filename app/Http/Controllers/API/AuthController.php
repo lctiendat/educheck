@@ -26,6 +26,13 @@ class AuthController extends Controller
      *     tags={"Auth"},
      *     summary="Login",
      *     description="Login to the system",
+     *     @OA\Parameter(
+     *         name="platform",
+     *         in="query",
+     *         required=true,
+     *         description="Platform to login (0 for web, 1 for mobile)",
+     *         @OA\Schema(type="integer", example="0")
+     *     ),
      *     @OA\RequestBody(
      *         required=true,
      *         @OA\JsonContent(

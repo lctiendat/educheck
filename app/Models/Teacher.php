@@ -31,12 +31,15 @@ class Teacher extends Model
 
     function toSearchableArray()
     {
+        $data = $this->toArray();
+        unset($data['user']['address']);
         return array_merge(
-            $this->toArray(),
+            $data,
             [
-            'full_name' => $this->user->full_name,
-            'email' => $this->user->email,
-        ]);
+                'full_name' => $this->user->full_name,
+                'email' => $this->user->email,
+            ]
+        );
     }
 
     function user()

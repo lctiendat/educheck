@@ -12,6 +12,7 @@ use App\Http\Resources\Student\StudentResource;
 use App\Models\Schedule;
 use App\Models\SubjectOffer;
 use App\Services\ScheduleService;
+use Illuminate\Http\Request;
 
 class ScheduleController extends Controller
 {
@@ -357,6 +358,34 @@ class ScheduleController extends Controller
     {
         $this->authorize("getPeriodsAvailable", Schedule::class);
         $data = $this->service->getPeriodsAvailable($request);
+        return $this->response($data);
+    }
+
+    /**
+     * Summary of getTeachingToday
+     * @param \Illuminate\Http\Request $request
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Get(
+     *     path="/api/schedules/teaching-today",
+     *     tags={"Schedules"},
+     *     summary="Get today's teaching schedule for the authenticated teacher",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(property="data", type="object", example="...")
+     *         )
+     *     )
+     * )
+     * )
+     */
+    public function getTeachingToday(Request $request)
+    {
+        $this->authorize("getTeachingToday", Schedule::class);
+        $data = $this->service->getTeachingToday($request);
         return $this->response($data);
     }
 }

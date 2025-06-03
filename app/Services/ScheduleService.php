@@ -7,6 +7,7 @@ use App\Enums\RepeatEnum;
 use App\Enums\RoleEnum;
 use App\Enums\WeekDayEnum;
 use App\Helpers\DateHelper;
+use App\Http\Resources\Schedule\ScheduleAvailableResource;
 use App\Http\Resources\Schedule\ScheduleDetailResource;
 use App\Http\Resources\SubjectOffer\ScheduleSubjectOfferResource;
 use App\Repositories\QrCodeRepository;
@@ -254,6 +255,20 @@ class ScheduleService extends BaseService
             : [];
 
         $data = array_values(array_diff($allPeriods, $mergedOccupiedPeriods));
+        return $data;
+    }
+
+    /**
+     * Summary of getTeachingToday
+     * @param mixed $request
+     * @return \Illuminate\Http\Resources\Json\AnonymousResourceCollection
+     */
+    public function getTeachingToday($request)
+    {
+        $user = $request->user();
+        $teacherId = $user->teacher?->id;
+        $schedules = $this->repository->getTeachingToday($teacherId);
+        $data = ScheduleAvailableResource::collection($schedules);
         return $data;
     }
 }
