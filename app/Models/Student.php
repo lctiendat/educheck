@@ -30,6 +30,13 @@ class Student extends Model
         });
     }
 
+    public function hasAttendedSchedule(Schedule $schedule): bool
+    {
+        return $schedule->attendance->contains('student_id', $this->id)
+            || $schedule->qrCode?->attendances->contains('student_id', $this->id);
+    }
+
+
     function toSearchableArray()
     {
         $lastName = explode(' ', $this->user->full_name);

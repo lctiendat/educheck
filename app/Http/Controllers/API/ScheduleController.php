@@ -255,7 +255,7 @@ class ScheduleController extends Controller
      * @return mixed|\Illuminate\Http\JsonResponse
      * @OA\Get(
      *     path="/api/schedules/{id}/students",
-     *     tags={"Subject Offers"},
+     *     tags={"Schedules"},
      *     summary="Get students of a schedules",
      *     security={{"bearerAuth":{}}},
      *     @OA\Parameter(
@@ -276,10 +276,10 @@ class ScheduleController extends Controller
      *     )
      * )
      */
-    public function getStudents(SubjectOffer $subjectOffer)
+    public function getStudents(Schedule $schedule)
     {
-        $this->authorize("getStudents", $subjectOffer);
-        $data = StudentResource::collection($subjectOffer?->classes?->students);
+        $this->authorize("getStudents", $schedule);
+        $data = $this->service->getStudents($schedule);
         return $this->response($data);
     }
 
