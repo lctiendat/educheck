@@ -33,10 +33,8 @@ class Student extends Model
     function toSearchableArray()
     {
         $lastName = explode(' ', $this->user->full_name);
-        $data = $this->toArray();
-        unset($data['user']['address']);
         return array_merge(
-            $data,
+            $this->toArray(),
             [
                 'has_class' => $this->classes_id !== null,
                 'full_name' => $this->user->full_name,
