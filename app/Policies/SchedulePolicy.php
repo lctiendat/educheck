@@ -48,7 +48,7 @@ extends BasePolicy
 
     public function getStudents(User $user, Schedule $schedule)
     {
-        return $this->isAdmin($user) || $this->isTeacher($user) && $user->teacher->id == $schedule->subjectOffer->teacher_id;
+        return $this->isAdmin($user) || $this->isTeacher($user);
     }
 
     public function checkAvailable(User $user)

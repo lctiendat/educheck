@@ -9,6 +9,8 @@ use App\Enums\WeekDayEnum;
 use App\Helpers\DateHelper;
 use App\Http\Resources\Schedule\ScheduleAvailableResource;
 use App\Http\Resources\Schedule\ScheduleDetailResource;
+use App\Http\Resources\Student\StudentResource;
+use App\Http\Resources\Student\StudentScheduleResource;
 use App\Http\Resources\SubjectOffer\ScheduleSubjectOfferResource;
 use App\Repositories\QrCodeRepository;
 use App\Repositories\RoomRepository;
@@ -269,6 +271,21 @@ class ScheduleService extends BaseService
         $teacherId = $user->teacher?->id;
         $schedules = $this->repository->getTeachingToday($teacherId);
         $data = ScheduleAvailableResource::collection($schedules);
+        return $data;
+    }
+
+    /**
+     * Summary of getStudents
+     * @param mixed $schedule
+     * @return \Illuminate\Http\Resources\Json\AnonymousResourceCollection
+     */
+    public function getStudents($schedule)
+    {
+        $students = $schedule->subjectOffer->classes?->students;
+        $students->each(function ($student) use ($schedule) {
+            $student->has_attended = $student->hasAttendedSchedule($schedule);
+        });
+        $data = StudentScheduleResource::collection($students);
         return $data;
     }
 }
