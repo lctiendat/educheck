@@ -6,6 +6,7 @@ use App\Enums\PlatformEnum;
 use App\Enums\RoleEnum;
 use App\Http\Requests\Auth\RefreshTokenRequest;
 use App\Http\Resources\Auth\LoginResource;
+use App\Http\Resources\User\UserResource;
 use App\Repositories\UserRepository;
 use Carbon\Carbon;
 use Illuminate\Auth\AuthenticationException;
@@ -106,6 +107,28 @@ class AuthService extends BaseService
         ]);
         $user->tokens()->delete();
         $data = [];
+        return $data;
+    }
+
+    /**
+     * Summary of changePassword
+     * @param mixed $request
+     * @throws \Symfony\Component\HttpKernel\Exception\BadRequestHttpException
+     * @return UserResource
+     */
+    public function changePassword($request)
+    {
+        $user = $request->user();
+        $currentPassword = $request->current_password;
+        if (!Hash::check($currentPassword, $user->password)) {
+            throw new BadRequestHttpException(CURRENT_PASSWORD_INVALID_MESSAGE);
+        }
+        $newPassword = $request->new_password;
+        if ($newPassword !== $request->new_password_confirmation) {
+            throw new BadRequestHttpException(PASSWORD_MISMATCH_MESSAGE);
+        }
+        $user->update(['password' => Hash::make($newPassword)]);
+        $data = new UserResource($user);
         return $data;
     }
 }
