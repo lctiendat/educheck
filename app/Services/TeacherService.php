@@ -92,9 +92,9 @@ class TeacherService extends BaseService
         $endTime = $schedule->end_time;
         $scheduleId = $schedule->id;
         $availableTime = DateHelper::checkAvailableTimeRanger($startTime, $endTime);
-        if (!$availableTime) {
-            throw new BadRequestHttpException(TIME_NOT_AVAILABLE_MESSAGE);
-        }
+        // if (!$availableTime) {
+        //     throw new BadRequestHttpException(TIME_NOT_AVAILABLE_MESSAGE);
+        // }
         $studentExist = $this->subjectOfferRepository->checkStudentOfSubjectOffer($student->id, $scheduleId);
         if (!$studentExist) {
             throw new BadRequestHttpException(STUDENT_NOT_IN_CLASS_MESSAGE);
