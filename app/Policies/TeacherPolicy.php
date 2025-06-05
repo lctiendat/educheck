@@ -2,7 +2,7 @@
 
 namespace App\Policies;
 
-use App\Models\SubjectOffer;
+use App\Models\Schedule;
 use App\Models\User;
 
 class TeacherPolicy
@@ -41,8 +41,8 @@ extends BasePolicy
         return $this->isAdmin($user);
     }
 
-    public function attendanceStudent(User $user, SubjectOffer $subjectOffer)
+    public function attendanceStudent(User $user, Schedule $schedule)
     {
-        return $this->isTeacher($user) && $user->teacher->id == $subjectOffer->teacher_id;
+        return $this->isTeacher($user) && $user->teacher->id == $schedule->subjectOffer->teacher_id;
     }
 }

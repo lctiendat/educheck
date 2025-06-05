@@ -314,7 +314,7 @@ class TeacherController extends Controller
      */
     public function attendanceStudent(Schedule $schedule, Student $student)
     {
-        $this->authorize("attendanceStudent", Teacher::class);
+        // $this->authorize("attendanceStudent", $schedule);
         $data = $this->service->attendanceStudent($schedule, $student);
         return $this->response($data);
     }
