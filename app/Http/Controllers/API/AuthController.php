@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Auth\ChangePasswordRequest;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RefreshTokenRequest;
 use App\Http\Resources\User\UserResource;
@@ -160,5 +161,41 @@ class AuthController extends Controller
     {
         $data = $request->user();
         return $this->response(new UserResource($data));
+    }
+
+    /**
+     * Summary of changePassword
+     * @param \Illuminate\Http\Request $request
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Post(
+     *     path="/api/change-password",
+     *     tags={"Auth"},
+     *     summary="Change Password",
+     *     description="Change the authenticated user's password",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"current_password", "new_password", "new_password_confirmation"},
+     *             @OA\Property(property="current_password", type="string", example="current_password"),
+     *             @OA\Property(property="new_password", type="string", example="new_password"),
+     *             @OA\Property(property="new_password_confirmation", type="string", example="new_password_confirmation")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Password changed successfully",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(property="data", type="object", example={})
+     *         )
+     *     )
+     * )
+     */
+    public function changePassword(ChangePasswordRequest $request)
+    {
+        $data = $this->service->changePassword($request);
+        return $this->response($data);
     }
 }

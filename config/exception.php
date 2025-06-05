@@ -17,6 +17,8 @@ const ALREADY_ATTENDANCE_MESSAGE = 'You have already attended this class.';
 const STUDENT_NOT_IN_CLASS_MESSAGE = 'You are not in this class.';
 const TIME_NOT_AVAILABLE_MESSAGE = 'Time not available.';
 const FORBIDDEN_MESSAGE = 'Forbidden. You do not have permission to access.';
+const PASSWORD_MISMATCH_MESSAGE = 'The new password and confirmation password do not match.';
+const CURRENT_PASSWORD_INVALID_MESSAGE = 'Current password is invalid.';
 
 function getStatusCode(Throwable $exception): int
 {

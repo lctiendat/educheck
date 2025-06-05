@@ -17,6 +17,18 @@
                 "summary": "Login",
                 "description": "Login to the system",
                 "operationId": "44212a9096e4b09358281e9ec8a0701d",
+                "parameters": [
+                    {
+                        "name": "platform",
+                        "in": "query",
+                        "description": "Platform to login (0 for web, 1 for mobile)",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": "0"
+                        }
+                    }
+                ],
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -236,6 +248,76 @@
                                         "data": {
                                             "type": "object",
                                             "example": "..."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/change-password": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Change Password",
+                "description": "Change the authenticated user's password",
+                "operationId": "22333fadd20145176e61fc379adc1d7a",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "current_password",
+                                    "new_password",
+                                    "new_password_confirmation"
+                                ],
+                                "properties": {
+                                    "current_password": {
+                                        "type": "string",
+                                        "example": "current_password"
+                                    },
+                                    "new_password": {
+                                        "type": "string",
+                                        "example": "new_password"
+                                    },
+                                    "new_password_confirmation": {
+                                        "type": "string",
+                                        "example": "new_password_confirmation"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Password changed successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Success"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": []
                                         }
                                     },
                                     "type": "object"
@@ -2332,7 +2414,7 @@
         "/api/schedules/{id}/students": {
             "get": {
                 "tags": [
-                    "Subject Offers"
+                    "Schedules"
                 ],
                 "summary": "Get students of a schedules",
                 "description": "Summary of getStudents",
@@ -2481,6 +2563,47 @@
                         }
                     }
                 ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Success"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": "..."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/schedules/teaching-today": {
+            "get": {
+                "tags": [
+                    "Schedules"
+                ],
+                "summary": "Get today's teaching schedule for the authenticated teacher",
+                "description": "Summary of getTeachingToday",
+                "operationId": "ae1a3793ef4ab542b210f57396d78d85",
                 "responses": {
                     "200": {
                         "description": "Success",
@@ -4683,10 +4806,6 @@
             "description": "Schedules"
         },
         {
-            "name": "Subject Offers",
-            "description": "Subject Offers"
-        },
-        {
             "name": "Semesters",
             "description": "Semesters"
         },
@@ -4697,6 +4816,10 @@
         {
             "name": "Subjects",
             "description": "Subjects"
+        },
+        {
+            "name": "Subject Offers",
+            "description": "Subject Offers"
         },
         {
             "name": "Teachers",
