@@ -345,7 +345,7 @@ class StudentController extends Controller
      */
     public function import(StudentImportRequest $request)
     {
-        $this->authorize('import');
+        $this->authorize('import',Student::class);
         Excel::import(new StudentsImport($this->service), $request->file('file'));
         $data = [];
         return $this->response($data);
