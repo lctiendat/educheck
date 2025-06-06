@@ -334,17 +334,18 @@ class StudentController extends Controller
      *     ),
      *     @OA\Response(
      *         response=200,
-     *         description="Import successful",
+     *         description="Success",
      *         @OA\JsonContent(
      *             @OA\Property(property="success", type="boolean", example=true),
      *             @OA\Property(property="message", type="string", example="Import successful"),
-     *             @OA\Property(property="data", type="array", @OA\Items(type="object"))
+     *             @OA\Property(property="data", type="array", @OA\Items())
      *         )
      *     )
      * )
      */
     public function import(StudentImportRequest $request)
     {
+        $this->authorize('import');
         Excel::import(new StudentsImport($this->service), $request->file('file'));
         $data = [];
         return $this->response($data);

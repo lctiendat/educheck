@@ -44,4 +44,8 @@ extends BasePolicy
     {
         return $this->isStudent($user);
     }
+
+    public function import(User $user) {
+        return $this->isAdmin($user);
+    }
 }
