@@ -307,6 +307,42 @@ class StudentController extends Controller
         return $this->response($data);
     }
 
+    /**
+     * Summary of import
+     * @param \App\Http\Requests\Student\StudentImportRequest $request
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Post(
+     *     path="/api/students/import",
+     *     tags={"Students"},
+     *     summary="Import students from Excel file",
+     *     description="Import student data by uploading an Excel (.csv,xls,xlsx) file.",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="multipart/form-data",
+     *             @OA\Schema(
+     *                 required={"file"},
+     *                 @OA\Property(
+     *                     property="file",
+     *                     type="string",
+     *                     format="binary",
+     *                     description="Excel (.csv,xls,xlsx) file to import"
+     *                 )
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Import successful",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Import successful"),
+     *             @OA\Property(property="data", type="array", @OA\Items(type="object"))
+     *         )
+     *     )
+     * )
+     */
     public function import(StudentImportRequest $request)
     {
         Excel::import(new StudentsImport($this->service), $request->file('file'));
