@@ -87,6 +87,7 @@ Route::middleware("auth:sanctum")->group(function () {
         Route::put('/{student}', [StudentController::class, 'update'])->name('students.update');
         Route::delete('/{student}', [StudentController::class, 'destroy'])->name('students.destroy');
         Route::post('/attendance', [StudentController::class, 'attendance'])->name('students.attendance');
+        Route::post('/import',[StudentController::class,'import'])->name('students.import');
     });
 
     Route::prefix('classes')->group(function () {

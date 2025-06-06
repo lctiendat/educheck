@@ -16,6 +16,7 @@
         "laravel/sanctum": "^4.0",
         "laravel/scout": "^10.14",
         "laravel/tinker": "^2.10.1",
+        "maatwebsite/excel": "^3.1",
         "matchish/laravel-scout-elasticsearch": "^7.11",
         "pusher/pusher-php-server": "^7.2"
     },

@@ -6,13 +6,16 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\SearchFilterRequest;
 use App\Http\Requests\Student\AttendanceRequest;
 use App\Http\Requests\Student\CreateStudentRequest;
+use App\Http\Requests\Student\StudentImportRequest;
 use App\Http\Requests\Student\UpdateStudentRequest;
 use App\Http\Resources\PaginationResource;
 use App\Http\Resources\Student\StudentResource;
+use App\Imports\StudentsImport;
 use App\Models\Student;
 use App\Services\StudentService;
 use App\Services\UserService;
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
 
 class StudentController extends Controller
 {
@@ -301,6 +304,13 @@ class StudentController extends Controller
     {
         $this->authorize("attendance", Student::class);
         $data = $this->service->attendance($request);
+        return $this->response($data);
+    }
+
+    public function import(StudentImportRequest $request)
+    {
+        Excel::import(new StudentsImport($this->service), $request->file('file'));
+        $data = [];
         return $this->response($data);
     }
 }
