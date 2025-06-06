@@ -6,13 +6,16 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\SearchFilterRequest;
 use App\Http\Requests\Student\AttendanceRequest;
 use App\Http\Requests\Student\CreateStudentRequest;
+use App\Http\Requests\Student\StudentImportRequest;
 use App\Http\Requests\Student\UpdateStudentRequest;
 use App\Http\Resources\PaginationResource;
 use App\Http\Resources\Student\StudentResource;
+use App\Imports\StudentsImport;
 use App\Models\Student;
 use App\Services\StudentService;
 use App\Services\UserService;
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
 
 class StudentController extends Controller
 {
@@ -301,6 +304,49 @@ class StudentController extends Controller
     {
         $this->authorize("attendance", Student::class);
         $data = $this->service->attendance($request);
+        return $this->response($data);
+    }
+
+    /**
+     * Summary of import
+     * @param \App\Http\Requests\Student\StudentImportRequest $request
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Post(
+     *     path="/api/students/import",
+     *     tags={"Students"},
+     *     summary="Import students from Excel file",
+     *     description="Import student data by uploading an Excel (.csv,xls,xlsx) file.",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="multipart/form-data",
+     *             @OA\Schema(
+     *                 required={"file"},
+     *                 @OA\Property(
+     *                     property="file",
+     *                     type="string",
+     *                     format="binary",
+     *                     description="Excel (.csv,xls,xlsx) file to import"
+     *                 )
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Import successful",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Import successful"),
+     *             @OA\Property(property="data", type="array", @OA\Items(type="object"))
+     *         )
+     *     )
+     * )
+     */
+    public function import(StudentImportRequest $request)
+    {
+        Excel::import(new StudentsImport($this->service), $request->file('file'));
+        $data = [];
         return $this->response($data);
     }
 }
