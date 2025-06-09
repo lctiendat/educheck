@@ -20,7 +20,7 @@ class ScoreResource extends JsonResource
             'id' => $this->id,
             'student' => new StudentResource($this->student),
             'subject_offer' => new SubjectOfferResource($this->subjectOffer),
-            'attendance' => $this->attendance,
+            'attendance' => $this->attendance_score,
             'checkpoint' => $this->checkpoint,
             'final_exam' => $this->final_exam,
             'created_at' => $this->created_at,

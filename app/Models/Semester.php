@@ -18,4 +18,9 @@ class Semester extends Model
     {
         return $this->belongsTo(Batch::class);
     }
+
+    public function subjectOffers()
+    {
+        return $this->hasMany(SubjectOffer::class);
+    }
 }
