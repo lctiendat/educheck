@@ -12,6 +12,58 @@ class Score extends Model
         'final_exam',
     ];
 
+    public function getAttendanceScoreAttribute()
+    {
+        return $this->attendance !== 0 ? $this->attendance : $this->getAttendanceScore();
+    }
+
+    public function getAttendanceScore()
+    {
+        $student = $this->student;
+        $offer = $this->subjectOffer;
+
+        if (!$student || !$offer) return 0;
+
+        $schedules = $offer->schedules;
+
+        $totalSessions = $schedules->count();
+        if ($totalSessions === 0) return 0;
+
+        $absentCount = 0;
+
+        foreach ($schedules as $schedule) {
+            $attended = $schedule->attendance->contains('student_id', $student->id)
+                || $schedule->qrCode?->attendances->contains('student_id', $student->id);
+
+            if (!$attended) {
+                $absentCount++;
+            }
+        }
+
+        if ($absentCount > 2) {
+            return 0;
+        }
+
+        $credit = $offer->subject->credit ?? 1; // default 1
+        $maxScore = 10;
+
+        $penaltyPerAbsence = ($maxScore / $credit) / $totalSessions;
+        $score = $maxScore - ($absentCount * $penaltyPerAbsence * $credit);
+
+        return max(0, round($score, 2));
+    }
+
+
+    function getAverage10Attribute()
+    {
+        $total = $this->attendance_score + $this->checkpoint + $this->final_exam;
+        return $total > 0 ? round($total / 3, 2) : 0;
+    }
+    function getAverage4Attribute()
+    {
+        return round($this->average10 / 2.5, 2);
+    }
+
     public function student()
     {
         return $this->belongsTo(Student::class);

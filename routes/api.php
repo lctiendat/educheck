@@ -23,7 +23,7 @@ Route::middleware("auth:sanctum")->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/me', [AuthController::class, 'me'])->name('me');
     Route::post('/change-password', [AuthController::class, 'changePassword'])->name('change-password');
-
+    Route::get('/transcripts', [AuthController::class, 'getTranscripts'])->name('transcripts');
     Route::prefix('batches')->group(function () {
         Route::get('/', [BatchController::class, 'index'])->name('batches.index');
         Route::post('/', [BatchController::class, 'create'])->name('batches.create');

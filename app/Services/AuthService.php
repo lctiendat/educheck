@@ -2,26 +2,31 @@
 
 namespace App\Services;
 
+use App\Enums\LetterScoreEnum;
 use App\Enums\PlatformEnum;
+use App\Enums\RankEnum;
 use App\Enums\RoleEnum;
 use App\Http\Requests\Auth\RefreshTokenRequest;
 use App\Http\Resources\Auth\LoginResource;
 use App\Http\Resources\User\UserResource;
+use App\Repositories\ScoreRepository;
+use App\Repositories\SemesterRepository;
 use App\Repositories\UserRepository;
 use Carbon\Carbon;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
-use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 
 class AuthService extends BaseService
 {
     protected $repository;
+    protected $semesterRepository;
 
-    public function __construct(UserRepository $repository)
+    public function __construct(UserRepository $repository, SemesterRepository $semesterRepository)
     {
         $this->repository = $repository;
+        $this->semesterRepository = $semesterRepository;
     }
 
     /**
@@ -129,6 +134,75 @@ class AuthService extends BaseService
         }
         $user->update(['password' => Hash::make($newPassword)]);
         $data = new UserResource($user);
+        return $data;
+    }
+
+    public function getTranscripts($data)
+    {
+        $user = $data->user();
+        $student = $user?->student;
+        $semesters = $this->semesterRepository->getSemesterByStudent($student);
+
+        $totalCredits = 0;
+        $totalPoints4 = 0;
+        $totalPoints10 = 0;
+        $result = [];
+
+        foreach ($semesters as $semester) {
+            $semesterCredits = 0;
+            $semesterPoints4 = 0;
+            $semesterPoints10 = 0;
+
+            $semesterData = [
+                'semester_name' => $semester->name,
+                'start_date' => $semester->start_date,
+                'end_date' => $semester->end_date,
+                'subjects' => [],
+            ];
+
+            foreach ($semester->subjectOffers as $offer) {
+                $score = $offer->scores->first();
+                $subject = $offer->subject;
+                $credit = $subject->credit ?? 0;
+
+                $average4 = $score->average4 ?? 0;
+                $average10 = $score->average10 ?? 0;
+
+                if ($score && $credit > 0) {
+                    $semesterCredits += $credit;
+                    $semesterPoints4 += $average4 * $credit;
+                    $semesterPoints10 += $average10 * $credit;
+
+                    $totalCredits += $credit;
+                    $totalPoints4 += $average4 * $credit;
+                    $totalPoints10 += $average10 * $credit;
+                }
+
+                $semesterData['subjects'][] = [
+                    'subject_name' => $subject->name,
+                    'credit' => $credit,
+                    'attendance' => $score->attendance_score ?? null,
+                    'checkpoint' => $score->checkpoint ?? null,
+                    'final_exam' => $score->final_exam ?? null,
+                    'average10' => $average10,
+                    'average4' => $average4,
+                    'letter_grade' => LetterScoreEnum::scoreNumberToLetter($average4)->value ?? null,
+                ];
+            }
+
+            $semesterData['total_credit'] = $semesterCredits;
+            $semesterData['gpa_4'] = $semesterCredits > 0 ? round($semesterPoints4 / $semesterCredits, 2) : 0;
+
+            $result[] = $semesterData;
+        }
+
+        $data = [
+            'total_credits' => $totalCredits,
+            'gpa_4' => $totalCredits > 0 ? round($totalPoints4 / $totalCredits, 2) : 0,
+            'gpa_10' => $totalCredits > 0 ? round($totalPoints10 / $totalCredits, 2) : 0,
+            'rank' => RankEnum::getRankByScore($totalPoints4 / $totalCredits),
+            'semesters' => $result,
+        ];
         return $data;
     }
 }

@@ -198,4 +198,31 @@ class AuthController extends Controller
         $data = $this->service->changePassword($request);
         return $this->response($data);
     }
+
+    /**
+     * Summary of getTranscripts
+     * @param \Illuminate\Http\Request $request
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Get(
+     *     path="/api/transcripts",
+     *     tags={"Auth"},
+     *     summary="Get Transcripts",
+     *     description="Retrieve the authenticated user's transcripts",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Response(
+     *         response=200,
+     *         description="Transcripts retrieved successfully",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(property="data", type="object", example={})
+     *         )
+     *     )
+     * )
+     */
+    public function getTranscripts(Request $request)
+    {
+        $data = $this->service->getTranscripts($request);
+        return $this->response($data);
+    }
 }

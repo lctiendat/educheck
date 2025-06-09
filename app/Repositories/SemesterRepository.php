@@ -10,4 +10,26 @@ class SemesterRepository extends BaseRepository
     {
         parent::__construct($model);
     }
+
+    /**
+     * Summary of getSemesterByStudent
+     * @param mixed $student
+     */
+    public function getSemesterByStudent($student)
+    {
+        return $this->model::whereHas('subjectOffers', function ($query) use ($student) {
+            $query->where('classes_id', $student->classes_id);
+        })
+            ->with([
+                'subjectOffers' => function ($query) use ($student) {
+                    $query->where('classes_id', $student->classes_id)
+                        ->with([
+                            'subject',
+                            'scores' => function ($q) use ($student) {
+                                $q->where('student_id', $student->id);
+                            }
+                        ]);
+                }
+            ])->get();
+    }
 }
