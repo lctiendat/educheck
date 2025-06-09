@@ -73,4 +73,9 @@ class Student extends Model
     {
         return $this->hasMany(Attendance::class);
     }
+
+    function scores()
+    {
+        return $this->hasMany(Score::class);
+    }
 }

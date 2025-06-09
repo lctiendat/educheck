@@ -33,4 +33,9 @@ class SubjectOffer extends Model
     {
         return $this->hasMany(Schedule::class)->orderBy('date');
     }
+
+    public function scores()
+    {
+        return $this->hasMany(Score::class);
+    }
 }

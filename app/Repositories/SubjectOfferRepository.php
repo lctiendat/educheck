@@ -18,15 +18,28 @@ class SubjectOfferRepository extends BaseRepository
     }
 
     /**
-     * Summary of checkStudentOfSubjectOffer
+     * Summary of checkStudentOfScheduleSubjectOffer
      * @param mixed $studentId
      * @param mixed $scheduleId
      * @return bool
      */
-    public function checkStudentOfSubjectOffer($studentId, $scheduleId)
+    public function checkStudentOfScheduleSubjectOffer($studentId, $scheduleId)
     {
         $student = $this->studentModel->find($studentId);
         $subjectOffer = $this->scheduleModel->find($scheduleId)?->subjectOffer;
+        return $student?->classes?->id == $subjectOffer?->classes_id;
+    }
+
+    /**
+     * Summary of checkStudentOfSubjectOffer
+     * @param mixed $studentId
+     * @param mixed $subjectOfferId
+     * @return bool
+     */
+    public function checkStudentOfSubjectOffer($studentId, $subjectOfferId)
+    {
+        $student = $this->studentModel->find($studentId);
+        $subjectOffer = $this->model->find($subjectOfferId);
         return $student?->classes?->id == $subjectOffer?->classes_id;
     }
 }

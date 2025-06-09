@@ -65,6 +65,7 @@ Route::middleware("auth:sanctum")->group(function () {
         Route::put('/{teacher}', [TeacherController::class, 'update'])->name('teachers.update');
         Route::delete('/{teacher}', [TeacherController::class, 'destroy'])->name('teachers.destroy');
         Route::post('/{schedule}/student/{student}', [TeacherController::class, 'attendanceStudent'])->name('teachers.attendance-student');
+        Route::post('/subject-offer/{subjectOffer}/student/{student}', [TeacherController::class, 'giveScore'])->name('teachers.give-score');
     });
 
     Route::prefix('schedules')->group(function () {
@@ -87,7 +88,7 @@ Route::middleware("auth:sanctum")->group(function () {
         Route::put('/{student}', [StudentController::class, 'update'])->name('students.update');
         Route::delete('/{student}', [StudentController::class, 'destroy'])->name('students.destroy');
         Route::post('/attendance', [StudentController::class, 'attendance'])->name('students.attendance');
-        Route::post('/import',[StudentController::class,'import'])->name('students.import');
+        Route::post('/import', [StudentController::class, 'import'])->name('students.import');
     });
 
     Route::prefix('classes')->group(function () {

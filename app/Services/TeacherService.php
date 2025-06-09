@@ -3,8 +3,10 @@
 namespace App\Services;
 
 use App\Helpers\DateHelper;
+use App\Http\Resources\Score\ScoreResource;
 use App\Http\Resources\Teacher\TeacherResource;
 use App\Repositories\AttendanceRepository;
+use App\Repositories\ScoreRepository;
 use App\Repositories\SubjectOfferRepository;
 use App\Repositories\TeacherRepository;
 use App\Repositories\UserRepository;
@@ -20,17 +22,20 @@ class TeacherService extends BaseService
     protected $userRepository;
     protected $subjectOfferRepository;
     protected $attendanceRepository;
+    protected $scoreRepository;
 
     public function __construct(
         TeacherRepository $repository,
         UserRepository $userRepository,
         SubjectOfferRepository $subjectOfferRepository,
-        AttendanceRepository $attendanceRepository
+        AttendanceRepository $attendanceRepository,
+        ScoreRepository $scoreRepository
     ) {
         $this->repository = $repository;
         $this->userRepository = $userRepository;
         $this->subjectOfferRepository = $subjectOfferRepository;
         $this->attendanceRepository = $attendanceRepository;
+        $this->scoreRepository = $scoreRepository;
     }
 
     /**
@@ -95,7 +100,7 @@ class TeacherService extends BaseService
         // if (!$availableTime) {
         //     throw new BadRequestHttpException(TIME_NOT_AVAILABLE_MESSAGE);
         // }
-        $studentExist = $this->subjectOfferRepository->checkStudentOfSubjectOffer($student->id, $scheduleId);
+        $studentExist = $this->subjectOfferRepository->checkStudentOfScheduleSubjectOffer($student->id, $scheduleId);
         if (!$studentExist) {
             throw new BadRequestHttpException(STUDENT_NOT_IN_CLASS_MESSAGE);
         }
@@ -109,6 +114,23 @@ class TeacherService extends BaseService
             'check_in_at' => $this->getCurrentDateTime(),
         ]);
         $data = [];
+        return $data;
+    }
+
+    public function giveScore($data, $subjectOffer, $student)
+    {
+        $studentExist = $this->subjectOfferRepository->checkStudentOfSubjectOffer($student->id, $subjectOffer->id);
+        if (!$studentExist) {
+            throw new BadRequestHttpException(STUDENT_NOT_IN_CLASS_MESSAGE);
+        }
+        $data = [
+            ...$data->all(),
+            'student_id' => $student->id,
+            'subject_offer_id' => $subjectOffer->id,
+        ];
+        $score = $this->scoreRepository->getScoreByStudentAndSubjectOffer($student->id, $subjectOffer->id);
+        $this->scoreRepository->createOrUpdate($data, $score->id ?? null);
+        $data = new ScoreResource($score);
         return $data;
     }
 }
