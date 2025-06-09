@@ -40,4 +40,9 @@ abstract class BaseService implements ServiceInteface
     {
         return $this->repository->findBy($field, $value, $columns);
     }
+
+    public function createOrUpdate(array $data, $id = null)
+    {
+        return $this->repository->createOrUpdate($data, $id);
+    }
 }

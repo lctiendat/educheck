@@ -15,4 +15,5 @@ interface ServiceInteface
     public function delete($id);
 
     public function findBy($field, $value, $columns = ['*']);
+    public function createOrUpdate(array $data, $id = null);
 }

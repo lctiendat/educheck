@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers\API;
 
+use App\Enums\RoleEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\SearchFilterRequest;
 use App\Http\Requests\Teacher\CreateTeacherRequest;
+use App\Http\Requests\Teacher\GiveScoreRequest;
 use App\Http\Requests\Teacher\UpdateTeacherRequest;
 use App\Http\Resources\PaginationResource;
 use App\Http\Resources\Teacher\TeacherResource;
@@ -316,6 +318,77 @@ class TeacherController extends Controller
     {
         // $this->authorize("attendanceStudent", $schedule);
         $data = $this->service->attendanceStudent($schedule, $student);
+        return $this->response($data);
+    }
+
+    /**
+     * Summary of giveScore
+     * @param \App\Http\Requests\Teacher\GiveScoreRequest $request
+     * @param \App\Models\SubjectOffer $subjectOffer
+     * @param \App\Models\Student $student
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * * @OA\Post(
+     *     path="/api/teachers/{subjectOffer}/student/{student}/score",
+     *     tags={"Teachers"},
+     *     summary="Give score to a student for a subject offer",
+     *     description="Assign scores to a student for a specific subject offer",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Parameter(
+     *         name="subjectOffer",
+     *         in="path",
+     *         required=true,
+     *         description="Subject offer ID",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Parameter(
+     *         name="student",
+     *         in="path",
+     *         required=true,
+     *         description="Student ID",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 required={"attendance", "checkpoint", "final_exam"},
+     *                 @OA\Property(
+     *                     property="attendance",
+     *                     type="number",
+     *                     description="Attendance score",
+     *                     example=2
+     *                 ),
+     *                 @OA\Property(
+     *                     property="checkpoint",
+     *                     type="number",
+     *                     description="Checkpoint score",
+     *                     example=3.5
+     *                 ),
+     *                 @OA\Property(
+     *                     property="final_exam",
+     *                     type="number",
+     *                     description="Final exam score",
+     *                     example=6
+     *                 )
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(property="data", type="object", example="...")        
+     *         )
+     *     )
+     * )
+     */
+    public function giveScore(GiveScoreRequest $request, SubjectOffer $subjectOffer, Student $student)
+    {
+        // $this->authorize("giveScore", SubjectOffer::class);
+        $data = $this->service->giveScore($request, $subjectOffer, $student);
         return $this->response($data);
     }
 }

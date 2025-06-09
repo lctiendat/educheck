@@ -66,4 +66,16 @@ abstract class BaseRepository implements RepositoryInteface
     {
         return $this->model::where($field, $value)->first($columns);
     }
+
+    public function createOrUpdate(array $data, $id = null)
+    {
+        if ($id) {
+            $model = $this->find($id);
+            if ($model) {
+                $model->update($data);
+                return $model;
+            }
+        }
+        return $this->create($data);
+    }
 }

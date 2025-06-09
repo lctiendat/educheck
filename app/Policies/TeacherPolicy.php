@@ -3,6 +3,7 @@
 namespace App\Policies;
 
 use App\Models\Schedule;
+use App\Models\SubjectOffer;
 use App\Models\User;
 
 class TeacherPolicy
@@ -44,5 +45,10 @@ extends BasePolicy
     public function attendanceStudent(User $user, Schedule $schedule)
     {
         return $this->isTeacher($user) && $user->teacher->id == $schedule->subjectOffer->teacher_id;
+    }
+
+    public function giveScore(User $user, SubjectOffer $subjectOffer)
+    {
+        return $this->isTeacher($user) && $user->teacher->id == $subjectOffer->teacher_id;
     }
 }

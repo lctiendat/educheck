@@ -101,7 +101,7 @@ class StudentService extends BaseService
             if (!$qrCode) {
                 throw new BadRequestHttpException(INVALID_QR_CODE_MESSAGE);
             }
-            $studentExist = $this->subjectOfferRepository->checkStudentOfSubjectOffer($student->id, $scheduleId);
+            $studentExist = $this->subjectOfferRepository->checkStudentOfScheduleSubjectOffer($student->id, $scheduleId);
             if (!$studentExist) {
                 throw new BadRequestHttpException(STUDENT_NOT_IN_CLASS_MESSAGE);
             }
