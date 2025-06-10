@@ -44,9 +44,4 @@ extends BasePolicy
     {
         return $this->isAdmin($user);
     }
-
-    public function getOfTeacher(User $user)
-    {
-        return $this->isTeacher($user);
-    }
 }

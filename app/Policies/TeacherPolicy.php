@@ -51,4 +51,9 @@ extends BasePolicy
     {
         return $this->isTeacher($user) && $user->teacher->id == $subjectOffer->teacher_id;
     }
+
+    public function getSubjectOffers(User $user)
+    {
+        return $this->isTeacher($user);
+    }
 }

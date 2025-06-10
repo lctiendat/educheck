@@ -17,6 +17,9 @@ class SemesterRepository extends BaseRepository
      */
     public function getSemesterByStudent($student)
     {
+        if (empty($student->classes_id)) {
+            return collect();
+        }
         return $this->model::whereHas('subjectOffers', function ($query) use ($student) {
             $query->where('classes_id', $student->classes_id);
         })

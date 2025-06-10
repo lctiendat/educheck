@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Enums\LetterScoreEnum;
+
 class Score extends Model
 {
     protected $fillable = [
@@ -10,6 +12,13 @@ class Score extends Model
         'attendance',
         'checkpoint',
         'final_exam',
+    ];
+
+    protected $appends = [
+        'attendance_score',
+        'average4',
+        'average10',
+        'letter_score',
     ];
 
     public function getAttendanceScoreAttribute()
@@ -44,9 +53,8 @@ class Score extends Model
             return 0;
         }
 
-        $credit = $offer->subject->credit ?? 1; // default 1
+        $credit = $offer->subject->credit ?? 1;
         $maxScore = 10;
-
         $penaltyPerAbsence = ($maxScore / $credit) / $totalSessions;
         $score = $maxScore - ($absentCount * $penaltyPerAbsence * $credit);
 
@@ -62,6 +70,11 @@ class Score extends Model
     function getAverage4Attribute()
     {
         return round($this->average10 / 2.5, 2);
+    }
+
+    function getLetterScoreAttribute()
+    {
+        return LetterScoreEnum::scoreNumberToLetter($this->average4)->value;
     }
 
     public function student()

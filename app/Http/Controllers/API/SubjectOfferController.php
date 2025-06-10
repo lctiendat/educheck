@@ -9,7 +9,8 @@ use App\Http\Requests\SubjectOffer\UpdateSubjectOfferRequest;
 use App\Http\Resources\PaginationResource;
 use App\Http\Resources\Schedule\ScheduleResource;
 use App\Http\Resources\Student\StudentResource;
-use App\Http\Resources\SubjectOffer\ScheduleSubjectOfferResource;
+use App\Http\Resources\Student\StudentScoreResource;
+use App\Http\Resources\Student\StudentScoreResourceCollection;
 use App\Http\Resources\SubjectOffer\SubjectOfferResource;
 use App\Models\SubjectOffer;
 use App\Services\SubjectOfferService;
@@ -291,34 +292,37 @@ class SubjectOfferController extends Controller
     }
 
     /**
-     * Summary of getOfTeacher
-     * @param \Illuminate\Http\Request $request
+     * Summary of students
+     * @param \App\Models\SubjectOffer $subjectOffer
      * @return mixed|\Illuminate\Http\JsonResponse
      * @OA\Get(
-     *     path="/api/subject-offers/teacher",
+     *     path="/api/subject-offers/{id}/students",
      *     tags={"Subject Offers"},
-     *     summary="Get subject offers of the authenticated teacher",
-     *     description="Returns a list of subject offers assigned to the authenticated teacher",
+     *     summary="Get students for a subject offer",
      *     security={{"bearerAuth":{}}},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="ID of the subject offer",
+     *         @OA\Schema(type="integer")
+     *     ),
      *     @OA\Response(
      *         response=200,
      *         description="Success",
      *         @OA\JsonContent(
      *             @OA\Property(property="success", type="boolean", example=true),
      *             @OA\Property(property="message", type="string", example="Success"),
-     *             @OA\Property(
-     *                 property="data",
-     *                 type="array",
-     *                 @OA\Items()
-     *             )
+     *             @OA\Property(property="data", type="object", example="...")
      *         )
-     *     ),
+     *     )
      * )
      */
-    public function getOfTeacher(Request $request)
+    public function students(SubjectOffer $subjectOffer)
     {
-        $this->authorize("getOfTeacher", SubjectOffer::class);
-        $data = $request->user()?->teacher?->subjectOffers ?? collect();
-        return $this->response(SubjectOfferResource::collection($data));
+        // $this->authorize("showStudentsBySubjectOffer", SubjectOffer::class);
+        $students = $subjectOffer->classes?->students ?? collect();
+        $data = new StudentScoreResourceCollection($students, $subjectOffer);
+        return $this->response($data);
     }
 }
