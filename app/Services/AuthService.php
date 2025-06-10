@@ -8,6 +8,7 @@ use App\Enums\RankEnum;
 use App\Enums\RoleEnum;
 use App\Http\Requests\Auth\RefreshTokenRequest;
 use App\Http\Resources\Auth\LoginResource;
+use App\Http\Resources\Classes\ClassesResource;
 use App\Http\Resources\User\UserResource;
 use App\Repositories\ScoreRepository;
 use App\Repositories\SemesterRepository;
@@ -216,6 +217,7 @@ class AuthService extends BaseService
             'gpa_10' => $totalCredits > 0 ? round($totalPoints10 / $totalCredits, 2) : 0,
             'rank' => RankEnum::getRankByScore($totalPoints4 / $totalCredits),
             'semesters' => $result,
+            'class' => new ClassesResource($student->classes)
         ];
         return $data;
     }
