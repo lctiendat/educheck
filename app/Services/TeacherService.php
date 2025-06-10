@@ -117,6 +117,14 @@ class TeacherService extends BaseService
         return $data;
     }
 
+    /**
+     * Summary of giveScore
+     * @param mixed $data
+     * @param mixed $subjectOffer
+     * @param mixed $student
+     * @throws \Symfony\Component\HttpKernel\Exception\BadRequestHttpException
+     * @return ScoreResource
+     */
     public function giveScore($data, $subjectOffer, $student)
     {
         $studentExist = $this->subjectOfferRepository->checkStudentOfSubjectOffer($student->id, $subjectOffer->id);

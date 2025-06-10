@@ -137,22 +137,29 @@ class AuthService extends BaseService
         return $data;
     }
 
+    /**
+     * Summary of getTranscripts
+     * @param mixed $data
+     * @return array|array{gpa_10: float|int, gpa_4: float|int, rank: RankEnum, semesters: array, total_credits: float|int|array{gpa_10: float|int, gpa_4: float|int, rank: RankEnum, semesters: array, total_credits: int}}
+     */
     public function getTranscripts($data)
     {
         $user = $data->user();
         $student = $user?->student;
         $semesters = $this->semesterRepository->getSemesterByStudent($student);
-
         $totalCredits = 0;
         $totalPoints4 = 0;
         $totalPoints10 = 0;
         $result = [];
 
+        if (empty($semesters->toArray())) {
+            return $result;
+        }
+
         foreach ($semesters as $semester) {
             $semesterCredits = 0;
             $semesterPoints4 = 0;
             $semesterPoints10 = 0;
-
             $semesterData = [
                 'semester_name' => $semester->name,
                 'start_date' => $semester->start_date,
@@ -165,8 +172,15 @@ class AuthService extends BaseService
                 $subject = $offer->subject;
                 $credit = $subject->credit ?? 0;
 
-                $average4 = $score->average4 ?? 0;
-                $average10 = $score->average10 ?? 0;
+                $average4 = null;
+                $average10 = null;
+                $letterScore = null;
+
+                if ($score) {
+                    $average4 = $score->average4;
+                    $average10 = $score->average10;
+                    $letterScore = $score->letter_score;
+                }
 
                 if ($score && $credit > 0) {
                     $semesterCredits += $credit;
@@ -186,7 +200,7 @@ class AuthService extends BaseService
                     'final_exam' => $score->final_exam ?? null,
                     'average10' => $average10,
                     'average4' => $average4,
-                    'letter_grade' => LetterScoreEnum::scoreNumberToLetter($average4)->value ?? null,
+                    'letter_score' => $letterScore,
                 ];
             }
 

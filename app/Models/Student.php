@@ -78,4 +78,9 @@ class Student extends Model
     {
         return $this->hasMany(Score::class);
     }
+
+    function getScoresBySubjectOffer(SubjectOffer $subjectOffer)
+    {
+        return $this->scores()->where('subject_offer_id', $subjectOffer->id)->first();
+    }
 }

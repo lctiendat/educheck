@@ -59,6 +59,7 @@ Route::middleware("auth:sanctum")->group(function () {
     Route::get('rooms', [RoomController::class, 'index'])->name('rooms.index');
 
     Route::prefix('teachers')->group(function () {
+        Route::get('/subject-offers', [TeacherController::class, 'getSubjectOffers'])->name('teachers.get-subject-offers');
         Route::get('/', [TeacherController::class, 'index'])->name('teachers.index');
         Route::post('/', [TeacherController::class, 'create'])->name('teachers.create');
         Route::get('/{teacher}', [TeacherController::class, 'show'])->name('teachers.show');
@@ -111,8 +112,8 @@ Route::middleware("auth:sanctum")->group(function () {
     });
 
     Route::prefix('subject-offers')->group(function () {
+        Route::get('/{subjectOffer}/students', [SubjectOfferController::class, 'students'])->name('subjects-offers.students');
         Route::get('/{subjectOffer}/schedules', [SubjectOfferController::class, 'schedules'])->name('subjects-offers.schedules');
-        Route::get('/teacher', [SubjectOfferController::class, 'getOfTeacher'])->name('schedule.get-of-teacher');
         Route::get('/', [SubjectOfferController::class, 'index'])->name('subjects-offers.index');
         Route::post('/', [SubjectOfferController::class, 'create'])->name('subjects-offers.create');
         Route::get('/{subjectOffer}', [SubjectOfferController::class, 'show'])->name('subjects-offers.show');

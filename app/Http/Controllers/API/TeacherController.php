@@ -9,6 +9,7 @@ use App\Http\Requests\Teacher\CreateTeacherRequest;
 use App\Http\Requests\Teacher\GiveScoreRequest;
 use App\Http\Requests\Teacher\UpdateTeacherRequest;
 use App\Http\Resources\PaginationResource;
+use App\Http\Resources\SubjectOffer\SubjectOfferResource;
 use App\Http\Resources\Teacher\TeacherResource;
 use App\Models\Schedule;
 use App\Models\Student;
@@ -390,5 +391,37 @@ class TeacherController extends Controller
         // $this->authorize("giveScore", SubjectOffer::class);
         $data = $this->service->giveScore($request, $subjectOffer, $student);
         return $this->response($data);
+    }
+
+    /**
+     * Summary of getSubjectOffers
+     * @param \Illuminate\Http\Request $request
+     * @return mixed|\Illuminate\Http\JsonResponse
+     * @OA\Get(
+     *     path="/api/teachers/subject-offers",
+     *     tags={"Teachers"},
+     *     summary="Get subject offers of the authenticated teacher",
+     *     description="Returns a list of subject offers assigned to the authenticated teacher",
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="success", type="boolean", example=true),
+     *             @OA\Property(property="message", type="string", example="Success"),
+     *             @OA\Property(
+     *                 property="data",
+     *                 type="array",
+     *                 @OA\Items()
+     *             )
+     *         )
+     *     ),
+     * )
+     */
+    public function getSubjectOffers(Request $request)
+    {
+        // $this->authorize("getSubjectOffers", SubjectOffer::class);
+        $data = $request->user()?->teacher?->subjectOffers ?? collect();
+        return $this->response(SubjectOfferResource::collection($data));
     }
 }
