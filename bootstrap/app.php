@@ -21,7 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->renderable(function (Throwable $th) {
             $statusCode = getStatusCode($th);
             $message =  $th->getMessage() ?? INTERNAL_SERVER_ERROR_MESSAGE;
-            $data = $th->getTrace() ?? null;
+            $data = config('app.env') === 'local' ? $th->getTrace() : null;
             return response()->json([
                 'success' => false,
                 'message' => $message,
