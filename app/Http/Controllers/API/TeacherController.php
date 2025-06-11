@@ -329,7 +329,7 @@ class TeacherController extends Controller
      * @param \App\Models\Student $student
      * @return mixed|\Illuminate\Http\JsonResponse
      * * @OA\Post(
-     *     path="/api/teachers/{subjectOffer}/student/{student}",
+     *     path="/api/teachers/subject-offer/{subjectOffer}/student/{student}",
      *     tags={"Teachers"},
      *     summary="Give score to a student for a subject offer",
      *     description="Assign scores to a student for a specific subject offer",
