@@ -123,7 +123,7 @@ class TeacherService extends BaseService
      * @param mixed $subjectOffer
      * @param mixed $student
      * @throws \Symfony\Component\HttpKernel\Exception\BadRequestHttpException
-     * @return ScoreResource
+     * @return array
      */
     public function giveScore($data, $subjectOffer, $student)
     {
@@ -138,7 +138,7 @@ class TeacherService extends BaseService
         ];
         $score = $this->scoreRepository->getScoreByStudentAndSubjectOffer($student->id, $subjectOffer->id);
         $this->scoreRepository->createOrUpdate($data, $score->id ?? null);
-        $data = new ScoreResource($score);
+        $data = [];
         return $data;
     }
 }
