@@ -78,4 +78,9 @@ abstract class BaseRepository implements RepositoryInteface
         }
         return $this->create($data);
     }
+
+    public function firstOrCreate(array $data)
+    {
+        return $this->model::firstOrCreate($data);
+    }
 }

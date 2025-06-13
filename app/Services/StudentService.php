@@ -6,6 +6,7 @@ use App\Events\RefreshQrCode;
 use App\Http\Resources\Student\StudentResource;
 use App\Repositories\AttendanceRepository;
 use App\Repositories\QrCodeRepository;
+use App\Repositories\ScoreRepository;
 use App\Repositories\StudentRepository;
 use App\Repositories\SubjectOfferRepository;
 use App\Repositories\UserRepository;
@@ -23,13 +24,15 @@ class StudentService extends BaseService
     protected $qrCodeRepository;
     protected $subjectOfferRepository;
     protected $attendanceRepository;
+    protected $scoreRepository;
 
     public function __construct(
         StudentRepository $repository,
         UserRepository $userRepository,
         QrCodeRepository $qrCodeRepository,
         SubjectOfferRepository $subjectOfferRepository,
-        AttendanceRepository $attendanceRepository
+        AttendanceRepository $attendanceRepository,
+        ScoreRepository $scoreRepository
     ) {
         parent::__construct($repository);
         $this->repository = $repository;
@@ -37,6 +40,7 @@ class StudentService extends BaseService
         $this->qrCodeRepository = $qrCodeRepository;
         $this->subjectOfferRepository = $subjectOfferRepository;
         $this->attendanceRepository = $attendanceRepository;
+        $this->scoreRepository = $scoreRepository;
     }
 
     /**
@@ -76,7 +80,6 @@ class StudentService extends BaseService
             $this->userRepository->update($data, $student->user->id);
             $student = $this->repository->update($data, $student->id);
             DB::commit();
-
             $data = new StudentResource($student);
             return $data;
         } catch (\Throwable $th) {
@@ -115,6 +118,10 @@ class StudentService extends BaseService
                 'check_in_at' => $this->getCurrentDateTime(),
             ]);
             // event(new RefreshQrCode($scheduleId));
+            $this->scoreRepository->firstOrCreate([
+               'student_id' => $student->id,
+               'subject_offer_id' => $qrCode->schedule->subjectOffer->id
+            ]);
             DB::commit();
             $data = [];
             return $data;
