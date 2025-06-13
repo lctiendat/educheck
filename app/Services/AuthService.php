@@ -177,9 +177,9 @@ class AuthService extends BaseService
                 $average10 = null;
                 $letterScore = null;
 
-                if(!$score) {
-                    return $result;
-                }
+                // if(!$score) {
+                //     return $result;
+                // }
 
                 if ($score) {
                     $average4 = $score->average4;

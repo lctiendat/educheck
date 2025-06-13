@@ -93,28 +93,39 @@ class TeacherService extends BaseService
      */
     public function attendanceStudent($schedule, $student)
     {
-        $startTime = $schedule->start_time;
-        $endTime = $schedule->end_time;
-        $scheduleId = $schedule->id;
-        $availableTime = DateHelper::checkAvailableTimeRanger($startTime, $endTime);
-        // if (!$availableTime) {
-        //     throw new BadRequestHttpException(TIME_NOT_AVAILABLE_MESSAGE);
-        // }
-        $studentExist = $this->subjectOfferRepository->checkStudentOfScheduleSubjectOffer($student->id, $scheduleId);
-        if (!$studentExist) {
-            throw new BadRequestHttpException(STUDENT_NOT_IN_CLASS_MESSAGE);
+        try {
+            DB::beginTransaction();
+            $startTime = $schedule->start_time;
+            $endTime = $schedule->end_time;
+            $scheduleId = $schedule->id;
+            $availableTime = DateHelper::checkAvailableTimeRanger($startTime, $endTime);
+            // if (!$availableTime) {
+            //     throw new BadRequestHttpException(TIME_NOT_AVAILABLE_MESSAGE);
+            // }
+            $studentExist = $this->subjectOfferRepository->checkStudentOfScheduleSubjectOffer($student->id, $scheduleId);
+            if (!$studentExist) {
+                throw new BadRequestHttpException(STUDENT_NOT_IN_CLASS_MESSAGE);
+            }
+            $checkAlreadyAttendance = $this->attendanceRepository->checkAlreadyAttendanceByDate($student->id, $scheduleId);
+            if ($checkAlreadyAttendance) {
+                throw new BadRequestHttpException(ALREADY_ATTENDANCE_MESSAGE);
+            }
+            $this->attendanceRepository->create([
+                'student_id' => $student->id,
+                'schedule_id' => $scheduleId,
+                'check_in_at' => $this->getCurrentDateTime(),
+            ]);
+            $this->scoreRepository->firstOrCreate([
+                'student_id' => $student->id,
+                'subject_offer_id' => $schedule->subjectOffer->id
+            ]);
+            DB::commit();
+            $data = [];
+            return $data;
+        } catch (BadRequestHttpException $e) {
+            DB::rollBack();
+            throw $e;
         }
-        $checkAlreadyAttendance = $this->attendanceRepository->checkAlreadyAttendanceByDate($student->id, $scheduleId);
-        if ($checkAlreadyAttendance) {
-            throw new BadRequestHttpException(ALREADY_ATTENDANCE_MESSAGE);
-        }
-        $this->attendanceRepository->create([
-            'student_id' => $student->id,
-            'schedule_id' => $scheduleId,
-            'check_in_at' => $this->getCurrentDateTime(),
-        ]);
-        $data = [];
-        return $data;
     }
 
     /**
