@@ -169,7 +169,7 @@ class AuthService extends BaseService
             ];
 
             foreach ($semester->subjectOffers as $offer) {
-                $score = $offer->scores->first();
+                $score = $offer->scores;
                 $subject = $offer->subject;
                 $credit = $subject->credit ?? 0;
 
@@ -177,9 +177,12 @@ class AuthService extends BaseService
                 $average10 = null;
                 $letterScore = null;
 
-                // if(!$score) {
-                //     return $result;
-                // }
+
+                if(!$score) {
+                    return $result;
+                }
+
+                $score = $score->first();
 
                 if ($score) {
                     $average4 = $score->average4;
